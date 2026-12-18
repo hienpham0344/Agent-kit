@@ -1,4 +1,21 @@
-# Agents-kit Baseline Audit & Discovery Report (vNext)
+# Agents-kit baseline audit
+
+## v5.0 Anti-Token realignment
+
+The historical audit below records the original tree. Use the following paths and checks when reviewing the v5.0 distribution.
+
+| Area | v5.0 acceptance check |
+| --- | --- |
+| Rules | `configs/rules/AGENTS.md` retains six governance sections in under 3.15 KB. Check the separate Copilot instructions. |
+| Agents | `configs/agents/agents.toml` v3.0 declares 16 roles in three tiers. The global registry carries ten roles. Preserve all 22 Markdown profiles. |
+| Workflows | `configs/workflows/` contains 12 recipes, three Python pipelines, 17 delivery templates plus the Cursor rules template, and the context hook. |
+| Discovery | Replace the 277-symlink layout with `.agents/skills.json` (up to 25 verified selections) or one-level `packs/agents-kit-*` bundles (up to 22 each). |
+| Routing | Query `catalog/router-index.json` and `catalog/skills.json` via `agents-kit route`. Exclude `skills/_incubator/` and open one or two matched guides. |
+| Host configuration | Resolve MCP and Claude plugin assets from `configs/mcp/` and `configs/claude-plugin/`. Verify actual tool access in the target host. |
+
+Use the [integration checklist](orchestration-upgrade-plan.md) to track CLI, host and catalog changes. Measure local lookup time before reporting the <50 ms target as achieved.
+
+## Historical snapshot
 
 **Date**: 2026-10-23  
 **Status**: Completed Baseline Assessment  

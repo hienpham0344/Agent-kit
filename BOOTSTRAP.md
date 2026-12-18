@@ -1,65 +1,67 @@
-# AI Agent Bootstrap Guide (`Agents-kit`)
+# Bootstrap Agents-kit v5.0
 
-Follow these exact steps when a user provides this repository (`https://github.com/hienpham0344/Agent-kit`) and asks you to set up a target project.
+Use Python 3.11+ and Git. Run setup from a trusted kit checkout. Keep the kit and the target project separate.
 
-## 1. Locate or Clone the Kit (Once per Machine)
+## 1. Locate the CLI
 
 ```bash
-if command -v agents-kit >/dev/null 2>&1; then
-  AGENTS_KIT_BIN="$(command -v agents-kit)"
-elif [ -x "$HOME/.agents-kit/bin/agents-kit" ]; then
-  AGENTS_KIT_BIN="$HOME/.agents-kit/bin/agents-kit"
-else
-  git clone --depth 1 https://github.com/hienpham0344/Agent-kit.git "$HOME/.agents-kit"
-  AGENTS_KIT_BIN="$HOME/.agents-kit/bin/agents-kit"
+KIT="$HOME/.agents-kit"
+if [ ! -x "$KIT/bin/agents-kit" ]; then
+  git clone --depth 1 https://github.com/hienpham0344/Agent-kit.git "$KIT"
 fi
+"$KIT/bin/agents-kit" setup-env --symlink-bin
+export PATH="$HOME/.local/bin:$PATH"
+agents-kit --help
+agents-kit doctor --json
 ```
 
-Optional global CLI registration (Python 3.11+ stdlib only, no `pip` required):
+Confirm kit health (`155` verified active skills, `0` missing/broken dependencies) before installing into target workspaces or mounting global packs.
+
+## 2. Select the context budget
 
 ```bash
-"$AGENTS_KIT_BIN" setup-env --symlink-bin
+cd "$KIT"
+agents-kit build-packs
+agents-kit route "<task>"
+# Optional: import new upstream SKILL.md bundles into the 0-token cold catalog
+agents-kit import-github <owner/repo> --category <category>
 ```
 
-## 2. Verify Kit & Environment Health
+For native Antigravity plugins, symlink `packs/agents-kit-core` (12 skills) and optionally `packs/agents-kit-frontend` (22 anti-slop UI + frontend skills) into `~/.gemini/config/plugins/`. Each pack has a one-level `skills/<skill>/SKILL.md` layout (`<= 22` verified skills) and omits duplicate `rules/AGENTS.md` files. For project-scoped discovery, use the generated `.agents/skills.json` allowlist below.
+
+## 3. Preview and install
 
 ```bash
-"$AGENTS_KIT_BIN" doctor --json
+PROJECT=/absolute/path/to/project
+agents-kit install "$PROJECT" --preset auto --host antigravity --backup --dry-run
 ```
 
-Confirm `"kit_healthy": true` before installing into any project.
-
-## 3. Preview & Install Into the Target Project
-
-Detect your host (`antigravity`, `claude`, `codex`, `cursor`, `copilot`, `windsurf`, or `all`) and run `--dry-run` first:
+Inspect conflicts and preserve local rules. Then run the reviewed plan and verify the target.
 
 ```bash
-"$AGENTS_KIT_BIN" install /path/to/target-project --preset auto --host antigravity --backup --dry-run
-"$AGENTS_KIT_BIN" install /path/to/target-project --preset auto --host antigravity --backup
+agents-kit install "$PROJECT" --preset auto --host antigravity --backup
+agents-kit doctor --project "$PROJECT" --json
+cd "$PROJECT"
+python3 - <<'PY'
+import json, pathlib, tomllib
+p = pathlib.Path
+entries = json.loads(p(".agents/skills.json").read_text())["entries"]
+assert entries and all(e["path"] and e["include_only"] for e in entries)
+assert sum(len(e["include_only"]) for e in entries) <= 25
+assert tomllib.loads(p(".agents/agents.toml").read_text())["version"] == "3.0.0"
+assert p("AGENTS.md").stat().st_size
+PY
 ```
 
-- Use `--copy` instead of symlinks if the target team commits `.agents/` to Git or shares across machines.
-- Avoid `--preset full` unless explicitly requested; default `--preset auto` keeps active skills under the AI host context budget.
+Confirm the project is managed and healthy. Use `agents-kit-router` to select one or two guides and `read_file` slices of at most 80 lines.
 
-## 4. Verify Target Project Health
+## 4. Optional global Antigravity sync
+
+Compare `$KIT/configs/agents/antigravity-global-agents.toml` with `~/.gemini/config/agents.toml`. Preserve custom roles and check the required global skills and launchers. For a reviewed replacement on Linux, keep a numbered backup.
 
 ```bash
-"$AGENTS_KIT_BIN" doctor --project /path/to/target-project --json
+mkdir -p "$HOME/.gemini/config"
+cp --backup=numbered "$KIT/configs/agents/antigravity-global-agents.toml" "$HOME/.gemini/config/agents.toml"
 ```
 
-Expected: `"status": "MANAGED"`, `"healthy": true`, `"broken_skills": []`.
-
-## 5. Host Activation Notes
-
-- **Google Antigravity:** Reads `.agents/skills/` and `AGENTS.md` automatically. Roles in `.agents/agents.toml` are blueprints; spawn them in-session via `define_subagent` + `invoke_subagent`.
-- **Claude Code:** Use `--host claude` (creates `.claude/skills/` and `CLAUDE.md`).
-- **Codex:** Use `--host codex` (creates `.agents/skills/` and `AGENTS.md`).
-- **Cursor / Windsurf:** Use `--host cursor` or `--host windsurf`.
-- **GitHub Copilot:** Use `--host copilot` (creates `.github/copilot-instructions.md` and `.github/agents/*.agent.md`).
-
-## 6. Clean Repair or Uninstall
-
-```bash
-"$AGENTS_KIT_BIN" doctor --project /path/to/target-project --fix
-"$AGENTS_KIT_BIN" uninstall /path/to/target-project --dry-run
-```
+Reload the host and verify the ten global roles. The project registry also includes six specialist blueprints.

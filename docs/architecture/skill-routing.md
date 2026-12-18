@@ -1,35 +1,31 @@
-# Intelligent Skill & Multilingual Routing Architecture (v2)
+# On-demand skill routing
 
-## 1. Overview
-The **Skill Routing Engine v2** provides deterministic, context-aware, multilingual (Vietnamese & English) skill recommendation without requiring external LLM API calls, embeddings, or vector databases.
+The v5.0 `agents-kit-router` uses `catalog/router-index.json` for compact lookups and `catalog/skills.json` for the full inventory. A workspace mount controls startup discovery. A query can find additional guides without adding permanent mounts.
 
-```mermaid
-flowchart TD
-    UserQuery["User Task Request<br/>(Vietnamese / English)"] --> Normalize["Unicode Normalization<br/>(Accent Stripping & Sanitization)"]
-    Normalize --> IntentEngine["Multilingual Intent Classifier<br/>(Debugging, Testing, Security, Refactoring, etc.)"]
-    IntentEngine --> StackContext["Project Context Detection<br/>(Java, Python, React, Docker, Terraform)"]
-    
-    StackContext --> Scorer["Hybrid Deterministic Scorer<br/>• Name/Alias Overlap (5-6x)<br/>• Frontmatter Triggers (7x)<br/>• Intent Alignment (6-8x)<br/>• Stack Tokens (4-5x)"]
-    
-    Scorer --> DepResolver["Dependency & Conflict Resolution"]
-    DepResolver --> DecisionPolicy{"Confidence Decision Policy"}
-    
-    DecisionPolicy -- "Score >= 12.0" --> AutoSelect["auto_select (High Confidence)"]
-    DecisionPolicy -- "Score 5.0 - 11.9" --> Recommend["recommend (Top Candidates)"]
-    DecisionPolicy -- "Score < 5.0" --> Clarify["clarification_required"]
-    DecisionPolicy -- "Chatter / Negative" --> NoMatch["no_match (Zero Context Wasted)"]
+## Query and select
+
+```bash
+bin/agents-kit route "Spring Boot JWT 401 after refresh"
+bin/agents-kit route "Sửa lỗi đăng nhập 401"
 ```
 
----
+1. Use a symptom, stack and intended result. The local lookup targets <50 ms. Measure on the target machine and record index size and cache state when reporting timing.
+2. Rank metadata and return up to five verified `SKILL.md` paths with one-line summaries. Inspect the indexed path before opening a guide. Keep stale entries and incubator paths out of results.
+3. Use `read_file` with `StartLine` and `EndLine` for at most 80 lines of one or two matching guides. Open linked examples only when needed. If a symptom maps to several stacks, narrow the query using the caller or failing test.
+4. Route independent investigations via [AgentRouter](agent-routing.md). Choosing a skill alone does not start a worker.
 
-## 2. Progressive Disclosure (3-Level Loading)
-1. **Level 1 (Discovery)**: Minimal frontmatter indexing (`name`, `description`, `category`, `tags`). Scanning all 285 skills takes $<10\text{ ms}$.
-2. **Level 2 (Selection)**: Ranking candidates using intent and project markers without touching skill bodies.
-3. **Level 3 (Execution Preparation)**: Loading complete `SKILL.md` body on-demand only for the top selected skills.
+Where only the JSON index is available, inspect `catalog/router-index.json` records directly and keep full skill bodies out of catalog summaries.
 
----
+## Discovery and promotion
 
-## 3. Multilingual Support (English & Vietnamese)
-The engine normalizes diacritics and technical synonyms:
-- `"Sửa lỗi xác thực JWT trong Spring Boot"` $\to$ Intent: `debugging` + `security`, Tech: `spring` $\to$ Activates `jwt-vulnerabilities-remediation` and `systematic-debugging`.
-- `"Đăng nhập bị lỗi 401, tìm nguyên nhân"` $\to$ Intent: `debugging` + `security` $\to$ Activates `systematic-debugging`.
+| Stage | Eligibility |
+| --- | --- |
+| GitHub import | `tools/github_importer.py` (`agents-kit import-github <owner/repo> --category <cat>`) deduplicates multi-host mirrors, trims >340-char descriptions, preserves `LICENSE` + `.upstream.json`, validates via `skill_linter.py` and syncs the catalog. |
+| Incubator | `tools/quarantine_stubs.py` isolates <45-line guides in `skills/_incubator/<category>/<skill>/`. Exclude them from discovery, packs and routing. |
+| Active | Use validated `skills/<category>/<skill>/SKILL.md` guides. A 45-line floor alone does not establish quality. |
+| Registry dependency | Every project role references verified guides of at least 60 lines. Check the slug against both the filesystem and the loaded catalog. |
+| New or upgraded | Require at least 110 lines, actionable steps, anti-patterns, working references and a reproducible check. |
+
+Run `python3 tools/skill_linter.py` and [skill_catalog_qa.py](../../configs/workflows/pipelines/skill_catalog_qa.py). The pipeline scans active files, applies the higher threshold to selected or Git-modified skills and batches qualitative review. With `check_git_diff=False` it applies the requested depth to the entire selection. Its CLI `--validate` tests the scanner and reports local counts without invoking agents.
+
+After promotion, regenerate the catalog and packs. Query a distinctive phrase to verify the new path and confirm the old incubator path is absent. Inspect `.agents/skills.json` for duplicate mounts and the 25-skill ceiling.

@@ -1,27 +1,18 @@
-# AI IDE & Agent Compatibility Matrix
+# IDE and host compatibility · v5.0
 
-Agents-kit is architected to support multi-stack software engineering across multiple AI Coding Agents and IDE environments.
+The Anti-Token Hybrid Architecture keeps shared sources in `configs/rules/`, `configs/agents/`, `configs/workflows/` and `configs/mcp/`. The table describes intended installation artifacts. Confirm runtime support in the selected host and version.
 
-| AI Environment / IDE | Support Level | Skill Discovery Mechanism | Subagent Invocation | Status & Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **Google Antigravity** | **Officially Supported** | `.agents/skills/*/SKILL.md` auto-discovered live | Via task instructions & `.agents/agents.toml` | Runtime-verified. Skills, rules, and MCP servers directly loaded into workspace. |
-| **GitHub Copilot / VS Code** | **Officially Supported** | `.github/copilot-instructions.md` & `.github/agents/*.agent.md` | Via Copilot custom agent profiles | Supported. Reads instructions and agent runbooks seamlessly. |
-| **Cursor** | **Officially Supported** | `.cursorrules` & `.agents/skills` | Prompt-directed | Supported. `.cursorrules` injected at root; references `.agents/skills`. |
-| **Claude Code** | **Supported via Adapter** | `CLAUDE.md` / `.claude/skills/` / `.agents/` | Slash commands & subagents | Fully compatible with SKILL.md format and bash tool execution. |
-| **Codex / OpenAI CLI** | **Partially Supported** | `AGENTS.md` system prompt injection | System prompt delegation | Uses standard Markdown rules and task-level skill injection. |
-| **Windsurf (Codeium)** | **Supported via Adapter** | `.windsurfrules` (maps to `.cursorrules`) | Cascade workflow engine | Standard prompt and directory rule loading. |
+| Host | Expected files or mounts | Smoke check |
+| --- | --- | --- |
+| Antigravity | `.agents/skills.json`, `.agents/agents.toml`, `AGENTS.md` or native `packs/agents-kit-*` | Resolve an allowed guide and run a read-only `research` scout on `flash_lite` |
+| Claude Code | `CLAUDE.md`, `.claude/skills/`, plugin source in `configs/claude-plugin/` | Open an installed guide by slug |
+| Codex | `AGENTS.md`, `.agents/skills/`, project registry | Verify instructions and a read-only file citation |
+| GitHub Copilot | `.github/copilot-instructions.md`, `.github/agents/*.agent.md` | Select one of the 22 host profiles and inspect its tools |
+| Cursor | `.cursorrules` | Confirm the project rules apply to a small edit |
+| Windsurf | `.windsurfrules` | Confirm the generated rules are in scope |
 
----
+## Discovery checks
 
-## 1. Google Antigravity Integration
-- **Root Files**: `.agents/skills/`, `.agents/agents.toml`, `AGENTS.md`.
-- **Behavior**: Antigravity automatically indexes skills placed in `.agents/skills/` during conversation startup.
-- **Progressive Disclosure**: Antigravity uses level 1 metadata from `SKILL.md` frontmatter, loading execution bodies only when invoked.
+For Antigravity, cap `include_only` at 25 verified skills across entries. Native packs contain `plugin.json` and up to 22 one-level `skills/<skill>/SKILL.md` entries each. Verify there is no duplicate rules file in a pack. Use `agents-kit route "<task>"` to choose one or two additional guides on demand.
 
-## 2. GitHub Copilot
-- **Root Files**: `.github/copilot-instructions.md`, `.github/agents/*.agent.md`.
-- **Behavior**: Copilot reads repository instructions automatically on each prompt.
-
-## 3. Cursor & Windsurf
-- **Root Files**: `.cursorrules`, `.windsurfrules`.
-- **Behavior**: Injects high-signal steering rules and anti-slop guidelines into the agent's context window.
+Preview the selected `--host` and inspect its installed files before running `agents-kit doctor --project /path/to/project --json`. Check MCP tool availability independently of configuration presence. Antigravity `run_workflow`, browser access and the external Codex launchers each require a working runtime. See [host adapters](../architecture/host-adapters.md) and [orchestration](../architecture/orchestration.md).
