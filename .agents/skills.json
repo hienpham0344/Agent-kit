@@ -1,0 +1,25 @@
+{
+  "entries": [
+    {
+      "path": "skills/ops-guardrails",
+      "include_only": [
+        "agents-kit-router",
+        "token-optimization"
+      ]
+    },
+    {
+      "path": "skills/stacks",
+      "include_only": [
+        "python-code-style",
+        "python-testing-patterns",
+        "python-type-safety"
+      ]
+    },
+    {
+      "path": "skills/architecture-domain",
+      "include_only": [
+        "codebase-design"
+      ]
+    }
+  ]
+}

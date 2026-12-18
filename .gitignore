@@ -15,8 +15,10 @@ Thumbs.db
 *.swp
 *~
 
-# Installed Agents-Kit artifacts in root (keep .github/workflows and docs/{architecture,benchmarks,compatibility} trackable)
-/.agents/
+# Installed Agents-Kit artifacts in root (keep .github/workflows, .agents/skills.json, and docs/{architecture,benchmarks,compatibility} trackable)
+/.agents/*
+!/.agents/skills.json
+/packs/
 /.cursorrules
 /.windsurfrules
 /.github/agents/

@@ -1,0 +1,7 @@
+{
+  "name": "agents-kit",
+  "version": "5.0.0",
+  "description": "Anti-Token Hybrid AI engineering suite with 155 verified skills (+184 incubator drafts), 7 modular Antigravity packs, Dual-Brain v3.0 subagents, GitHub skill importer, <50ms router CLI, 12 SDLC recipes, and 3 executable pipelines.",
+  "author": "Hien",
+  "keywords": ["skills", "agents", "antigravity", "codex", "claude-code", "cursor", "subagents", "anti-slop-ui", "nextjs", "react-19", "fastapi", "rust", "go", "mcp", "token-optimization"]
+}
