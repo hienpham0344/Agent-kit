@@ -5,12 +5,12 @@ Implements capability matching, skill readiness checks, and conservative delegat
 (prevents excessive agent spawning for simple tasks).
 """
 
-import os
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Any, Set
 
+from core.paths import resolve_agents_toml
 from core.registry import SkillRegistry
 from core.intent import IntentExtractionResult
 
@@ -53,7 +53,7 @@ class AgentRoutingResult:
 class AgentRegistry:
     def __init__(self, kit_dir: Path):
         self.kit_dir = kit_dir.resolve()
-        self.toml_path = self.kit_dir / "agents" / "agents.toml"
+        self.toml_path = resolve_agents_toml(self.kit_dir)
         self.skill_registry = SkillRegistry(self.kit_dir)
         self.skill_registry.load_catalog()
         self._agents: Dict[str, AgentProfile] = {}
@@ -70,7 +70,11 @@ class AgentRegistry:
         with open(self.toml_path, "rb") as f:
             data = tomllib.load(f)
 
-        raw_agents = data.get("agents", {})
+        raw_agents = {}
+        for section in ("agents", "gemini_native_roles", "codex_offload_profiles", "specialist_blueprints"):
+            roles = data.get(section, {})
+            if isinstance(roles, dict):
+                raw_agents.update((key, info) for key, info in roles.items() if isinstance(info, dict))
 
         for agent_id, info in raw_agents.items():
             req_skills = info.get("skills", [])
@@ -166,7 +170,7 @@ class AgentRouter:
                 score += 18.0
                 agent_reasons.append("JVM / Java engineering match")
 
-            if "python" in intent_analysis.detected_technologies and agent.id == "python_backend":
+            if "python" in intent_analysis.detected_technologies and agent.id in ("python_backend", "backend_implementer"):
                 score += 18.0
                 agent_reasons.append("Python backend engineering match")
 
@@ -174,7 +178,7 @@ class AgentRouter:
                 score += 20.0
                 agent_reasons.append("Data pipeline / Airflow match")
 
-            if any(k in intent_analysis.detected_technologies for k in ("prometheus", "grafana")) and agent.id == "sre_specialist":
+            if any(k in intent_analysis.detected_technologies for k in ("prometheus", "grafana")) and agent.id in ("sre_specialist", "devops_engineer", "performance_engineer"):
                 score += 20.0
                 agent_reasons.append("SRE / Metrics match")
 
@@ -182,27 +186,27 @@ class AgentRouter:
                 score += 20.0
                 agent_reasons.append("Data science / OLAP match")
 
-            if "k6" in intent_analysis.detected_technologies and agent.id == "load_tester":
+            if "k6" in intent_analysis.detected_technologies and agent.id in ("load_tester", "performance_engineer"):
                 score += 20.0
                 agent_reasons.append("Load testing match")
 
-            if "playwright" in intent_analysis.detected_technologies and agent.id == "qa_reviewer":
+            if "playwright" in intent_analysis.detected_technologies and agent.id in ("qa_reviewer", "qa_automation_engineer", "browser_qa_runner"):
                 score += 20.0
                 agent_reasons.append("E2E Playwright match")
 
-            if any(f in intent_analysis.detected_technologies for f in ("react", "nextjs", "vue")) and agent.id == "frontend_developer":
+            if any(f in intent_analysis.detected_technologies for f in ("react", "nextjs", "vue")) and agent.id in ("frontend_developer", "frontend_architect"):
                 score += 16.0
                 agent_reasons.append("Frontend tech stack match")
 
-            if any(k in task_lower for k in ("animation", "drag and drop", "inp", "web vitals")) and agent.id == "frontend_developer":
+            if any(k in task_lower for k in ("animation", "drag and drop", "inp", "web vitals")) and agent.id in ("frontend_developer", "frontend_architect", "ui_visual_critic"):
                 score += 15.0
                 agent_reasons.append("Frontend UI/UX implementation match")
 
-            if any(k in task_lower for k in ("rate limit", "brute force")) and agent.id == "security_auditor":
+            if any(k in task_lower for k in ("rate limit", "brute force")) and agent.id in ("security_auditor", "appsec_diff_reviewer"):
                 score += 18.0
                 agent_reasons.append("Security protection match")
 
-            if any(k in task_lower for k in ("breakout", "container escape", "privilege escalation")) and agent.id == "redteam_security":
+            if any(k in task_lower for k in ("breakout", "container escape", "privilege escalation")) and agent.id in ("redteam_security", "appsec_diff_reviewer"):
                 score += 22.0
                 agent_reasons.append("Red team security match")
 
@@ -210,7 +214,7 @@ class AgentRouter:
                 score += 18.0
                 agent_reasons.append("Database query optimization match")
 
-            if "security" in all_intents and agent.id in ("security_auditor", "redteam_security"):
+            if "security" in all_intents and agent.id in ("security_auditor", "redteam_security", "appsec_diff_reviewer"):
                 score += 14.0
                 agent_reasons.append("Application security / threat analysis match")
 
@@ -247,18 +251,18 @@ class AgentRouter:
         delegation_policy = DELEGATION_SPECIALIST
 
         # Dual workstream: if task is complex implementation needing separate security or QA review
-        if "security" in all_intents and primary.id != "security_auditor":
-            sec_agent = self.agent_registry.get_agent("security_auditor")
+        if "security" in all_intents and primary.id not in ("security_auditor", "appsec_diff_reviewer", "redteam_security"):
+            sec_agent = self.agent_registry.get_agent("security_auditor") or self.agent_registry.get_agent("appsec_diff_reviewer")
             if sec_agent and sec_agent.is_ready:
                 secondary = sec_agent
                 delegation_policy = DELEGATION_DUAL
-                reasons.append("Dual delegation: Assigned security_auditor for independent verification gate.")
-        elif "testing" in all_intents and primary.id not in ("qa_reviewer", "load_tester"):
-            qa_agent = self.agent_registry.get_agent("qa_reviewer")
+                reasons.append(f"Dual delegation: Assigned {sec_agent.id} for independent verification gate.")
+        elif "testing" in all_intents and primary.id not in ("qa_reviewer", "qa_automation_engineer", "browser_qa_runner", "load_tester", "performance_engineer"):
+            qa_agent = self.agent_registry.get_agent("qa_reviewer") or self.agent_registry.get_agent("qa_automation_engineer")
             if qa_agent and qa_agent.is_ready:
                 secondary = qa_agent
                 delegation_policy = DELEGATION_DUAL
-                reasons.append("Dual delegation: Assigned qa_reviewer for test verification gate.")
+                reasons.append(f"Dual delegation: Assigned {qa_agent.id} for test verification gate.")
 
         return AgentRoutingResult(
             task=task,

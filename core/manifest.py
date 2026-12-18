@@ -9,11 +9,13 @@ from dataclasses import dataclass, asdict, field
 from pathlib import Path
 from typing import List, Dict, Optional, Any
 
+from core.paths import NATIVE_SKILLS_JSON
+
 MANIFEST_FILENAME = "agents-kit.manifest.json"
 
 @dataclass
 class InstallationManifest:
-    version: str = "4.4.0"
+    version: str = "5.0.0"
     preset: str = "auto"
     mode: str = "symlink"
     host: str = "antigravity"
@@ -22,6 +24,10 @@ class InstallationManifest:
     managed_files: Dict[str, str] = field(default_factory=dict) # rel_path -> sha256 hash
     kit_dir: str = ""
     timestamp: str = ""
+
+    @property
+    def native_mount(self) -> bool:
+        return self.host == "antigravity" and NATIVE_SKILLS_JSON in self.managed_files
 
 def calculate_file_hash(path: Path) -> str:
     """Calculate sha256 checksum of a file."""
@@ -68,7 +74,7 @@ class ManifestManager:
         categories: List[str],
         installed_skills: List[str],
         managed_files: Any,
-        version: str = "4.4.0",
+        version: str = "5.0.0",
         host: str = "antigravity",
         kit_dir: str = "",
     ):

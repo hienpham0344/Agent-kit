@@ -1,22 +1,81 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S python3 -S
 """
 Agents-kit CLI: Universal Manager for AI Agent Skills, Subagents, and Workflows.
 Author: User Custom AI Kit / Antigravity AI Engineer
-Version: 4.3.0
+Version: 5.0.0
 """
 
-import os
 import sys
+
+# The standalone router uses only the stdlib. Other commands need site packages
+# for optional integrations such as PyYAML.
+ROUTE_ONLY = __name__ == "__main__" and sys.argv[1:2] == ["route"]
+if sys.flags.no_site and not ROUTE_ONLY:
+    import site
+    site.main()
+
+import os
+
+# Add project root to sys.path without importing pathlib on the ROUTE_ONLY fast path
+_KIT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, _KIT_ROOT)
+
+# Keep the indexed route command independent of pathlib, argparse, full registry, YAML and host adapters.
+if ROUTE_ONLY:
+    _argv = sys.argv[2:]
+    if _argv and "-h" not in _argv and "--help" not in _argv:
+        _top, _as_json, _pos, _idx, _ok = 5, False, [], 0, True
+        while _idx < len(_argv):
+            _a = _argv[_idx]
+            if _a == "--json":
+                _as_json = True
+            elif _a == "--top" and _idx + 1 < len(_argv):
+                try:
+                    _top = int(_argv[_idx + 1])
+                except ValueError:
+                    _ok = False
+                    break
+                _idx += 1
+            elif _a.startswith("-"):
+                _ok = False
+                break
+            else:
+                _pos.append(_a)
+            _idx += 1
+        if _ok and len(_pos) == 1:
+            import json
+            from core.skill_index import route_skills
+            try:
+                _results = route_skills(_KIT_ROOT, _pos[0], _top)
+            except (OSError, ValueError, KeyError, TypeError) as _exc:
+                raise SystemExit(f"Cannot read router index: {_exc}") from _exc
+            if _as_json:
+                print(json.dumps(_results, ensure_ascii=False))
+            else:
+                for _s in _results:
+                    print(f"{_s['path']}  {_s['summary']}")
+            sys.exit(0)
+    from pathlib import Path
+    import argparse
+    from core.cli import add_route_arguments, cmd_route
+    route_parser = argparse.ArgumentParser(prog="agents-kit route")
+    add_route_arguments(route_parser)
+    cmd_route(route_parser.parse_args(_argv), Path(_KIT_ROOT))
+    sys.exit(0)
+
+from pathlib import Path
+KIT_DIR = Path(_KIT_ROOT)
+
 import argparse
-import shutil
+from core.cli import add_route_arguments, cmd_route
+
 import glob
 import shlex
-from pathlib import Path
+import shutil
 
-# Add project root to sys.path
-KIT_DIR = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(KIT_DIR))
-
+from core.paths import (
+    NATIVE_SKILLS_JSON, resolve_agents_dir, resolve_rules_dir, resolve_skills_json, resolve_workflows_dir,
+)
 from core.presets import PRESETS, PRESET_DESCRIPTIONS, CONTEXT_BUDGET_WARN, CONTEXT_BUDGET_CRITICAL
 from core.detection import detect_project_stack
 from core.planner import InstallationPlanner, uninstall_managed
@@ -27,13 +86,14 @@ from core.agent_router import AgentRouter
 from core.orchestration import OrchestrationEngine
 from core.hosts.adapters import get_adapter, HOST_ADAPTERS
 from core.security import validate_skill_name, validate_safe_destination
-from core.cli import safe_run_subprocess
+from core.cli import cmd_build_packs, cmd_import_github, cmd_quarantine_stubs, safe_run_subprocess
+from tools import github_importer, pack_builder, quarantine_stubs
 from core.doctor import inspect_project, inspect_kit_environment, repair_project
 
 SKILLS_DIR = KIT_DIR / "skills"
-AGENTS_DIR = KIT_DIR / "agents"
-RULES_DIR = KIT_DIR / "rules"
-WORKFLOWS_DIR = KIT_DIR / "workflows"
+AGENTS_DIR = resolve_agents_dir(KIT_DIR)
+RULES_DIR = resolve_rules_dir(KIT_DIR)
+WORKFLOWS_DIR = resolve_workflows_dir(KIT_DIR)
 
 def cmd_list(args):
     registry = SkillRegistry(KIT_DIR)
@@ -102,7 +162,7 @@ def cmd_install(args):
     )
 
     plan = planner.plan()
-    planned_skills = sum(1 for op in plan.operations if op.dst.parent.name == "skills")
+    planned_skills = len(plan.installed_skills)
 
     print(f"\n🚀 Agents-kit Installation Plan: {target}")
     print(f"   Host:       {plan.host.upper()}")
@@ -154,8 +214,6 @@ def cmd_sync(args):
         args.preset = "auto"
         args.host = "antigravity"
         args.copy = False
-        args.force = False
-        args.backup = False
         args.dry_run = getattr(args, "dry_run", False)
         cmd_install(args)
         return
@@ -337,7 +395,10 @@ def cmd_audit(args):
         print("📋 Managed Manifest : UNMANAGED (No agents-kit manifest found)")
 
     skills_dir = target / ".agents" / "skills"
-    if skills_dir.exists():
+    if (target / NATIVE_SKILLS_JSON).is_file():
+        health = inspect_project(target, KIT_DIR)
+        print(f"📁 {NATIVE_SKILLS_JSON}  : {health.active_skills} mounted skills")
+    elif skills_dir.exists():
         skills = list(skills_dir.iterdir())
         broken = [s for s in skills if s.is_symlink() and not s.resolve().exists()]
         print(f"📁 .agents/skills/  : {len(skills)} installed skills")
@@ -421,6 +482,8 @@ def cmd_doctor(args):
     print(f"  • Skills                 : {health.active_skills} active, {len(health.broken_skills)} broken")
     print(f"  • Context Budget Risk    : {health.context_budget_status} ({health.active_skills} active)")
     print(f"  • Project Instructions   : {'PRESENT' if health.instructions_present else 'MISSING'}")
+    for warning in health.warnings:
+        print(f"  ⚠️ {warning}")
     for label, items in (
         ("BROKEN skill", health.broken_skills),
         ("MISSING managed skill", health.missing_skills),
@@ -554,34 +617,11 @@ def cmd_reference(args):
         print()
 
 def cmd_export_skills_json(args):
-    import json
-    out_path = Path(args.output).resolve() if args.output else KIT_DIR / "skills.json"
+    out_path = Path(args.output).resolve() if args.output else resolve_skills_json(KIT_DIR, for_write=True)
     registry = SkillRegistry(KIT_DIR)
     registry.load_catalog()
-
-    skills_list = [
-        {
-            "name": s.name,
-            "description": s.description,
-            "category": s.category,
-            "path": s.rel_path
-        }
-        for s in registry.list_all()
-    ]
-
-    manifest = {
-        "$schema": "https://raw.githubusercontent.com/vercel-labs/skills/main/schema.json",
-        "name": "agents-kit",
-        "version": "4.4.0",
-        "description": f"Universal multi-stack engineering suite with {len(skills_list)} production skills, 22 subagents, CLI tools, MCP servers, and workflows.",
-        "author": "Hien",
-        "repository": "https://github.com/hienpham0344/Agent-kit",
-        "total_skills": len(skills_list),
-        "skills": skills_list
-    }
-    with open(out_path, 'w', encoding='utf-8') as f:
-        json.dump(manifest, f, indent=2, ensure_ascii=False)
-    print(f"✅ Exported {len(skills_list)} skills to universal manifest: {out_path}")
+    written = registry.export_skills_json(out_path)
+    print(f"✅ Exported {registry.get_total_count()} skills to universal manifest: {written}")
 
 def cmd_add(args):
     """Import skills with security validation and path bounds checking."""
@@ -726,6 +766,11 @@ def main():
     p_ref = subparsers.add_parser("reference", help="View reference guides, cheat sheets, and cookbooks")
     p_ref.add_argument("topic", nargs="?", default="", help="Topic keyword or filename")
 
+    add_route_arguments(subparsers.add_parser("route", help="Search verified skills on demand"))
+    pack_builder.add_arguments(subparsers.add_parser("build-packs", help="Build modular Antigravity packs"))
+    quarantine_stubs.add_arguments(subparsers.add_parser("quarantine-stubs", help="Quarantine short skills and refresh the index"))
+    github_importer.add_arguments(subparsers.add_parser("import-github", help="Import open-source SKILL.md bundles from GitHub into the 0-token catalog"))
+
     # export-skills-json
     p_exp = subparsers.add_parser("export-skills-json", help="Export universal skills.json manifest for Vercel/Anthropic")
     p_exp.add_argument("-o", "--output", help="Output path for skills.json")
@@ -758,6 +803,10 @@ def main():
         "mcp": cmd_mcp,
         "test": cmd_test,
         "reference": cmd_reference,
+        "route": lambda options: cmd_route(options, KIT_DIR),
+        "build-packs": cmd_build_packs,
+        "quarantine-stubs": cmd_quarantine_stubs,
+        "import-github": lambda options: cmd_import_github(options, KIT_DIR),
         "export-skills-json": cmd_export_skills_json,
         "add": cmd_add,
     }

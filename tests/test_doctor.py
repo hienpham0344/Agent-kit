@@ -1,5 +1,6 @@
 """Regression tests for project installation diagnostics."""
 
+import json
 import subprocess
 import tempfile
 import unittest
@@ -163,6 +164,28 @@ class TestDoctor(unittest.TestCase):
             self.assertTrue(fix_data["health"]["healthy"])
             self.assertIn("systematic-debugging", fix_data["repair"]["repaired_symlinks"])
             self.assertEqual(fix_data["health"]["context_budget_status"], "OK")
+
+    def test_native_mount_checks_missing_paths_and_warns_on_legacy_links(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            project = Path(temp_dir)
+            legacy = project / ".agents/skills"
+            legacy.mkdir(parents=True)
+            category = project / "skills/demo"
+            skill = category / "active"
+            skill.mkdir(parents=True)
+            (skill / "SKILL.md").write_text("mounted")
+            for i in range(26):
+                (legacy / str(i)).symlink_to(skill)
+            mount = project / ".agents/skills.json"
+            mount.write_text(json.dumps({"entries": [{"path": "skills/demo", "include_only": ["active"]}]}))
+            result = self.run_doctor(project)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("1 active", result.stdout)
+            self.assertIn("26 symlinks", result.stdout)
+            (skill / "SKILL.md").unlink()
+            result = self.run_doctor(project)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("BROKEN skill: active", result.stdout)
 
     def test_context_budget_thresholds(self):
         from core.doctor import _budget_status

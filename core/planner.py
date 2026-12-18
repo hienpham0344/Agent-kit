@@ -4,6 +4,7 @@ Prevents destructive overwrites, detects conflicts, supports --dry-run, --backup
 Respects user-created skills and unmanaged customizations.
 """
 
+import hashlib
 import os
 import shutil
 import tempfile
@@ -12,6 +13,11 @@ from pathlib import Path
 from typing import List, Dict, Optional, Tuple, Any
 
 from core.manifest import ManifestManager, calculate_file_hash
+from core.native import native_entries, render_native_config
+from core.paths import (
+    NATIVE_SKILLS_JSON, is_verified_skill, resolve_agents_dir, resolve_agents_toml,
+    resolve_rule_file, resolve_rules_md, resolve_workflows_dir,
+)
 from core.presets import PRESETS
 from core.security import validate_safe_destination
 
@@ -22,6 +28,7 @@ class FileOperation:
     action: str  # 'create', 'update', 'unchanged', 'conflict', 'skip'
     is_conflict: bool = False
     details: str = ""
+    content: Optional[str] = None
 
 @dataclass
 class InstallationPlan:
@@ -31,6 +38,7 @@ class InstallationPlan:
     host: str = "antigravity"
     operations: List[FileOperation] = field(default_factory=list)
     has_conflicts: bool = False
+    installed_skills: List[str] = field(default_factory=list)
 
 class InstallationPlanner:
     def __init__(
@@ -61,123 +69,122 @@ class InstallationPlanner:
         else:
             self.categories = PRESETS.get("minimal", [])
 
-    def _skill_roots(self) -> List[Path]:
-        if self.host == "claude":
-            return [self.target_dir / ".claude" / "skills"]
-        if self.host == "all":
-            return [self.target_dir / ".agents" / "skills", self.target_dir / ".claude" / "skills"]
-        return [self.target_dir / ".agents" / "skills"]
-
     def _host_configs(self) -> List[Tuple[Path, Path]]:
         configs: List[Tuple[Path, Path]] = []
+        workflows = resolve_workflows_dir(self.kit_dir)
         hosts = {"antigravity", "codex", "claude", "copilot", "cursor", "windsurf"} if self.host == "all" else {self.host}
 
         if hosts.intersection({"antigravity", "codex"}):
-            configs.append((self.kit_dir / "agents" / "agents.toml", self.target_dir / ".agents" / "agents.toml"))
-            configs.append((self.kit_dir / "rules" / "AGENTS.md", self.target_dir / "AGENTS.md"))
+            configs.append((resolve_agents_toml(self.kit_dir), self.target_dir / ".agents" / "agents.toml"))
+            configs.append((resolve_rules_md(self.kit_dir), self.target_dir / "AGENTS.md"))
         if "claude" in hosts:
-            configs.append((self.kit_dir / "rules" / "AGENTS.md", self.target_dir / "CLAUDE.md"))
+            configs.append((resolve_rules_md(self.kit_dir), self.target_dir / "CLAUDE.md"))
         if "copilot" in hosts:
-            configs.append((self.kit_dir / "rules" / "copilot-instructions.md", self.target_dir / ".github" / "copilot-instructions.md"))
-            hook_src = self.kit_dir / "workflows" / "hooks" / "context-mode.json"
+            configs.append((resolve_rule_file(self.kit_dir, "copilot-instructions.md"), self.target_dir / ".github" / "copilot-instructions.md"))
+            hook_src = workflows / "hooks" / "context-mode.json"
             if hook_src.exists():
                 configs.append((hook_src, self.target_dir / ".github" / "hooks" / "context-mode.json"))
-        if "cursor" in hosts:
-            cursor_tmpl = self.kit_dir / "workflows" / "templates" / "CURSORRULES-TEMPLATE.md"
-            if cursor_tmpl.exists():
-                configs.append((cursor_tmpl, self.target_dir / ".cursorrules"))
-        if "windsurf" in hosts:
-            cursor_tmpl = self.kit_dir / "workflows" / "templates" / "CURSORRULES-TEMPLATE.md"
-            if cursor_tmpl.exists():
-                configs.append((cursor_tmpl, self.target_dir / ".windsurfrules"))
+            for profile in sorted((resolve_agents_dir(self.kit_dir) / "profiles").glob("*.agent.md")):
+                configs.append((profile, self.target_dir / ".github" / "agents" / profile.name))
+
+        template = workflows / "templates" / "CURSORRULES-TEMPLATE.md"
+        for host, filename in (("cursor", ".cursorrules"), ("windsurf", ".windsurfrules")):
+            if host in hosts and template.is_file():
+                configs.append((template, self.target_dir / filename))
+
+        for source, pattern, folder in (
+            (workflows / "recipes", "*.md", "workflows"),
+            (workflows / "templates", "*", "templates"),
+            (self.kit_dir / "references", "**/*.md", "references"),
+        ):
+            for path in sorted(source.glob(pattern)):
+                if path.is_file():
+                    configs.append((path, self.target_dir / "docs" / folder / path.relative_to(source)))
         return configs
+
+    def _plan_config(self, plan: InstallationPlan, src: Optional[Path], dst: Path,
+                     content: Optional[str] = None):
+        rel = str(dst.relative_to(self.target_dir))
+        if not dst.exists() and not dst.is_symlink():
+            action = "create"
+        else:
+            current = calculate_file_hash(dst)
+            desired = (hashlib.sha256(content.encode()).hexdigest() if content is not None
+                       else calculate_file_hash(src))
+            previous = self.existing_manifest
+            if current and current == desired:
+                action = "unchanged"
+            elif self.force or (current and previous and previous.managed_files.get(rel) == current):
+                action = "update"
+            else:
+                action = "conflict"
+                plan.has_conflicts = True
+        plan.operations.append(FileOperation(
+            src, dst, action, is_conflict=action == "conflict", content=content,
+            details=f"User modified config detected at {rel}. Use --force or --backup to update."
+            if action == "conflict" else f"{action} configuration file",
+        ))
 
     def plan(self) -> InstallationPlan:
         plan = InstallationPlan(
             preset=self.preset,
-            mode="copy" if self.copy else "symlink",
+            mode="native" if self.host == "antigravity" else ("copy" if self.copy else "symlink"),
             categories=self.categories,
             host=self.host,
         )
+        skills = []
+        for cat in dict.fromkeys(self.categories):
+            if cat == "_incubator" or Path(cat).name != cat or cat == "..":
+                continue
+            category = self.kit_dir / "skills" / cat
+            if category.is_dir():
+                skills.extend(sorted(s for s in category.iterdir() if s.is_dir()))
 
-        # 1. Plan Skill Installations across host skill roots
-        skills_dir = self.kit_dir / "skills"
-        for target_skills_dir in self._skill_roots():
-            for cat in self.categories:
-                cat_path = skills_dir / cat
-                if not cat_path.exists():
-                    continue
-                for s in sorted(cat_path.iterdir()):
-                    if s.is_dir() and (s / "SKILL.md").exists():
-                        dst = target_skills_dir / s.name
-
-                        if not dst.exists() and not dst.is_symlink():
-                            plan.operations.append(FileOperation(
-                                src=s, dst=dst, action="create", details="Install new skill"
-                            ))
-                        elif dst.is_symlink():
-                            try:
-                                link_target = dst.resolve()
-                                if link_target == s.resolve():
-                                    plan.operations.append(FileOperation(
-                                        src=s, dst=dst, action="unchanged", details="Symlink already matches"
-                                    ))
-                                else:
-                                    plan.operations.append(FileOperation(
-                                        src=s, dst=dst, action="update", details="Update symlink destination"
-                                    ))
-                            except Exception:
-                                plan.operations.append(FileOperation(
-                                    src=s, dst=dst, action="update", details="Fix broken symlink"
-                                ))
-                        else:
-                            is_managed = (self.existing_manifest and s.name in self.existing_manifest.installed_skills)
-                            if is_managed or self.force:
-                                plan.operations.append(FileOperation(
-                                    src=s, dst=dst, action="update", details="Update managed skill copy"
-                                ))
-                            else:
-                                plan.operations.append(FileOperation(
-                                    src=s, dst=dst, action="conflict", is_conflict=True,
-                                    details=f"Unmanaged skill directory exists: {dst}. Use --force to overwrite."
-                                ))
-                                plan.has_conflicts = True
-
-        # 2. Plan Host-Specific Core Configuration Files
-        configs = self._host_configs()
-
-        for src, dst in configs:
-            if not dst.exists():
-                plan.operations.append(FileOperation(
-                    src=src, dst=dst, action="create", details="Create configuration file"
-                ))
-            else:
-                current_hash = calculate_file_hash(dst)
-                src_hash = calculate_file_hash(src)
-                if current_hash == src_hash:
-                    plan.operations.append(FileOperation(
-                        src=src, dst=dst, action="unchanged", details="Identical configuration file"
-                    ))
-                else:
-                    rel = str(dst.relative_to(self.target_dir))
-                    was_managed = (self.existing_manifest and rel in self.existing_manifest.managed_files)
-                    
-                    if was_managed and self.existing_manifest.managed_files[rel] == current_hash:
-                        # File was unmodified by user since last install
-                        plan.operations.append(FileOperation(
-                            src=src, dst=dst, action="update", details="Clean update of unedited configuration"
-                        ))
-                    elif self.force:
-                        plan.operations.append(FileOperation(
-                            src=src, dst=dst, action="update", details="Force update configuration file"
-                        ))
+        if self.host == "antigravity":
+            entries = native_entries(skills, self.target_dir)
+            plan.installed_skills = [name for entry in entries for name in entry["include_only"]]
+            self._plan_config(plan, None, self.target_dir / NATIVE_SKILLS_JSON, render_native_config(entries))
+        else:
+            selected = {}
+            for skill in skills:
+                if is_verified_skill(skill):
+                    selected.setdefault(skill.name, skill)
+            plan.installed_skills = list(selected)
+            for root in _installed_roots(self.target_dir, self.host):
+                for name, skill in selected.items():
+                    dst = root / name
+                    previous = self.existing_manifest
+                    if not dst.exists() and not dst.is_symlink():
+                        action = "create"
+                    elif dst.is_symlink() and dst.resolve() == skill.resolve() and not self.copy:
+                        action = "unchanged"
+                    elif self.force or (previous and not previous.native_mount
+                                        and previous.host == self.host and name in previous.installed_skills):
+                        action = "update"
                     else:
-                        plan.operations.append(FileOperation(
-                            src=src, dst=dst, action="conflict", is_conflict=True,
-                            details=f"User modified config detected at {rel}. Use --force or --backup to update."
-                        ))
+                        action = "conflict"
                         plan.has_conflicts = True
+                    plan.operations.append(FileOperation(
+                        skill, dst, action, is_conflict=action == "conflict",
+                        details=f"Unmanaged skill exists at {dst}" if action == "conflict" else action,
+                    ))
 
+        # Remove only previously installed links that still point into the kit.
+        previous = self.existing_manifest
+        if previous and not previous.native_mount and previous.host == self.host:
+            old_kit = Path(previous.kit_dir or self.kit_dir).resolve()
+            obsolete = set(previous.installed_skills)
+            if self.host != "antigravity":
+                obsolete.difference_update(plan.installed_skills)
+            for root in _installed_roots(self.target_dir, previous.host):
+                for name in sorted(obsolete):
+                    dst = root / name
+                    if (dst.parent == root and dst.is_symlink()
+                            and dst.resolve().is_relative_to(old_kit / "skills")):
+                        plan.operations.append(FileOperation(None, dst, "remove"))
+
+        for src, dst in self._host_configs():
+            self._plan_config(plan, src, dst)
         return plan
 
     def execute(self, plan: InstallationPlan, dry_run: bool = False) -> Dict[str, Any]:
@@ -187,7 +194,7 @@ class InstallationPlanner:
             for op in plan.operations:
                 if op.action == "create":
                     results["created"] += 1
-                elif op.action == "update":
+                elif op.action in ("update", "remove"):
                     results["updated"] += 1
                 elif op.action == "unchanged":
                     results["unchanged"] += 1
@@ -198,20 +205,24 @@ class InstallationPlanner:
         if plan.has_conflicts and not (self.force or self.backup):
             raise RuntimeError("Installation aborted due to file conflicts. Use --backup or inspect conflicts.")
 
+        validate_safe_destination(self.target_dir, self.manifest_mgr.manifest_path)
+        for op in plan.operations:
+            validate_safe_destination(self.target_dir, op.dst.parent)
+            if op.src and not op.src.exists():
+                raise FileNotFoundError(op.src)
+
         backup_dir = None
         if self.backup:
             backup_root = self.target_dir / ".agents" / "backups"
+            validate_safe_destination(self.target_dir, backup_root)
             backup_root.mkdir(parents=True, exist_ok=True)
             backup_dir = Path(tempfile.mkdtemp(prefix="install-", dir=backup_root))
 
         managed_files = {}
-        installed_skills = []
 
         for op in plan.operations:
             if op.action == "unchanged":
                 results["unchanged"] += 1
-                if op.dst.parent.name == "skills" and (op.dst / "SKILL.md").is_file():
-                    installed_skills.append(op.dst.name)
                 if op.dst.is_file():
                     rel = str(op.dst.relative_to(self.target_dir))
                     managed_files[rel] = calculate_file_hash(op.dst)
@@ -241,10 +252,11 @@ class InstallationPlanner:
             elif op.dst.is_dir():
                 shutil.rmtree(op.dst)
 
-            if op.src:
-                if op.dst.parent.name == "skills":
-                    if op.dst.name not in installed_skills:
-                        installed_skills.append(op.dst.name)
+            if op.content is not None:
+                op.dst.write_text(op.content, encoding="utf-8")
+                managed_files[str(op.dst.relative_to(self.target_dir))] = calculate_file_hash(op.dst)
+            elif op.src:
+                if op.src.is_dir():
                     if self.copy:
                         shutil.copytree(op.src, op.dst)
                     else:
@@ -259,15 +271,12 @@ class InstallationPlanner:
             else:
                 results["updated"] += 1
 
-        # Also copy host-relevant agent profiles, workflows, templates, references
-        self._copy_auxiliary_assets()
-
         # Save manifest
         self.manifest_mgr.save_manifest(
             preset=self.preset,
             mode=plan.mode,
             categories=self.categories,
-            installed_skills=sorted(set(installed_skills)),
+            installed_skills=plan.installed_skills,
             managed_files=managed_files,
             host=self.host,
             kit_dir=str(self.kit_dir),
@@ -275,51 +284,31 @@ class InstallationPlanner:
 
         return results
 
-    def _copy_auxiliary_assets(self):
-        """Install host-relevant agent profiles, runbooks, templates, and reference guides."""
-        if self.host in ("copilot", "all"):
-            github_agents_dir = self.target_dir / ".github" / "agents"
-            github_agents_dir.mkdir(parents=True, exist_ok=True)
-            for p in (self.kit_dir / "agents" / "profiles").glob("*.agent.md"):
-                shutil.copy2(p, github_agents_dir / p.name)
 
-        docs_wf_dir = self.target_dir / "docs" / "workflows"
-        docs_tmpl_dir = self.target_dir / "docs" / "templates"
-        docs_ref_dir = self.target_dir / "docs" / "references"
-
-        docs_wf_dir.mkdir(parents=True, exist_ok=True)
-        docs_tmpl_dir.mkdir(parents=True, exist_ok=True)
-        docs_ref_dir.mkdir(parents=True, exist_ok=True)
-
-        for r in (self.kit_dir / "workflows" / "recipes").glob("*.md"):
-            shutil.copy2(r, docs_wf_dir / r.name)
-
-        for t in (self.kit_dir / "workflows" / "templates").iterdir():
-            if t.is_file():
-                shutil.copy2(t, docs_tmpl_dir / t.name)
-
-        for rf in (self.kit_dir / "references").glob("**/*.md"):
-            rel = rf.relative_to(self.kit_dir / "references")
-            dst = docs_ref_dir / rel
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(rf, dst)
+def _installed_roots(target: Path, host: str) -> List[Path]:
+    if host == "all":
+        return [target / ".agents" / "skills", target / ".claude" / "skills"]
+    return [target / (".claude" if host == "claude" else ".agents") / "skills"]
 
 
 def uninstall_managed(target_dir: Path, dry_run: bool = False) -> Dict[str, Any]:
     """Safely uninstall only Agents-kit managed files and skills recorded in the manifest."""
     target = target_dir.resolve()
     mgr = ManifestManager(target)
+    validate_safe_destination(target, mgr.manifest_path)
     manifest = mgr.load_manifest()
     if not manifest:
         return {"found": False, "removed_skills": 0, "removed_files": 0}
 
     removed_skills = 0
     removed_files = 0
-    skill_roots = [target / ".agents" / "skills", target / ".claude" / "skills"]
+    skill_roots = [] if manifest.native_mount else _installed_roots(target, manifest.host)
 
     for skill_name in manifest.installed_skills:
         for root in skill_roots:
             dst = root / skill_name
+            if dst.parent != root or not root.resolve().is_relative_to(target) or skill_name in (".", ".."):
+                continue
             if dst.is_symlink() or dst.exists():
                 removed_skills += 1
                 if not dry_run:
@@ -328,16 +317,13 @@ def uninstall_managed(target_dir: Path, dry_run: bool = False) -> Dict[str, Any]
                     elif dst.is_dir():
                         shutil.rmtree(dst)
 
-    for rel_path in manifest.managed_files:
-        p = (target / rel_path).resolve()
-        if p.is_relative_to(target) and (p.is_file() or p.is_symlink()):
+    for rel_path, expected_hash in manifest.managed_files.items():
+        p = target / rel_path
+        if (p.resolve().is_relative_to(target) and not p.is_symlink() and p.is_file()
+                and calculate_file_hash(p) == expected_hash):
             removed_files += 1
             if not dry_run:
-                p.unlink(missing_ok=True)
-
-    for aux in (target / "docs" / "workflows", target / "docs" / "templates", target / "docs" / "references"):
-        if aux.is_dir() and not dry_run:
-            shutil.rmtree(aux)
+                p.unlink()
 
     if not dry_run and mgr.manifest_path.exists():
         mgr.manifest_path.unlink()

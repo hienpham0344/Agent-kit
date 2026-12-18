@@ -9,6 +9,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Dict, Tuple, Optional, Set, Any
 
+from core.native import read_native_skills
+from core.paths import NATIVE_SKILLS_JSON
 from core.registry import SkillRegistry, SkillMetadata
 from core.detection import StackDetectionResult, detect_project_stack
 from core.intent import extract_intents, IntentExtractionResult
@@ -119,6 +121,9 @@ class SkillRouter:
             )
 
         task_words = intent_res.tokens
+        stemmed_task_words = set(task_words) | {
+            w[:-1] for w in task_words if len(w) >= 5 and w.endswith("s") and not w.endswith("ss")
+        }
         ui_task = any(term in intent_res.normalized_text for term in UI_TASK_TERMS)
         scored: List[Tuple[float, SkillMetadata, List[str]]] = []
 
@@ -132,7 +137,12 @@ class SkillRouter:
 
         active_skills_dir = target_dir / ".agents" / "skills" if target_dir else None
         active_names = None
-        if active_skills_dir and active_skills_dir.is_dir():
+        if target_dir and (target_dir / NATIVE_SKILLS_JSON).is_file():
+            try:
+                active_names = {s.name for s in read_native_skills(target_dir) if (s / "SKILL.md").is_file()}
+            except (ValueError, OSError):
+                active_names = set()
+        elif active_skills_dir and active_skills_dir.is_dir():
             active_names = {
                 entry.name for entry in active_skills_dir.iterdir()
                 if entry.is_dir() and (entry / "SKILL.md").is_file()
@@ -147,20 +157,29 @@ class SkillRouter:
             # 1. Exact Name / Aliases Matching
             skill_name_clean = skill.name.lower().replace("-", " ")
             skill_tokens = set(re.findall(r"\b[a-zA-Z0-9_]{2,}\b", skill_name_clean))
+            stemmed_skill_tokens = skill_tokens | {
+                w[:-1] for w in skill_tokens if len(w) >= 5 and w.endswith("s") and not w.endswith("ss")
+            }
 
-            name_overlap = task_words.intersection(skill_tokens)
+            name_overlap = stemmed_task_words.intersection(stemmed_skill_tokens)
             specific_tokens = skill_tokens - GENERAL_NAME_TOKENS
+            stemmed_specific_tokens = specific_tokens | {
+                w[:-1] for w in specific_tokens if len(w) >= 5 and w.endswith("s") and not w.endswith("ss")
+            }
             broad_intent_match = (
                 ("debugging" in all_intents and skill.name in ("systematic-debugging", "debugging-strategies"))
                 or (ui_task and skill.name == "frontend-ui-engineering")
-                or (database_performance_task and skill.name == "database-query-profiling")
+                or (
+                    database_performance_task
+                    and skill.name in ("database-query-profiling", "database-design", "drizzle-orm-postgres-performance")
+                )
                 or (ci_task and skill.name == "ci-cd-and-automation")
                 or (blockchain_task and "blockchain" in skill.tags)
             )
             explicit_match = any(alias.lower() in intent_res.normalized_text for alias in skill.aliases) or any(
                 trigger.lower() in intent_res.normalized_text for trigger in skill.triggers
             )
-            if not specific_tokens.intersection(task_words) and not broad_intent_match and not explicit_match:
+            if not stemmed_specific_tokens.intersection(stemmed_task_words) and not broad_intent_match and not explicit_match:
                 continue
 
             if name_overlap:
@@ -171,9 +190,13 @@ class SkillRouter:
                 score += 9.0
                 reasons.append("Task requests user interface implementation")
 
-            if database_performance_task and skill.name == "database-query-profiling":
-                score += 14.0
-                reasons.append("Task requests database query profiling")
+            if database_performance_task:
+                if skill.name == "database-query-profiling":
+                    score += 14.0
+                    reasons.append("Task requests database query profiling")
+                elif skill.name in ("database-design", "drizzle-orm-postgres-performance"):
+                    score += 10.0
+                    reasons.append("Task requests database schema/query optimization")
 
             if ci_task and skill.name == "ci-cd-and-automation":
                 score += 9.0

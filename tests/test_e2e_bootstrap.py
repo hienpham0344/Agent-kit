@@ -102,6 +102,38 @@ class TestE2EBootstrap(unittest.TestCase):
             self.assertFalse((claude_proj / ".claude" / "skills" / "systematic-debugging").exists())
             self.assertTrue(user_note.is_file())
 
+    def test_native_install_sync_and_uninstall(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            config = target / ".agents/skills.json"
+            legacy = target / ".agents/skills"
+            for command in (("install", str(target), "--preset", "full"), ("sync", str(target))):
+                result = self._run_cli(*command)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                data = json.loads(config.read_text(encoding="utf-8"))
+                names = [s for entry in data["entries"] for s in entry["include_only"]]
+                self.assertEqual(names[0], "agents-kit-router")
+                self.assertLessEqual(len(names), 25)
+                self.assertFalse(legacy.exists())
+                manifest = json.loads((target / ".agents/agents-kit.manifest.json").read_text())
+                self.assertEqual(manifest["installed_skills"], names)
+                self.assertIn(".agents/skills.json", manifest["managed_files"])
+            result = self._run_cli("doctor", "--project", str(target), "--json")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            health = json.loads(result.stdout)["health"]
+            self.assertEqual(health["active_skills"], len(names))
+            self.assertTrue(health["healthy"])
+            user_skill = legacy / names[0]
+            user_skill.mkdir(parents=True)
+            note = target / "docs/templates/user.md"
+            note.write_text("keep")
+            result = self._run_cli("uninstall", str(target))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertFalse(config.exists())
+            self.assertFalse((target / "AGENTS.md").exists())
+            self.assertTrue(user_skill.is_dir())
+            self.assertEqual(note.read_text(), "keep")
+
     def test_copilot_and_cursor_host_isolations(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -137,7 +169,8 @@ class TestE2EBootstrap(unittest.TestCase):
                 "assert USING_PYYAML is False, 'Expected PyYAML to be blocked'; "
                 "reg = SkillRegistry(kit); "
                 "reg.load_catalog(); "
-                "assert reg.get_total_count() >= 290; "
+                "from core.paths import iter_active_skill_mds; "
+                "assert reg.get_total_count() == len(iter_active_skill_mds(kit / 'skills')) >= 95; "
                 "assert reg.get_skill('systematic-debugging') is not None; "
                 "from tools.skill_linter import lint_all_skills; "
                 "rep = lint_all_skills(kit); "

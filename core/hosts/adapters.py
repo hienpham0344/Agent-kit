@@ -1,18 +1,24 @@
 """
 Native Host Adapters for AI Coding Environments.
 Converts canonical Agent-kit skills and agent profiles into verified, native host formats:
-- Google Antigravity: .agents/skills/, .agents/agents.toml, AGENTS.md
+- Google Antigravity: .agents/skills.json, .agents/agents.toml, AGENTS.md
 - Claude Code: .claude/skills/, .claude/agents/, CLAUDE.md
 - GitHub Copilot / VS Code: .github/agents/*.agent.md, .github/copilot-instructions.md
 - Cursor: .cursorrules
 - Windsurf: .windsurfrules
 """
 
-import os
 import shutil
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Optional
+
+from core.native import native_entries, render_native_config
+from core.paths import (
+    NATIVE_SKILLS_JSON, resolve_agents_dir, resolve_agents_toml, resolve_rule_file,
+    resolve_rules_md, resolve_workflows_dir,
+)
+
 
 class BaseHostAdapter(ABC):
     def __init__(self, kit_dir: Path, target_dir: Path):
@@ -39,38 +45,27 @@ class AntigravityHostAdapter(BaseHostAdapter):
     def host_name(self) -> str:
         return "antigravity"
 
-    def generate_configs(self, skills: List[Path], copy: bool = False) -> List[str]:
-        created = []
-        skills_dest = self.target_dir / ".agents" / "skills"
-        skills_dest.mkdir(parents=True, exist_ok=True)
-
-        for s in skills:
-            dst = skills_dest / s.name
-            if dst.exists() or dst.is_symlink():
-                if dst.is_symlink():
-                    dst.unlink()
-                else:
-                    shutil.rmtree(dst)
-            if copy:
-                shutil.copytree(s, dst)
-            else:
-                dst.symlink_to(s)
-            created.append(str(dst))
+    def generate_configs(self, skills: List[Path], copy: bool = False, max_skills: int = 25) -> List[str]:
+        config = self.target_dir / NATIVE_SKILLS_JSON
+        config.parent.mkdir(parents=True, exist_ok=True)
+        entries = native_entries(skills, self.target_dir, max_skills)
+        config.write_text(render_native_config(entries), encoding="utf-8")
+        created = [str(config)]
 
         # Copy agents.toml and AGENTS.md
         agents_toml = self.target_dir / ".agents" / "agents.toml"
-        shutil.copy2(self.kit_dir / "agents" / "agents.toml", agents_toml)
+        shutil.copy2(resolve_agents_toml(self.kit_dir), agents_toml)
         created.append(str(agents_toml))
 
         agents_md = self.target_dir / "AGENTS.md"
-        shutil.copy2(self.kit_dir / "rules" / "AGENTS.md", agents_md)
+        shutil.copy2(resolve_rules_md(self.kit_dir), agents_md)
         created.append(str(agents_md))
 
         return created
 
     def get_capabilities(self) -> Dict[str, str]:
         return {
-            "skill_discovery": "Supported (native .agents/skills/ scan)",
+            "skill_discovery": "Supported (native .agents/skills.json filtered entries)",
             "subagent_invocation": "Supported (register roles via define_subagent / invoke_subagent using .agents/agents.toml blueprints)",
             "context_isolation": "Supported (branched/isolated workspaces)",
             "mcp_support": "Supported (native MCP server protocol)"
@@ -100,11 +95,11 @@ class CodexHostAdapter(BaseHostAdapter):
             created.append(str(dst))
 
         agents_toml = self.target_dir / ".agents" / "agents.toml"
-        shutil.copy2(self.kit_dir / "agents" / "agents.toml", agents_toml)
+        shutil.copy2(resolve_agents_toml(self.kit_dir), agents_toml)
         created.append(str(agents_toml))
 
         agents_md = self.target_dir / "AGENTS.md"
-        shutil.copy2(self.kit_dir / "rules" / "AGENTS.md", agents_md)
+        shutil.copy2(resolve_rules_md(self.kit_dir), agents_md)
         created.append(str(agents_md))
         return created
 
@@ -141,7 +136,7 @@ class ClaudeCodeHostAdapter(BaseHostAdapter):
 
         # Generate CLAUDE.md from AGENTS.md
         claude_md = self.target_dir / "CLAUDE.md"
-        content = (self.kit_dir / "rules" / "AGENTS.md").read_text(encoding="utf-8")
+        content = (resolve_rules_md(self.kit_dir)).read_text(encoding="utf-8")
         claude_md.write_text(f"# Claude Code Instructions\n\n{content}", encoding="utf-8")
         created.append(str(claude_md))
 
@@ -166,14 +161,14 @@ class CopilotHostAdapter(BaseHostAdapter):
         agents_dir.mkdir(parents=True, exist_ok=True)
 
         # Copy agent profiles to .github/agents/*.agent.md
-        for p in (self.kit_dir / "agents" / "profiles").glob("*.agent.md"):
+        for p in (resolve_agents_dir(self.kit_dir) / "profiles").glob("*.agent.md"):
             dst = agents_dir / p.name
             shutil.copy2(p, dst)
             created.append(str(dst))
 
         # Copilot instructions
         copilot_ins = self.target_dir / ".github" / "copilot-instructions.md"
-        shutil.copy2(self.kit_dir / "rules" / "copilot-instructions.md", copilot_ins)
+        shutil.copy2(resolve_rule_file(self.kit_dir, "copilot-instructions.md"), copilot_ins)
         created.append(str(copilot_ins))
 
         return created
@@ -194,7 +189,7 @@ class CursorHostAdapter(BaseHostAdapter):
     def generate_configs(self, skills: List[Path], copy: bool = False) -> List[str]:
         created = []
         cursorrules = self.target_dir / ".cursorrules"
-        tmpl = self.kit_dir / "workflows" / "templates" / "CURSORRULES-TEMPLATE.md"
+        tmpl = resolve_workflows_dir(self.kit_dir) / "templates" / "CURSORRULES-TEMPLATE.md"
         if tmpl.exists():
             shutil.copy2(tmpl, cursorrules)
             created.append(str(cursorrules))
@@ -216,7 +211,7 @@ class WindsurfHostAdapter(BaseHostAdapter):
     def generate_configs(self, skills: List[Path], copy: bool = False) -> List[str]:
         created = []
         windsurfrules = self.target_dir / ".windsurfrules"
-        tmpl = self.kit_dir / "workflows" / "templates" / "CURSORRULES-TEMPLATE.md"
+        tmpl = resolve_workflows_dir(self.kit_dir) / "templates" / "CURSORRULES-TEMPLATE.md"
         if tmpl.exists():
             shutil.copy2(tmpl, windsurfrules)
             created.append(str(windsurfrules))

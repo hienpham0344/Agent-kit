@@ -4,6 +4,7 @@ Verifies that native configuration files and skill directories are generated acc
 without overwriting or path traversal.
 """
 
+import json
 import tempfile
 import shutil
 import unittest
@@ -28,7 +29,7 @@ class TestHostAdapters(unittest.TestCase):
         self.target = Path(self.temp_dir)
         self.sample_skills = [
             KIT_DIR / "skills" / "engineering-core" / "systematic-debugging",
-            KIT_DIR / "skills" / "security-redteam" / "jwt-vulnerabilities-remediation"
+            KIT_DIR / "skills" / "ops-guardrails" / "agents-kit-router"
         ]
 
     def tearDown(self):
@@ -37,7 +38,12 @@ class TestHostAdapters(unittest.TestCase):
     def test_antigravity_adapter(self):
         adapter = AntigravityHostAdapter(KIT_DIR, self.target)
         created = adapter.generate_configs(self.sample_skills, copy=True)
-        self.assertTrue((self.target / ".agents" / "skills" / "systematic-debugging").exists())
+        config = self.target / ".agents" / "skills.json"
+        self.assertIn(str(config), created)
+        entries = json.loads(config.read_text(encoding="utf-8"))["entries"]
+        self.assertEqual(entries[0]["include_only"], ["agents-kit-router"])
+        self.assertEqual(entries[1]["include_only"], ["systematic-debugging"])
+        self.assertFalse((self.target / ".agents" / "skills").exists())
         self.assertTrue((self.target / ".agents" / "agents.toml").exists())
         self.assertTrue((self.target / "AGENTS.md").exists())
         caps = adapter.get_capabilities()

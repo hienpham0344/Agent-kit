@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agents-kit"
-version = "4.4.0"
+version = "5.0.0"
 description = "Universal AI engineering skills, subagent blueprints, SDLC workflows, and project bootstrap CLI."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -19,3 +19,7 @@ agents-kit = "core.cli_entry:main"
 
 [tool.setuptools.packages.find]
 include = ["core*", "tools*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

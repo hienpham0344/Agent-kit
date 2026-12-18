@@ -17,7 +17,12 @@ from pathlib import Path
 from typing import Dict, Any, List
 
 KIT_DIR = Path(__file__).resolve().parent.parent
-MCP_DIR = KIT_DIR / "mcp"
+if __package__ in (None, ""):
+    sys.path.insert(0, str(KIT_DIR))
+
+from core.paths import resolve_mcp_dir
+
+MCP_DIR = resolve_mcp_dir(KIT_DIR)
 SERVERS_FILE = MCP_DIR / "servers.json"
 
 HARDCODED_PATH_RE = re.compile(r"(/home/[^/\"'\s]+|/Users/[^/\"'\s]+|[A-Za-z]:\\\\Users\\\\[^\\\\\"'\s]+)")

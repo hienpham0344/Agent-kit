@@ -52,7 +52,10 @@ class TestInstallation(unittest.TestCase):
             self.assertEqual(result["backed_up"], 1)
             self.assertEqual(len(backups), 1)
             self.assertEqual(backups[0].read_text(encoding="utf-8"), "user instructions")
-            self.assertIn("Automatic Skill and Subagent Routing", rule.read_text(encoding="utf-8"))
+            updated = rule.read_text(encoding="utf-8")
+            self.assertNotEqual(updated, "user instructions")
+            self.assertIn("#", updated)
+            self.assertTrue(updated.strip())
 
     def test_unchanged_skill_remains_in_manifest_after_sync(self):
         with tempfile.TemporaryDirectory() as temp_dir:

@@ -1,7 +1,6 @@
 """Read-only diagnosis and safe repair of Agents-kit installations."""
 
 import json
-import os
 import re
 import shutil
 import sys
@@ -10,6 +9,11 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 from core.manifest import ManifestManager, calculate_file_hash
+from core.native import read_native_skills
+from core.paths import (
+    NATIVE_SKILLS_JSON, iter_active_skill_mds, resolve_agents_dir, resolve_mcp_dir,
+    resolve_skills_json, resolve_workflows_dir,
+)
 from core.presets import CONTEXT_BUDGET_CRITICAL, CONTEXT_BUDGET_WARN
 from core.registry import SkillRegistry, USING_PYYAML
 from core.security import validate_skill_name
@@ -31,6 +35,7 @@ class ProjectHealth:
     context_budget_status: str = "OK"
     detected_hosts: List[str] = field(default_factory=list)
     host: str = "antigravity"
+    warnings: List[str] = field(default_factory=list)
 
     @property
     def healthy(self) -> bool:
@@ -70,12 +75,15 @@ def inspect_project(project: Path, kit_dir: Path) -> ProjectHealth:
         if (project / marker).is_file():
             detected_hosts.append(host_label)
 
-    if project == kit_dir.resolve():
-        return ProjectHealth(
-            status="SOURCE",
-            instructions_present=(project / "AGENTS.md").is_file(),
-            detected_hosts=detected_hosts,
-        )
+    native = (project / NATIVE_SKILLS_JSON).is_file()
+    invalid_paths = []
+    mounts = []
+    if native:
+        detected_hosts.append("antigravity")
+        try:
+            mounts = read_native_skills(project)
+        except (OSError, ValueError) as exc:
+            invalid_paths.append(f"{NATIVE_SKILLS_JSON}: {exc}")
 
     manifest_manager = ManifestManager(project)
     manifest_path = manifest_manager.manifest_path
@@ -83,33 +91,42 @@ def inspect_project(project: Path, kit_dir: Path) -> ProjectHealth:
 
     host = manifest.host if manifest else "antigravity"
     skill_roots = [project / ".agents" / "skills", project / ".claude" / "skills"]
-    entries = []
+    entries = list(mounts)
+    warnings = []
     for root in skill_roots:
-        if root.is_dir():
-            entries.extend(root.iterdir())
+        if not root.is_dir():
+            continue
+        legacy = list(root.iterdir())
+        if root == skill_roots[0]:
+            symlinks = sum(entry.is_symlink() for entry in legacy)
+            if symlinks > 25:
+                warnings.append(f"Legacy .agents/skills/ contains {symlinks} symlinks (limit 25)")
+            if native:
+                continue
+        entries.extend(legacy)
 
-    active = [entry for entry in entries if entry.is_dir() and (entry / "SKILL.md").is_file()]
-    broken = sorted({
-        entry.name for entry in entries
-        if not (entry / "SKILL.md").is_file()
-    })
+    active_names = {entry.name for entry in entries if (entry / "SKILL.md").is_file()}
+    broken = sorted({entry.name for entry in entries if not (entry / "SKILL.md").is_file()})
 
-    if manifest_path.exists() and manifest is None:
+    if project == kit_dir.resolve():
+        status = "SOURCE"
+    elif manifest_path.exists() and manifest is None:
         status = "INVALID"
     elif manifest:
         status = "MANAGED" if manifest.installed_skills else "INCOMPLETE"
-    elif entries:
+    elif entries or native:
         status = "UNMANAGED"
     else:
         status = "UNINSTALLED"
 
-    active_names = {entry.name for entry in active}
     health = ProjectHealth(
         status=status,
-        active_skills=len(active),
+        active_skills=len(active_names),
         broken_skills=broken,
+        warnings=warnings,
+        invalid_paths=invalid_paths,
         instructions_present=any((project / f).is_file() for f in ("AGENTS.md", "CLAUDE.md", ".cursorrules", ".windsurfrules")),
-        context_budget_status=_budget_status(len(active)),
+        context_budget_status=_budget_status(len(active_names)),
         detected_hosts=detected_hosts,
         host=host,
     )
@@ -145,22 +162,25 @@ def inspect_kit_environment(kit_dir: Path) -> Dict[str, Any]:
     validation = registry.validate_registry()
 
     skill_count = registry.get_total_count()
-    agent_count = len(list((kit_dir / "agents" / "profiles").glob("*.agent.md")))
-    recipe_count = len(list((kit_dir / "workflows" / "recipes").glob("*.md")))
-    template_count = len([t for t in (kit_dir / "workflows" / "templates").iterdir() if t.is_file()])
+    agent_count = len(list((resolve_agents_dir(kit_dir) / "profiles").glob("*.agent.md")))
+    workflows = resolve_workflows_dir(kit_dir)
+    recipe_count = len(list((workflows / "recipes").glob("*.md")))
+    template_count = len([t for t in (workflows / "templates").glob("*") if t.is_file()])
     ref_count = len(list((kit_dir / "references").glob("**/*.md")))
 
-    skills_json_path = kit_dir / "skills.json"
+    skills_json_path = resolve_skills_json(kit_dir)
+    catalog_paths = set()
     skills_json_count = None
     if skills_json_path.is_file():
         try:
             data = json.loads(skills_json_path.read_text(encoding="utf-8"))
-            skills_json_count = len(data.get("skills", []))
+            skills_json_count = len(data["skills"])
+            catalog_paths = {item["path"] for item in data["skills"]}
         except Exception:
             skills_json_count = -1
 
     mcp_portability_warnings: List[str] = []
-    servers_file = kit_dir / "mcp" / "servers.json"
+    servers_file = resolve_mcp_dir(kit_dir) / "servers.json"
     if servers_file.is_file():
         text = servers_file.read_text(encoding="utf-8", errors="ignore")
         for match in HARDCODED_PATH_RE.findall(text):
@@ -184,7 +204,19 @@ def inspect_kit_environment(kit_dir: Path) -> Dict[str, Any]:
         }.items()
     }
 
-    catalog_synced = skills_json_count is None or skills_json_count == skill_count
+    active_paths = {skill.rel_path for skill in registry.list_all()}
+    catalog_synced = skills_json_count is None or (
+        skills_json_count == skill_count and active_paths == catalog_paths
+    )
+    # The native bootstrap router may be mounted separately from the exported catalog.
+    router = "skills/ops-guardrails/agents-kit-router/SKILL.md"
+    standalone_router = False
+    if (skills_json_count == skill_count - 1 and active_paths - catalog_paths == {router}
+            and (kit_dir / NATIVE_SKILLS_JSON).is_file()):
+        try:
+            standalone_router = (kit_dir / router).parent in read_native_skills(kit_dir)
+        except (OSError, ValueError):
+            pass
     kit_healthy = (
         sys.version_info >= (3, 11)
         and skill_count > 0
@@ -192,7 +224,7 @@ def inspect_kit_environment(kit_dir: Path) -> Dict[str, Any]:
         and recipe_count > 0
         and template_count > 0
         and ref_count > 0
-        and catalog_synced
+        and (catalog_synced or standalone_router)
         and not validation.missing_dependencies
         and not validation.broken_paths
         and not validation.circular_dependencies
@@ -204,6 +236,7 @@ def inspect_kit_environment(kit_dir: Path) -> Dict[str, Any]:
         "tools": tools_status,
         "catalog": {
             "skills": skill_count,
+            "incubator_skills": len(iter_active_skill_mds(kit_dir / "skills" / "_incubator")),
             "skills_json": skills_json_count,
             "skills_json_synced": catalog_synced,
             "agents": agent_count,

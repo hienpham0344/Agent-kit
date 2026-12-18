@@ -9,15 +9,17 @@ Verifies all skills against formatting, naming, reference integrity, and securit
 - No dangerous unescaped shell commands, remote shell pipes, or hardcoded secrets
 """
 
+import argparse
 import re
 import sys
 from pathlib import Path
-from typing import Dict, Any, Set
+from typing import Any, Dict, List, Optional
 
 KIT_DIR = Path(__file__).resolve().parent.parent
 if str(KIT_DIR) not in sys.path:
     sys.path.insert(0, str(KIT_DIR))
 
+from core.paths import is_incubator_skill_path
 from core.registry import parse_frontmatter
 
 DANGEROUS_PATTERNS = [
@@ -39,7 +41,13 @@ def _resolve_ref_target(rel_ref: str, skill_md: Path, kit_dir: Path) -> Path:
     return skill_md.parent / rel_ref
 
 
-def lint_all_skills(kit_dir: Path = KIT_DIR) -> Dict[str, Any]:
+def lint_all_skills(kit_dir: Path = KIT_DIR, include_incubator: bool = False) -> Dict[str, Any]:
+    return lint_skills(kit_dir=kit_dir, include_incubator=include_incubator)
+
+
+def lint_skills(targets: Optional[List[Path]] = None, kit_dir: Path = KIT_DIR,
+                *, include_incubator: bool = False) -> Dict[str, Any]:
+    kit_dir = kit_dir.resolve()
     skills_dir = kit_dir / "skills"
     results: Dict[str, Any] = {
         "total_scanned": 0,
@@ -48,16 +56,32 @@ def lint_all_skills(kit_dir: Path = KIT_DIR) -> Dict[str, Any]:
         "warnings": [],
     }
 
-    if not skills_dir.exists():
-        results["errors"].append("skills directory does not exist.")
-        return results
+    files = set()
+    for target in targets or [skills_dir]:
+        path = Path(target)
+        if not path.is_absolute() and not path.exists():
+            path = kit_dir / path
+        path = path.absolute()
+        if path.is_file() and path.name == "SKILL.md":
+            matches = [path]
+        elif path.is_dir() and (path / "SKILL.md").is_file():
+            matches = [path / "SKILL.md"]
+        elif path == skills_dir and path.is_dir() and not include_incubator:
+            matches = [md for child in path.iterdir() if child.name != "_incubator"
+                       for md in child.rglob("SKILL.md")]
+        elif path.is_dir():
+            matches = list(path.rglob("SKILL.md"))
+        else:
+            matches = []
+        if not matches and (targets or not path.is_dir()):
+            results["errors"].append(f"No SKILL.md found at {target}")
+        files.update(md for md in matches if include_incubator or not is_incubator_skill_path(md, skills_dir))
 
     seen_top_level_names: Dict[str, str] = {}
-    top_level_files: Set[Path] = set(skills_dir.glob("*/*/SKILL.md"))
-
-    for sm in sorted(skills_dir.glob("**/SKILL.md")):
+    for sm in sorted(files):
         results["total_scanned"] += 1
-        rel_path = str(sm.relative_to(kit_dir))
+        previous_errors = len(results["errors"])
+        rel_path = str(sm.relative_to(kit_dir) if sm.is_relative_to(kit_dir) else sm)
         content = sm.read_text(encoding="utf-8", errors="ignore")
 
         # 1. Check Frontmatter presence
@@ -87,7 +111,7 @@ def lint_all_skills(kit_dir: Path = KIT_DIR) -> Dict[str, Any]:
                     results["warnings"].append(
                         f"{rel_path}: Name '{name}' contains non-lowercase or special characters."
                     )
-                if sm in top_level_files:
+                if sm.parent.parent.parent == skills_dir:
                     if name in seen_top_level_names:
                         results["errors"].append(
                             f"{rel_path}: Duplicate top-level skill name '{name}' (already defined in {seen_top_level_names[name]})."
@@ -129,15 +153,20 @@ def lint_all_skills(kit_dir: Path = KIT_DIR) -> Dict[str, Any]:
                 if not target.exists():
                     results["errors"].append(f"{rel_path}: Broken markdown link `{link}`.")
 
-        results["valid"] += 1
+        if len(results["errors"]) == previous_errors:
+            results["valid"] += 1
 
     return results
 
 
-def main() -> None:
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Lint skills, categories or SKILL.md files")
+    parser.add_argument("targets", type=Path, nargs="*")
+    parser.add_argument("--include-incubator", action="store_true")
+    args = parser.parse_args(argv)
     print("\n🔍 RUNNING SKILL LINTER & SECURITY AUDIT")
     print("=" * 65)
-    r = lint_all_skills()
+    r = lint_skills(args.targets, include_incubator=args.include_incubator)
     print(f"Total skills scanned : {r['total_scanned']}")
     print(f"Valid skills         : {r['valid']}")
     print(f"Errors found         : {len(r['errors'])}")
@@ -153,10 +182,11 @@ def main() -> None:
             print(f"  • {w}")
 
     if r["errors"]:
-        sys.exit(1)
+        return 1
 
     print("\n🎉 ALL SKILLS PASSED QUALITY & SECURITY LINTING!\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

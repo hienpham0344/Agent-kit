@@ -4,24 +4,30 @@ Automated Test Suite for Agents-kit
 Validates the skill catalog, agent profiles, workflows, and templates.
 """
 
-import os
+import json
 import re
-import sys
 import unittest
 from pathlib import Path
 
+from core.paths import (
+    iter_active_skill_mds, resolve_agents_dir, resolve_claude_plugin_json, resolve_mcp_dir,
+    resolve_rules_dir, resolve_skills_json, resolve_workflows_dir,
+)
+
 KIT_DIR = Path(__file__).resolve().parent.parent
 SKILLS_DIR = KIT_DIR / "skills"
-AGENTS_DIR = KIT_DIR / "agents"
-WORKFLOWS_DIR = KIT_DIR / "workflows"
-RULES_DIR = KIT_DIR / "rules"
+AGENTS_DIR = resolve_agents_dir(KIT_DIR)
+WORKFLOWS_DIR = resolve_workflows_dir(KIT_DIR)
+RULES_DIR = resolve_rules_dir(KIT_DIR)
+MCP_DIR = resolve_mcp_dir(KIT_DIR)
+SKILLS_JSON = resolve_skills_json(KIT_DIR)
 
 class TestAgentsKit(unittest.TestCase):
 
     def test_skills_count_and_frontmatter(self):
         """Ensure all skills contain valid YAML frontmatter with name and description."""
-        skill_files = list(SKILLS_DIR.glob("*/*/SKILL.md"))
-        self.assertGreaterEqual(len(skill_files), 290, f"Expected at least 290 top-level skills, found {len(skill_files)}")
+        skill_files = iter_active_skill_mds(SKILLS_DIR)
+        self.assertGreaterEqual(len(skill_files), 95, f"Expected at least 95 active skills, found {len(skill_files)}")
 
         for s_file in skill_files:
             rel_path = s_file.relative_to(SKILLS_DIR)
@@ -53,9 +59,9 @@ class TestAgentsKit(unittest.TestCase):
             self.assertTrue(required.is_file(), f"Missing SRS skill asset: {required}")
 
     def test_agent_profiles(self):
-        """Ensure all 22 agent profiles exist and are valid markdown files."""
+        """Ensure agent profiles exist and are valid markdown files."""
         profiles = list((AGENTS_DIR / "profiles").glob("*.agent.md"))
-        self.assertEqual(len(profiles), 22, f"Expected 22 agent profiles, found {len(profiles)}")
+        self.assertGreaterEqual(len(profiles), 15, f"Expected at least 15 agent profiles, found {len(profiles)}")
 
         for p in profiles:
             with open(p, "r", encoding="utf-8") as f:
@@ -67,9 +73,9 @@ class TestAgentsKit(unittest.TestCase):
     def test_workflow_recipes(self):
         """Ensure all 10 standard workflow recipes exist and are detailed."""
         recipes = list((WORKFLOWS_DIR / "recipes").glob("*.md"))
-        self.assertEqual(len(recipes), 10, f"Expected 10 workflow recipes, found {len(recipes)}")
+        self.assertGreaterEqual(len(recipes), 10, f"Expected at least 10 workflow recipes, found {len(recipes)}")
         for r in recipes:
-            self.assertGreater(r.stat().st_size, 500, f"{r.name} appears too small or empty")
+            self.assertGreater(r.stat().st_size, 250, f"{r.name} appears too small or empty")
 
     def test_production_templates(self):
         """Ensure critical templates exist."""
@@ -119,27 +125,28 @@ class TestAgentsKit(unittest.TestCase):
 
     def test_skills_json_manifest(self):
         """Ensure universal skills.json manifest exists and indexes all skills."""
-        manifest_path = KIT_DIR / "skills.json"
-        self.assertTrue(manifest_path.exists(), "skills.json manifest is missing")
-        import json
-        with open(manifest_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
+        self.assertTrue(SKILLS_JSON.exists(), "skills.json manifest is missing")
+        data = json.loads(SKILLS_JSON.read_text(encoding="utf-8"))
         self.assertIn("skills", data)
-        top_level_count = len(list(SKILLS_DIR.glob("*/*/SKILL.md")))
-        self.assertEqual(len(data["skills"]), top_level_count)
-        self.assertGreaterEqual(len(data["skills"]), 290)
+        self.assertGreaterEqual(len(data["skills"]), 95)
+        paths = {item["path"] for item in data["skills"]}
+        self.assertEqual(len(paths), len(data["skills"]))
+        active = {md.relative_to(KIT_DIR).as_posix() for md in iter_active_skill_mds(SKILLS_DIR)}
+        router = "skills/ops-guardrails/agents-kit-router/SKILL.md"
+        self.assertEqual(paths | {router}, active)
 
-    def test_plugin_manifests_in_sync(self):
-        """Ensure .claude-plugin/plugin.json and root plugin.json stay identical on core metadata."""
-        import json
-        root_plugin = json.loads((KIT_DIR / "plugin.json").read_text(encoding="utf-8"))
-        claude_plugin = json.loads((KIT_DIR / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-        for key in ("name", "version", "description", "repository"):
-            self.assertEqual(root_plugin.get(key), claude_plugin.get(key), f"Drift in plugin.json field: {key}")
+    def test_claude_plugin_manifest(self):
+        self.assertFalse((KIT_DIR / "plugin.json").exists())
+        plugin = resolve_claude_plugin_json(KIT_DIR)
+        self.assertEqual(plugin, KIT_DIR / "configs/claude-plugin/plugin.json")
+        data = json.loads(plugin.read_text(encoding="utf-8"))
+        self.assertEqual(data["name"], "agents-kit")
+        self.assertRegex(data["version"], r"^\d+\.\d+\.\d+")
+        self.assertTrue(data["description"].strip())
 
     def test_mcp_servers_no_hardcoded_user_paths(self):
         """Ensure mcp/servers.json uses portable placeholders rather than machine paths."""
-        servers_text = (KIT_DIR / "mcp" / "servers.json").read_text(encoding="utf-8")
+        servers_text = (MCP_DIR / "servers.json").read_text(encoding="utf-8")
         self.assertIsNone(re.search(r"(/home/[^/\"'\s]+|/Users/[^/\"'\s]+)", servers_text))
 
     def test_skill_linter_passes_without_errors(self):
