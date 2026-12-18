@@ -2,7 +2,7 @@
 name: Anti-Slop Art Director & Visual Polish
 description: "Enforces distinctive visual identity, bespoke typography, curated color palettes, authentic aesthetic directions (minimalist/brutalist/soft), and anti-AI-slop styling."
 tools: ['read', 'write', 'mcp']
-skills: ['design-taste-frontend', 'minimalist-skill', 'brutalist-skill', 'soft-skill', 'image-to-code-skill', 'brandkit']
+skills: ['impeccable', 'frontend-design', 'better-ui', 'better-typography', 'better-colors', 'minimalist-skill', 'brutalist-skill', 'soft-skill']
 user-invocable: true
 ---
 

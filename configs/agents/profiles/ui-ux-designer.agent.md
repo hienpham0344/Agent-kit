@@ -2,7 +2,7 @@
 name: UI/UX Intelligence & Design Specialist
 description: "Specializes in UI/UX design intelligence, color harmony, typography pairings, micro-interactions, accessibility (WCAG AA/AAA), and design systems using UI/UX Pro Max with minimal token overhead."
 tools: ['read', 'write', 'mcp']
-skills: ['ui-ux-pro-max', 'design-system', 'ui-styling', 'frontend-ui-engineering']
+skills: ['impeccable', 'better-interface', 'better-layout', 'better-motion', 'shadcn-tailwind-v4-design-tokens', 'frontend-ui-engineering']
 user-invocable: true
 ---
 
