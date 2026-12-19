@@ -103,14 +103,14 @@ def cmd_list(as_json: bool = False):
     print()
 
 
-def cmd_doctor(as_json: bool = False):
+def cmd_doctor(as_json: bool = False) -> int:
     servers = load_servers()
     items = [check_server_health(name, cfg) for name, cfg in servers.items()]
     portability_issues = [w for h in items for w in h["portability_warnings"]]
 
     if as_json:
         print(json.dumps({"portability_ok": not portability_issues, "servers": items}, indent=2))
-        return
+        return int(bool(portability_issues))
 
     print("\n🩺 MCP ECOSYSTEM DOCTOR & PROTOCOL READINESS CHECK")
     print("=" * 70)
@@ -125,6 +125,7 @@ def cmd_doctor(as_json: bool = False):
             print(f"  • ⚠️ {w}")
         print(f"  • Level 4 - Verified Connectivity  : {h['message']}")
         print()
+    return int(bool(portability_issues))
 
 
 def cmd_verify(name: str):
@@ -154,7 +155,7 @@ def main():
     if not clean_args or clean_args[0] == "list":
         cmd_list(as_json=as_json)
     elif clean_args[0] == "doctor":
-        cmd_doctor(as_json=as_json)
+        sys.exit(cmd_doctor(as_json=as_json))
     elif clean_args[0] == "verify" and len(clean_args) > 1:
         cmd_verify(clean_args[1])
     else:

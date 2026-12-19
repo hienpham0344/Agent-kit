@@ -118,6 +118,33 @@ def remove_vietnamese_accents(text: str) -> str:
     text = text.replace('đ', 'd').replace('Đ', 'd')
     return text.lower()
 
+
+def has_term(text: str, term: str) -> bool:
+    """Match a whole term, allowing a regular English plural on its last word."""
+    if not term:
+        return False
+    pattern = re.escape(term).replace(r"\ ", r"[\s-]+")
+    if len(term) >= 2 and term[-1].isalpha():
+        if term.endswith("y") and term[-2].isalpha() and term[-2] not in "aeiou":
+            pattern = pattern[:-1] + "(?:y|ies)"
+        elif term.endswith(("s", "x", "z", "ch", "sh")):
+            pattern += "(?:es)?"
+        else:
+            pattern += "s?"
+    return re.search(r"(?<!\w)" + pattern + r"(?!\w)", text) is not None
+
+
+def singular_token(word: str) -> str:
+    """Return the singular candidate used for skill name and index lookups."""
+    if len(word) < 5 or not word.isalpha() or word.endswith(("ss", "us", "is")):
+        return word
+    if word.endswith("ies"):
+        return word[:-3] + "y"
+    if word.endswith(("sses", "xes", "zes", "ches", "shes")):
+        return word[:-2]
+    return word.removesuffix("s")
+
+
 @dataclass
 class IntentExtractionResult:
     original_text: str
@@ -135,8 +162,8 @@ def extract_intents(task_description: str) -> IntentExtractionResult:
     # Match one normalized corpus so accented Vietnamese does not score twice.
     corpus = norm_no_accents
 
-    # Extract tokens
-    words = re.findall(r"\b[a-zA-Z0-9_\-\.]{2,}\b", norm_no_accents)
+    # Split skill slugs into the same words as their space-separated names.
+    words = re.findall(r"\b[a-zA-Z0-9_.]{2,}\b", norm_no_accents)
     tokens = set(words)
 
     # Score intents
@@ -144,7 +171,7 @@ def extract_intents(task_description: str) -> IntentExtractionResult:
     for intent, patterns in INTENT_PATTERNS.items():
         score = 0.0
         for pat in patterns:
-            if re.search(r"\b" + re.escape(pat) + r"\b", corpus):
+            if has_term(corpus, pat):
                 score += 2.0
         if score > 0:
             intent_scores[intent] = score

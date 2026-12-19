@@ -12,7 +12,7 @@ from typing import Dict, List, Optional, Any, Set
 
 from core.paths import resolve_agents_toml
 from core.registry import SkillRegistry
-from core.intent import IntentExtractionResult
+from core.intent import IntentExtractionResult, has_term
 
 DELEGATION_NONE = "none"            # Main agent handles task directly (e.g. trivial/simple edit)
 DELEGATION_SPECIALIST = "specialist" # Exactly 1 specialized subagent (e.g. deep Spring Boot, Security, QA)
@@ -64,6 +64,7 @@ class AgentRegistry:
             return
 
         self._agents.clear()
+        self._loaded = False
         if not self.toml_path.exists():
             return
 
@@ -73,10 +74,23 @@ class AgentRegistry:
         raw_agents = {}
         for section in ("agents", "gemini_native_roles", "codex_offload_profiles", "specialist_blueprints"):
             roles = data.get(section, {})
-            if isinstance(roles, dict):
-                raw_agents.update((key, info) for key, info in roles.items() if isinstance(info, dict))
+            if not isinstance(roles, dict):
+                raise ValueError(f"Expected a table for {section}")
+            for key, info in roles.items():
+                if key == "version" and not isinstance(info, dict):
+                    continue
+                if not key.strip() or not isinstance(info, dict) or not info:
+                    raise ValueError(f"Invalid agent profile in {section}: {key!r}")
+                raw_agents[key] = info
 
         for agent_id, info in raw_agents.items():
+            for field_name in ("skills", "tools"):
+                values = info.get(field_name, [])
+                if not isinstance(values, list) or not all(isinstance(v, str) and v.strip() for v in values):
+                    raise ValueError(f"Agent {agent_id}: {field_name} must be a list of non-empty strings")
+            for field_name in ("name", "role", "description", "system_prompt"):
+                if field_name in info and not isinstance(info[field_name], str):
+                    raise ValueError(f"Agent {agent_id}: {field_name} must be a string")
             req_skills = info.get("skills", [])
             missing = [s for s in req_skills if not self.skill_registry.get_skill(s)]
 
@@ -126,7 +140,7 @@ class AgentRouter:
             "typo", "fix typo", "rename variable", "fix spelling", "cap nhat comment", "sua chinh ta",
             "doi ten bien", "copyright", "hello", "xin chao", "joke", "weather", "essay", "just testing"
         ]
-        if any(m in task_lower for m in trivial_markers):
+        if any(has_term(task_lower, m) for m in trivial_markers):
             return AgentRoutingResult(
                 task=task,
                 delegation_policy=DELEGATION_NONE,

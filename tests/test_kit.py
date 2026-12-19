@@ -163,7 +163,8 @@ class TestAgentsKit(unittest.TestCase):
 
     def test_doctor_does_not_claim_host_integration_is_verified(self):
         import subprocess
-        res = subprocess.run([str(KIT_DIR / "bin" / "agents-kit"), "doctor"], capture_output=True, text=True)
+        res = subprocess.run([str(KIT_DIR / "bin" / "agents-kit"), "doctor", "--project", str(KIT_DIR)],
+                             capture_output=True, text=True)
         self.assertEqual(res.returncode, 0)
         self.assertIn("Codex/MCP integration not checked", res.stdout)
         self.assertNotIn("100% HEALTHY", res.stdout)

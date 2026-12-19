@@ -17,11 +17,22 @@ if sys.flags.no_site and not ROUTE_ONLY:
 import os
 
 # Add project root to sys.path without importing pathlib on the ROUTE_ONLY fast path
-_KIT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_KIT_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.path.insert(0, _KIT_ROOT)
 
 # Keep the indexed route command independent of pathlib, argparse, full registry, YAML and host adapters.
 if ROUTE_ONLY:
+    def _index_query(query):
+        # The compact index scores individual words and has no trigger metadata.
+        # Keep the original terms, adding singular candidates for plural phrases.
+        from core.skill_index import _words
+        words = _words(query.lower())
+        if len(words) < 2 or not any(w.endswith("s") for w in words):
+            return query
+        from core.intent import singular_token
+        variants = {singular_token(w) for w in words} - set(words)
+        return " ".join([query, *sorted(variants)])
+
     _argv = sys.argv[2:]
     if _argv and "-h" not in _argv and "--help" not in _argv:
         _top, _as_json, _pos, _idx, _ok = 5, False, [], 0, True
@@ -46,7 +57,7 @@ if ROUTE_ONLY:
             import json
             from core.skill_index import route_skills
             try:
-                _results = route_skills(_KIT_ROOT, _pos[0], _top)
+                _results = route_skills(_KIT_ROOT, _index_query(_pos[0]), _top)
             except (OSError, ValueError, KeyError, TypeError) as _exc:
                 raise SystemExit(f"Cannot read router index: {_exc}") from _exc
             if _as_json:
@@ -60,7 +71,9 @@ if ROUTE_ONLY:
     from core.cli import add_route_arguments, cmd_route
     route_parser = argparse.ArgumentParser(prog="agents-kit route")
     add_route_arguments(route_parser)
-    cmd_route(route_parser.parse_args(_argv), Path(_KIT_ROOT))
+    _options = route_parser.parse_args(_argv)
+    _options.query = _index_query(_options.query)
+    cmd_route(_options, Path(_KIT_ROOT))
     sys.exit(0)
 
 from pathlib import Path
@@ -351,8 +364,10 @@ def cmd_plan(args):
 
 def cmd_agents(args):
     """Inspect and validate configured subagent profiles."""
-    agent_router = AgentRouter(KIT_DIR)
-    agents = agent_router.agent_registry.list_all()
+    try:
+        agents = AgentRouter(KIT_DIR).agent_registry.list_all()
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"Cannot load agent registry: {exc}") from exc
 
     if args.action == "list":
         print(f"\n🤖 CONFIGURED SUBAGENTS ({len(agents)} profiles)")
@@ -371,13 +386,15 @@ def cmd_agents(args):
         print(f"Ready for Invocation : {ready_count}")
         print(f"Missing Dependencies : {len(agents) - ready_count}")
         print("=" * 65)
+        if not agents:
+            raise SystemExit("No agent profiles found in the registry.")
         if ready_count == len(agents):
-            print("🎉 ALL 22 SUBAGENTS ARE FULLY COMPATIBLE & READY!\n")
+            print(f"🎉 ALL {len(agents)} SUBAGENTS ARE FULLY COMPATIBLE & READY!\n")
         else:
             for a in agents:
                 if not a.is_ready:
                     print(f"  ❌ {a.id}: missing skills {a.missing_skills}")
-            print()
+            sys.exit(1)
 
 def cmd_audit(args):
     target = Path(args.target).resolve()
@@ -582,9 +599,14 @@ def cmd_mcp(args):
     sys.exit(code)
 
 def cmd_test(args):
+    import subprocess
     print("\n🧪 Running Agents-kit Automated Test Suite...")
-    code = safe_run_subprocess([sys.executable, "-m", "unittest", "discover", str(KIT_DIR / "tests")])
-    sys.exit(code)
+    tests_dir = KIT_DIR / "tests"
+    cmd = [sys.executable, "-m", "unittest", "discover", "-s", str(tests_dir)]
+    # With -t, unittest requires tests to be a package. Flat suites import from cwd.
+    if (tests_dir / "__init__.py").is_file():
+        cmd.extend(["-t", str(KIT_DIR)])
+    sys.exit(subprocess.run(cmd, cwd=KIT_DIR).returncode)
 
 def cmd_reference(args):
     ref_dir = KIT_DIR / "references"

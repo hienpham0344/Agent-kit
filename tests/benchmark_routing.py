@@ -1,11 +1,9 @@
-"""
-Benchmark Suite for Skill & Agent Routing Accuracy.
-Evaluates Precision@K, Recall@K, Top-1 Accuracy, and Latency across 50+ diverse test cases
-spanning Python, Java, React/Next.js, DevOps, Security, Vietnamese, English, and negative queries.
-"""
+"""Evaluate v5 skill and agent routing on 50 English and Vietnamese tasks."""
 
+import json
 import sys
 import time
+import tomllib
 import unittest
 from pathlib import Path
 from typing import List, Dict, Any
@@ -19,76 +17,117 @@ from core.agent_router import AgentRouter
 from core.intent import extract_intents
 
 BENCHMARK_DATASET: List[Dict[str, Any]] = [
-    # 1. Java / Spring Boot (English & Vietnamese)
-    {"task": "Debug Java Spring Boot auth failure with JWT", "expected_skills": ["systematic-debugging", "jwt-vulnerabilities-remediation"], "expected_agent": "security_auditor"},
-    {"task": "Sua loi xac thuc JWT trong Spring Boot", "expected_skills": ["systematic-debugging", "jwt-vulnerabilities-remediation"], "expected_agent": "security_auditor"},
-    {"task": "Dang nhap bi loi 401, tim nguyen nhan", "expected_skills": ["systematic-debugging"], "expected_agent": "security_auditor"},
-    {"task": "Optimize JVM garbage collection and memory leak", "expected_skills": ["memory-leak-detection", "systematic-debugging"], "expected_agent": "java_pro"},
-    {"task": "Dieu tra ro ri bo nho trong ung dung Java", "expected_skills": ["memory-leak-detection", "systematic-debugging"], "expected_agent": "java_pro"},
+    # Backend implementation and root cause analysis
+    {"task": "Review a Python signup model for missing Pydantic v2 validators",
+     "expected_skills": ["pydantic-v2"], "expected_agent": "backend_implementer"},
+    {"task": "Rà soát cách xử lý timeout trong endpoint FastAPI bất đồng bộ của Python",
+     "expected_skills": ["fastapi-async-sqlalchemy2-production"], "expected_agent": "backend_implementer"},
+    {"task": "Check Python type safety at the boundary between the parser and the API",
+     "expected_skills": ["python-type-safety"], "expected_agent": "backend_implementer"},
+    {"task": "Investigate the root cause of intermittent timeouts across three Spring Boot services",
+     "expected_skills": ["systematic-debugging", "debugging-strategies"], "expected_agent": "deep_recon_tracer"},
+    {"task": "Phân tích và tái hiện lỗi mất dữ liệu khi nhiều tác vụ bất đồng bộ cùng ghi vào hàng đợi",
+     "expected_skills": ["systematic-debugging", "debugging-strategies"], "expected_agent": "hard_debugger"},
 
-    # 2. Python Backend (FastAPI, Pytest, Pydantic)
-    {"task": "Build FastAPI user model with Pydantic v2 validation", "expected_skills": ["pydantic-v2"], "expected_agent": "python_backend"},
-    {"task": "Tao model pydantic v2 cho API nguoi dung", "expected_skills": ["pydantic-v2"], "expected_agent": "python_backend"},
-    {"task": "Write unit tests with pytest fixtures and mocking", "expected_skills": ["python-testing-patterns"], "expected_agent": "python_backend"},
-    {"task": "Viet unit test pytest cho service thanh toan", "expected_skills": ["python-testing-patterns"], "expected_agent": "python_backend"},
-    {"task": "Refactor Python codebase into clean architecture monorepo", "expected_skills": ["python-monorepo-architecture", "python-project-structure"], "expected_agent": "python_backend"},
+    # Frontend architecture, visual quality and accessibility
+    {"task": "Review the React checkout form built with React Hook Form and Zod",
+     "expected_skills": ["react-hook-form-zod"], "expected_agent": "frontend_architect"},
+    {"task": "Đánh giá hiệu ứng chuyển trang trong React dùng Framer Motion",
+     "expected_skills": ["framer-motion-animation-patterns"], "expected_agent": "frontend_architect"},
+    {"task": "Critique the typography on the pricing page and check the heading hierarchy",
+     "expected_skills": ["better-typography"], "expected_agent": "ui_visual_critic"},
+    {"task": "Rà soát độ tương phản và bảng màu của trang thanh toán",
+     "expected_skills": ["better-colors", "better-accessibility"], "expected_agent": "ui_visual_critic"},
+    {"task": "Audit keyboard accessibility and ARIA labels in the navigation menu against WCAG",
+     "expected_skills": ["web-accessibility-wcag-aria", "better-accessibility"], "expected_agent": "a11y_ux_auditor"},
 
-    # 3. React / Next.js / Frontend
-    {"task": "Create smooth layout animations in React with Framer Motion", "expected_skills": ["framer-motion-animation-patterns"], "expected_agent": "frontend_developer"},
-    {"task": "Tao animation muot ma trong React bang framer motion", "expected_skills": ["framer-motion-animation-patterns"], "expected_agent": "frontend_developer"},
-    {"task": "Build accessible drag and drop list using dndkit", "expected_skills": ["drag-and-drop-dndkit"], "expected_agent": "frontend_developer"},
-    {"task": "Toi uu Core Web Vitals va INP responsiveness tren Next.js", "expected_skills": ["inp-responsiveness-profiling"], "expected_agent": "frontend_developer"},
-    {"task": "Debug Interaction to Next Paint responsiveness delay in browser", "expected_skills": ["inp-responsiveness-profiling"], "expected_agent": "frontend_developer"},
+    # AI and MCP integrations
+    {"task": "Review OAuth authorization for a remote MCP server using Streamable HTTP",
+     "expected_skills": ["mcp-streamable-http-oauth-security"], "expected_agent": "appsec_diff_reviewer"},
+    {"task": "Phân tích cách lưu trạng thái hội thoại bằng LangGraph trong dịch vụ Python",
+     "expected_skills": ["langgraph-agent-workflows"], "expected_agent": "backend_implementer"},
+    {"task": "Review RAG evaluation coverage and add regression tests for answers unsupported by citations",
+     "expected_skills": ["rag-evaluation"], "expected_agent": "qa_automation_engineer"},
+    {"task": "Rà soát schema cho function calling từ ứng dụng Python để tránh gọi nhầm công cụ",
+     "expected_skills": ["function-calling-tool-use"], "expected_agent": "backend_implementer"},
+    {"task": "Check the Python integration with the OpenAI Responses API for streamed output",
+     "expected_skills": ["openai-responses-agents-sdk"], "expected_agent": "backend_implementer"},
 
-    # 4. Security & Threat Modeling
-    {"task": "Conduct STRIDE threat modeling on cloud API gateway", "expected_skills": ["stride-analysis-patterns", "attack-tree-construction"], "expected_agent": "security_auditor"},
-    {"task": "Phan tich rui ro bao mat theo mo hinh STRIDE", "expected_skills": ["stride-analysis-patterns", "attack-tree-construction"], "expected_agent": "security_auditor"},
-    {"task": "Prevent SQL injection and blind timing attacks in database queries", "expected_skills": ["sql-injection-blind-timing"], "expected_agent": "security_auditor"},
-    {"task": "Audit JWT secret tokens and prevent algorithm none bypass", "expected_skills": ["jwt-vulnerabilities-remediation"], "expected_agent": "security_auditor"},
-    {"task": "Chong tan cong CSRF va cau hinh CORS an toan", "expected_skills": ["cors-csrf-zero-trust"], "expected_agent": "security_auditor"},
+    # Cloud infrastructure, delivery and observability
+    {"task": "Review Terraform modules for provisioning isolated staging environments on AWS",
+     "expected_skills": ["terraform-modular-iac"], "expected_agent": "devops_engineer"},
+    {"task": "Rà soát cách đóng gói dịch vụ bằng Docker để giảm kích thước image",
+     "expected_skills": ["docker-and-containerization"], "expected_agent": "devops_engineer"},
+    {"task": "Audit the CI/CD pipeline for missing rollback checks before deployment",
+     "expected_skills": ["ci-cd-and-automation"], "expected_agent": "devops_engineer"},
+    {"task": "Phân tích độ trễ p99 bằng Prometheus và đánh giá phần instrumentation của dịch vụ",
+     "expected_skills": ["observability-and-instrumentation"], "expected_agent": "performance_engineer"},
+    {"task": "Review Neon Postgres branching for ephemeral preview environments",
+     "expected_skills": ["neon-postgres-branching"], "expected_agent": "database_architect"},
 
-    # 5. DevOps, Cloud & SRE
-    {"task": "Author resilient Apache Airflow DAG with TaskFlow API", "expected_skills": ["apache-airflow-dag-orchestration"], "expected_agent": "devops_engineer"},
-    {"task": "Viet DAG Apache Airflow cho pipeline xu ly du lieu", "expected_skills": ["apache-airflow-dag-orchestration"], "expected_agent": "devops_engineer"},
-    {"task": "Write Terraform modular infrastructure for AWS ECS Fargate", "expected_skills": ["terraform-modular-iac", "aws-ecs-fargate-deployments"], "expected_agent": "cloud_architect"},
-    {"task": "Configure Prometheus metrics histogram and Grafana alerting", "expected_skills": ["prometheus-grafana-metrics"], "expected_agent": "sre_specialist"},
-    {"task": "Thiet lap metric Prometheus va dashboard Grafana", "expected_skills": ["prometheus-grafana-metrics"], "expected_agent": "sre_specialist"},
+    # Threat modeling and security review
+    {"task": "Review the STRIDE threat model for the payment gateway",
+     "expected_skills": ["stride-analysis-patterns"], "expected_agent": "security_auditor"},
+    {"task": "Phân tích các nhánh còn thiếu trong attack tree của luồng đặt lại mật khẩu",
+     "expected_skills": ["attack-tree-construction"], "expected_agent": "security_auditor"},
+    {"task": "Audit the diff that sanitizes external content for prompt injection risks",
+     "expected_skills": ["external-content-sanitizer"], "expected_agent": "appsec_diff_reviewer"},
+    {"task": "Rà soát cấu hình SAST để Semgrep phát hiện lỗ hổng trước khi hợp nhất mã",
+     "expected_skills": ["sast-configuration"], "expected_agent": "appsec_diff_reviewer"},
+    {"task": "Perform a security audit of session handling against OWASP guidance",
+     "expected_skills": ["security-and-hardening"], "expected_agent": "security_auditor"},
 
-    # 6. Database & High Performance Analytics
-    {"task": "Query large Parquet datasets in memory using DuckDB", "expected_skills": ["duckdb-in-memory-analytics"], "expected_agent": "data_scientist"},
-    {"task": "Truy van file parquet toc do cao voi DuckDB", "expected_skills": ["duckdb-in-memory-analytics"], "expected_agent": "data_scientist"},
-    {"task": "Analyze slow PostgreSQL queries with EXPLAIN ANALYZE", "expected_skills": ["database-query-profiling"], "expected_agent": "database_architect"},
-    {"task": "Toi uu cau truy van SQL bi cham bang EXPLAIN ANALYZE", "expected_skills": ["database-query-profiling"], "expected_agent": "database_architect"},
-    {"task": "Tune Apache Kafka consumer group rebalance and commit offsets", "expected_skills": ["kafka-consumer-group-tuning"], "expected_agent": "data_scientist"},
+    # Browser QA, test design and automation
+    {"task": "Investigate a flaky Playwright E2E test for the shopping cart",
+     "expected_skills": ["webapp-testing"], "expected_agent": "browser_qa_runner"},
+    {"task": "Đánh giá test plan cho đợt phát hành ứng dụng ngân hàng",
+     "expected_skills": ["authoring-test-plan"], "expected_agent": "qa_automation_engineer"},
+    {"task": "Review Python unit test coverage for the billing worker and simplify the pytest fixtures",
+     "expected_skills": ["python-testing-patterns"], "expected_agent": "qa_automation_engineer"},
+    {"task": "Rà soát quy trình TDD và bổ sung kiểm thử hồi quy cho bộ tính thuế",
+     "expected_skills": ["test-driven-development"], "expected_agent": "qa_automation_engineer"},
+    {"task": "Check that the checkout controls fit in a narrow mobile viewport",
+     "expected_skills": ["viewport-audit"], "expected_agent": "browser_qa_runner"},
 
-    # 7. Testing & Quality Assurance
-    {"task": "Write end to end browser automation tests with Playwright", "expected_skills": ["playwright-e2e-automation"], "expected_agent": "qa_reviewer"},
-    {"task": "Viet kiem thu tu dong E2E voi Playwright", "expected_skills": ["playwright-e2e-automation"], "expected_agent": "qa_reviewer"},
-    {"task": "Run high concurrency load testing scripts with k6", "expected_skills": ["k6-high-concurrency-testing"], "expected_agent": "load_tester"},
-    {"task": "Kiem thu tai chiu tai cao bang k6", "expected_skills": ["k6-high-concurrency-testing"], "expected_agent": "load_tester"},
-    {"task": "Implement consumer driven contract tests with Pact", "expected_skills": ["contract-testing-pact"], "expected_agent": "qa_reviewer"},
+    # Documentation and planning
+    {"task": "Review the README installation steps for a fresh checkout",
+     "expected_skills": ["readme-crafting"], "expected_agent": "technical_writer"},
+    {"task": "Rà soát ví dụ tích hợp SDK trong developer guide trước khi phát hành",
+     "expected_skills": ["authoring-developer-guide"], "expected_agent": "technical_writer"},
+    {"task": "Review the technical design document for gaps in the migration strategy",
+     "expected_skills": ["authoring-technical-design"], "expected_agent": "technical_writer"},
+    {"task": "Đánh giá xem test plan đã bao phủ các tiêu chí nghiệm thu trong SRS của hệ thống đặt vé chưa",
+     "expected_skills": ["srs-authoring", "authoring-test-plan"], "expected_agent": "qa_automation_engineer"},
+    {"task": "Conduct an architecture review of the implementation plan for splitting a monolith into services",
+     "expected_skills": ["writing-plans"], "expected_agent": "architecture_challenger"},
 
-    # 8. Trivial Tasks (Should require NO delegation)
-    {"task": "Fix small typo in header comment", "expected_skills": [], "expected_agent": "main_agent"},
-    {"task": "Sua loi chinh ta trong tai lieu README", "expected_skills": [], "expected_agent": "main_agent"},
-    {"task": "Rename variable user_name to username", "expected_skills": [], "expected_agent": "main_agent"},
-    {"task": "Doi ten bien dem trong vong lap", "expected_skills": [], "expected_agent": "main_agent"},
-    {"task": "Update copyright year in LICENSE", "expected_skills": [], "expected_agent": "main_agent"},
+    # Data, architecture and cross-cutting reviews
+    {"task": "Phân tích truy vấn PostgreSQL chậm và đề xuất chỉ mục phù hợp",
+     "expected_skills": ["database-design", "drizzle-orm-postgres-performance"], "expected_agent": "database_architect"},
+    {"task": "Review the database schema for duplicate customer records before a SQL migration",
+     "expected_skills": ["database-design"], "expected_agent": "database_architect"},
+    {"task": "Rà soát ranh giới API và interface giữa các module trong codebase trước khi tách dịch vụ thanh toán",
+     "expected_skills": ["codebase-design", "api-and-interface-design"], "expected_agent": "architecture_challenger"},
+    {"task": "Run an independent code review of the pull request that changes the public API",
+     "expected_skills": ["code-review-excellence", "api-and-interface-design"], "expected_agent": "architecture_challenger"},
+    {"task": "Đánh giá cách tổ chức bảng và biểu đồ trên dashboard React cho đội vận hành",
+     "expected_skills": ["dashboard-tables-charts-architecture", "frontend-ui-engineering"], "expected_agent": "frontend_architect"},
 
-    # 9. Complex Compound Tasks (Multiple workstreams)
-    {"task": "Build OAuth2 login endpoint and write regression tests", "expected_skills": ["jwt-vulnerabilities-remediation"], "expected_agent": "security_auditor"},
-    {"task": "Xay dung tinh nang xac thuc OAuth2 va viet test hoi quy", "expected_skills": ["jwt-vulnerabilities-remediation"], "expected_agent": "security_auditor"},
-    {"task": "Implement distributed rate limiter with Redis sliding window", "expected_skills": ["rate-limiting-distributed-ddos"], "expected_agent": "security_auditor"},
-    {"task": "Chong tan cong brute force bang distributed rate limiting", "expected_skills": ["rate-limiting-distributed-ddos"], "expected_agent": "security_auditor"},
-    {"task": "Audit Docker container against breakout and privilege escalation", "expected_skills": ["container-escape-breakout-defense"], "expected_agent": "redteam_security"},
+    # Local edits that need neither specialist skills nor delegation
+    {"task": "Fix a typo in the help text for the export command", "expected_skills": [], "expected_agent": "main_agent"},
+    {"task": "Sửa lỗi chính tả trong phần cài đặt của README", "expected_skills": [], "expected_agent": "main_agent"},
+    {"task": "Rename variable total_count to total in this loop", "expected_skills": [], "expected_agent": "main_agent"},
+    {"task": "Đổi tên biến đếm trong vòng lặp từ i thành index", "expected_skills": [], "expected_agent": "main_agent"},
+    {"task": "Update the copyright year in the license header", "expected_skills": [], "expected_agent": "main_agent"},
 
-    # 10. Negative / Ambiguous Tasks
-    {"task": "Hello what is the weather today", "expected_skills": [], "expected_agent": "main_agent"},
-    {"task": "Xin chao thoi tiet the nao", "expected_skills": [], "expected_agent": "main_agent"},
-    {"task": "Tell me a joke about programming", "expected_skills": [], "expected_agent": "main_agent"},
-    {"task": "Can you help me write an essay about history", "expected_skills": [], "expected_agent": "main_agent"},
-    {"task": "just testing chat connection", "expected_skills": [], "expected_agent": "main_agent"}
+    # Chatter and other non-engineering requests
+    {"task": "What is the weather like in Hanoi today?", "expected_skills": [], "expected_agent": "main_agent"},
+    {"task": "Xin chào, hôm nay bạn thế nào?", "expected_skills": [], "expected_agent": "main_agent"},
+    {"task": "Tell me a joke about a programmer", "expected_skills": [], "expected_agent": "main_agent"},
+    {"task": "Gợi ý một món ăn cho bữa tối nay", "expected_skills": [], "expected_agent": "main_agent"},
+    {"task": "Just testing whether the chat is connected", "expected_skills": [], "expected_agent": "main_agent"},
 ]
+
 
 def run_routing_benchmark() -> Dict[str, Any]:
     skill_router = SkillRouter(KIT_DIR)
@@ -98,6 +137,8 @@ def run_routing_benchmark() -> Dict[str, Any]:
     top1_correct = 0
     top3_correct = 0
     agent_correct = 0
+    bypass_total = 0
+    bypass_correct = 0
 
     start_time = time.perf_counter()
 
@@ -110,9 +151,11 @@ def run_routing_benchmark() -> Dict[str, Any]:
         recommended_names = [r.skill.name for r in s_res.recommendations]
 
         # Skill Evaluation
+        no_match = not recommended_names and s_res.decision == "no_match"
         if not exp_skills:
-            # Negative / Trivial query: Correct if top-1 is empty or score is low
-            if len(recommended_names) == 0 or s_res.decision in ("no_match", "clarification_required"):
+            # Negative / Trivial query: must return no skill recommendations and no_match
+            bypass_total += 1
+            if no_match:
                 top1_correct += 1
                 top3_correct += 1
         else:
@@ -125,6 +168,11 @@ def run_routing_benchmark() -> Dict[str, Any]:
         intent_res = extract_intents(task)
         a_res = agent_router.route_agent(task, intent_res, recommended_names)
         actual_agent = a_res.primary_agent.id if a_res.primary_agent else "main_agent"
+
+        if (not exp_skills and no_match
+                and a_res.delegation_policy == "none" and a_res.primary_agent is None
+                and a_res.secondary_agent is None):
+            bypass_correct += 1
 
         if exp_agent == "main_agent":
             if actual_agent == "main_agent" or a_res.delegation_policy == "none":
@@ -141,11 +189,58 @@ def run_routing_benchmark() -> Dict[str, Any]:
         "top1_skill_accuracy": round((top1_correct / total_cases) * 100, 2),
         "top3_skill_recall": round((top3_correct / total_cases) * 100, 2),
         "agent_routing_accuracy": round((agent_correct / total_cases) * 100, 2),
+        "bypass_correct": bypass_correct,
+        "bypass_total": bypass_total,
+        "bypass_accuracy": 100 * bypass_correct / bypass_total if bypass_total else 0,
         "average_latency_ms": round(avg_latency_ms, 2)
     }
     return metrics
 
+
 class TestRoutingBenchmark(unittest.TestCase):
+    def test_dataset_references_active_catalog(self):
+        catalog = json.loads((KIT_DIR / "catalog/skills.json").read_text(encoding="utf-8"))
+        skills = {skill["name"] for skill in catalog["skills"]}
+        with (KIT_DIR / "configs/agents/agents.toml").open("rb") as stream:
+            agents = tomllib.load(stream)["agents"]
+
+        self.assertEqual(len(BENCHMARK_DATASET), 50)
+        for case in BENCHMARK_DATASET:
+            with self.subTest(task=case["task"]):
+                for name in case["expected_skills"]:
+                    self.assertIn(name, skills)
+                if case["expected_agent"] != "main_agent":
+                    self.assertIn(case["expected_agent"], agents)
+
+    def test_routing_matches_whole_terms_and_vietnamese_synonyms(self):
+        router = SkillRouter(KIT_DIR)
+        for task, expected in (
+            ("Polish typography for long articles", "better-typography"),
+            ("Điều chỉnh kiểu chữ cho tiêu đề", "better-typography"),
+            ("Kiểm tra màu sắc của biểu tượng", "better-colors"),
+            ("Thay đổi bố cục trang chủ", "better-layout"),
+            ("Rà soát khả năng truy cập của biểu mẫu", "better-accessibility"),
+            ("Check the PR before merging", "verification-before-completion"),
+            ("Check PRs", "verification-before-completion"),
+            ("Configure mypy for Python", "python-type-safety"),
+            ("Review Python formatting and naming conventions", "python-code-style"),
+            ("Review a LangGraph workflow in Python", "langgraph-agent-workflows"),
+            ("Write pytest fixtures for a parser", "python-testing-patterns"),
+        ):
+            with self.subTest(task=task):
+                names = [r.skill.name for r in router.recommend(task, top_k=3).recommendations]
+                self.assertIn(expected, names)
+        for task, unrelated in (
+            ("Check Prometheus scrape intervals", "verification-before-completion"),
+            ("Build a billing worker", "frontend-ui-engineering"),
+            ("Review the deployment notes", "interface-review"),
+            ("Review a LangGraph workflow in Python", "python-project-structure"),
+            ("Tạo bảng mẫu trong PostgreSQL", "better-colors"),
+        ):
+            with self.subTest(task=task):
+                names = [r.skill.name for r in router.recommend(task).recommendations]
+                self.assertNotIn(unrelated, names)
+
     def test_benchmark_targets(self):
         metrics = run_routing_benchmark()
         print("\n" + "=" * 65)
@@ -154,12 +249,18 @@ class TestRoutingBenchmark(unittest.TestCase):
         print(f"Total Test Cases Evaluated : {metrics['total_test_cases']}")
         print(f"Top-1 Skill Accuracy       : {metrics['top1_skill_accuracy']}% (Target: >= 80%)")
         print(f"Top-3 Skill Recall         : {metrics['top3_skill_recall']}% (Target: >= 90%)")
-        print(f"Agent Selection Accuracy   : {metrics['agent_routing_accuracy']}%")
+        print(f"Agent Selection Accuracy   : {metrics['agent_routing_accuracy']}% (Target: >= 85%)")
+        print(f"Chatter / Trivial Bypass   : {metrics['bypass_accuracy']}% "
+              f"({metrics['bypass_correct']}/{metrics['bypass_total']})")
         print(f"Average Routing Latency    : {metrics['average_latency_ms']} ms / query")
         print("=" * 65 + "\n")
 
-        self.assertGreaterEqual(metrics["top3_skill_recall"], 85.0)
-        self.assertGreaterEqual(metrics["top1_skill_accuracy"], 75.0)
+        self.assertGreaterEqual(metrics["top3_skill_recall"], 90.0)
+        self.assertGreaterEqual(metrics["top1_skill_accuracy"], 80.0)
+        self.assertGreaterEqual(metrics["agent_routing_accuracy"], 85.0)
+        self.assertEqual(metrics["bypass_total"], 10)
+        self.assertEqual(metrics["bypass_accuracy"], 100.0)
+
 
 if __name__ == "__main__":
     unittest.main()

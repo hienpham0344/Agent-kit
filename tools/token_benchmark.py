@@ -1,7 +1,7 @@
 """
 Reproducible Token Usage Benchmark.
 Measures context consumption across 3 modes:
-  Mode A: Unbounded / Full prompt loading (all 285 SKILL.md files loaded into prompt)
+  Mode A: Unbounded / Full prompt loading (all active SKILL.md files loaded into prompt)
   Mode B: Agents-kit Progressive Routing (Level 1 discovery metadata + on-demand Level 3 skill)
   Mode C: Context Mode FTS5 / Sandbox execution (filtered bounded pipes)
 """
@@ -67,7 +67,7 @@ def main():
     print(f"Task Evaluated: '{r['task']}'")
     print(f"Total Available Skills: {r['total_skills_catalog']}")
     print("-" * 65)
-    print(f"Mode A (Unbounded Raw Loading of all 285 skills) : {r['mode_a_tokens']:,} tokens")
+    print(f"Mode A (Unbounded Raw Loading of all {r['total_skills_catalog']} skills) : {r['mode_a_tokens']:,} tokens")
     print(f"Mode B (Agents-kit Progressive Routing - Top 2)   : {r['mode_b_tokens']:,} tokens")
     print(f"Mode C (Context Mode FTS5 Sandboxed Extraction)  : {r['mode_c_tokens']:,} tokens")
     print("-" * 65)
