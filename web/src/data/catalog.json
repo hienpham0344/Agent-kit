@@ -1,0 +1,6410 @@
+{
+  "version": "5.0.0",
+  "repoUrl": "https://github.com/hienpham0344/Agent-kit",
+  "metrics": {
+    "activeSkills": 155,
+    "quarantinedStubs": 184,
+    "categoriesCount": 16,
+    "packsCount": 7,
+    "packedSkillsCount": 95,
+    "subagentsCount": 16,
+    "cliSubcommandsCount": 21,
+    "top1Accuracy": "94.0%",
+    "top3Accuracy": "100%",
+    "agentAccuracy": "92.0%",
+    "chatterBypass": "10/10",
+    "tokens": {
+      "rawDump": 334111,
+      "compactIndex": 5051,
+      "routedCli": 47,
+      "savingsPercent": "99.99%"
+    }
+  },
+  "categories": [
+    {
+      "id": "ai-llm",
+      "label": "AI & LLMs",
+      "count": 9
+    },
+    {
+      "id": "architecture-domain",
+      "label": "Architecture & domain",
+      "count": 10
+    },
+    {
+      "id": "cloud-infra",
+      "label": "Cloud infrastructure",
+      "count": 3
+    },
+    {
+      "id": "data-ml-analytics",
+      "label": "Data & ML",
+      "count": 2
+    },
+    {
+      "id": "design-uiux",
+      "label": "UI & UX design",
+      "count": 29
+    },
+    {
+      "id": "developer-productivity",
+      "label": "Developer productivity",
+      "count": 1
+    },
+    {
+      "id": "documents-media",
+      "label": "Documents & media",
+      "count": 6
+    },
+    {
+      "id": "engineering-core",
+      "label": "Engineering core",
+      "count": 15
+    },
+    {
+      "id": "frontend-mastery",
+      "label": "Frontend",
+      "count": 22
+    },
+    {
+      "id": "mobile-crossplatform",
+      "label": "Mobile",
+      "count": 1
+    },
+    {
+      "id": "ops-guardrails",
+      "label": "Operations",
+      "count": 15
+    },
+    {
+      "id": "planning-grilling",
+      "label": "Planning & specs",
+      "count": 11
+    },
+    {
+      "id": "security-threat",
+      "label": "Security",
+      "count": 8
+    },
+    {
+      "id": "stacks",
+      "label": "Language stacks",
+      "count": 19
+    },
+    {
+      "id": "testing-performance",
+      "label": "Testing & performance",
+      "count": 1
+    },
+    {
+      "id": "web-advanced-graphics",
+      "label": "Web graphics",
+      "count": 3
+    }
+  ],
+  "skills": [
+    {
+      "index": 1,
+      "code": "001",
+      "slug": "anthropic-prompt-caching-xml",
+      "category": "ai-llm",
+      "categoryLabel": "AI & LLMs",
+      "description": "Use when optimizing Anthropic Claude prompt caching for repeated API calls. Separate instructions, context and documents with XML tags, place 5-minute ephemeral cache_control breakpoints after stable prefixes, and check cache creation and read counts.",
+      "path": "skills/ai-llm/anthropic-prompt-caching-xml/SKILL.md",
+      "triggers": [
+        "anthropic prompt caching xml"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Claude"
+      ],
+      "packs": [
+        "agents-kit-ai-mcp"
+      ],
+      "searchTokens": [
+        "anthropic",
+        "prompt",
+        "caching",
+        "xml",
+        "ai-llm",
+        "optimizing",
+        "claude",
+        "repeated",
+        "api",
+        "calls",
+        "separate",
+        "instructions",
+        "context",
+        "documents",
+        "tags",
+        "place"
+      ]
+    },
+    {
+      "index": 2,
+      "code": "002",
+      "slug": "function-calling-tool-use",
+      "category": "ai-llm",
+      "categoryLabel": "AI & LLMs",
+      "description": "Use when designing LLM function calling schemas or a Python tool dispatcher. Validate arguments with strict Pydantic v2 models, inject tenant auth from trusted context, and enforce timeouts, idempotency keys, output limits and structured error envelopes for retries.",
+      "path": "skills/ai-llm/function-calling-tool-use/SKILL.md",
+      "triggers": [
+        "function calling tool use"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Python",
+        "Pydantic",
+        "LLM"
+      ],
+      "packs": [
+        "agents-kit-ai-mcp"
+      ],
+      "searchTokens": [
+        "function",
+        "calling",
+        "tool",
+        "use",
+        "ai-llm",
+        "designing",
+        "llm",
+        "schemas",
+        "python",
+        "dispatcher",
+        "validate",
+        "arguments",
+        "strict",
+        "pydantic",
+        "models",
+        "inject"
+      ]
+    },
+    {
+      "index": 3,
+      "code": "003",
+      "slug": "langgraph-agent-workflows",
+      "category": "ai-llm",
+      "categoryLabel": "AI & LLMs",
+      "description": "Use for stateful AI agent workflows with LangGraph in Python. Define StateGraph reducers, bound cyclical retries, persist thread checkpoints with AsyncPostgresSaver and resume human-in-the-loop approvals with interrupt and Command.",
+      "path": "skills/ai-llm/langgraph-agent-workflows/SKILL.md",
+      "triggers": [
+        "langgraph agent workflows"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Python",
+        "LangGraph"
+      ],
+      "packs": [
+        "agents-kit-ai-mcp"
+      ],
+      "searchTokens": [
+        "langgraph",
+        "agent",
+        "workflows",
+        "ai-llm",
+        "stateful",
+        "python",
+        "define",
+        "stategraph",
+        "reducers",
+        "bound",
+        "cyclical",
+        "retries",
+        "persist",
+        "thread",
+        "checkpoints",
+        "asyncpostgressaver"
+      ]
+    },
+    {
+      "index": 4,
+      "code": "004",
+      "slug": "mcp-streamable-http-oauth-security",
+      "category": "ai-llm",
+      "categoryLabel": "AI & LLMs",
+      "description": "Use when securing remote MCP servers over Streamable HTTP. Review OAuth 2.1 authorization, PKCE and JWT audience checks, validate origins, choose stateful or stateless sessions, gate annotated tools by scope and sanitize output to limit prompt injection.",
+      "path": "skills/ai-llm/mcp-streamable-http-oauth-security/SKILL.md",
+      "triggers": [
+        "mcp streamable http oauth security"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "MCP",
+        "OAuth"
+      ],
+      "packs": [
+        "agents-kit-ai-mcp"
+      ],
+      "searchTokens": [
+        "mcp",
+        "streamable",
+        "http",
+        "oauth",
+        "security",
+        "ai-llm",
+        "securing",
+        "remote",
+        "servers",
+        "over",
+        "review",
+        "authorization",
+        "pkce",
+        "jwt",
+        "audience",
+        "checks"
+      ]
+    },
+    {
+      "index": 5,
+      "code": "005",
+      "slug": "openai-responses-agents-sdk",
+      "category": "ai-llm",
+      "categoryLabel": "AI & LLMs",
+      "description": "Use for Python integration with the OpenAI Responses API and Agents SDK. Define strict JSON Schema output with Pydantic, route typed handoffs through Runner, bound tool loops, apply input and output guardrails and exclude PII from tracing.",
+      "path": "skills/ai-llm/openai-responses-agents-sdk/SKILL.md",
+      "triggers": [
+        "openai responses agents sdk"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Python",
+        "Pydantic",
+        "OpenAI"
+      ],
+      "packs": [
+        "agents-kit-ai-mcp"
+      ],
+      "searchTokens": [
+        "openai",
+        "responses",
+        "agents",
+        "sdk",
+        "ai-llm",
+        "python",
+        "integration",
+        "api",
+        "define",
+        "strict",
+        "json",
+        "schema",
+        "output",
+        "pydantic",
+        "route",
+        "typed"
+      ]
+    },
+    {
+      "index": 6,
+      "code": "006",
+      "slug": "rag-evaluation",
+      "category": "ai-llm",
+      "categoryLabel": "AI & LLMs",
+      "description": "Use for retrieval-augmented generation (RAG) evaluation and regression tests when answers lack support in retrieved passages. Build a golden dataset, measure faithfulness, answer relevance, context recall and precision with Ragas, and tune retrieval or grounding based on failures.",
+      "path": "skills/ai-llm/rag-evaluation/SKILL.md",
+      "triggers": [
+        "rag evaluation"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "RAG"
+      ],
+      "packs": [
+        "agents-kit-ai-mcp"
+      ],
+      "searchTokens": [
+        "rag",
+        "evaluation",
+        "ai-llm",
+        "retrieval",
+        "augmented",
+        "generation",
+        "regression",
+        "tests",
+        "answers",
+        "lack",
+        "retrieved",
+        "passages",
+        "golden",
+        "dataset",
+        "measure",
+        "faithfulness"
+      ]
+    },
+    {
+      "index": 7,
+      "code": "007",
+      "slug": "token-optimization-tricks",
+      "category": "ai-llm",
+      "categoryLabel": "AI & LLMs",
+      "description": "Use when reducing token costs and latency in LLM agents. Apply progressive disclosure, narrow file reads to matching lines, bound shell output, compact tool and subagent reports and keep prompt cache prefixes stable with deterministic tool ordering.",
+      "path": "skills/ai-llm/token-optimization-tricks/SKILL.md",
+      "triggers": [
+        "token optimization tricks"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "LLM"
+      ],
+      "packs": [
+        "agents-kit-ai-mcp"
+      ],
+      "searchTokens": [
+        "token",
+        "optimization",
+        "tricks",
+        "ai-llm",
+        "reducing",
+        "costs",
+        "latency",
+        "llm",
+        "agents",
+        "apply",
+        "progressive",
+        "disclosure",
+        "narrow",
+        "file",
+        "reads",
+        "matching"
+      ]
+    },
+    {
+      "index": 8,
+      "code": "008",
+      "slug": "vector-database-ops",
+      "category": "ai-llm",
+      "categoryLabel": "AI & LLMs",
+      "description": "Use when choosing vector database similarity metrics for pgvector, Qdrant or Pinecone. Compare cosine, dot product and L2 distance, weigh HNSW against IVFFlat and tune a pgvector index for retrieval with tenant metadata filters.",
+      "path": "skills/ai-llm/vector-database-ops/SKILL.md",
+      "triggers": [
+        "vector database ops"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-ai-mcp"
+      ],
+      "searchTokens": [
+        "vector",
+        "database",
+        "ops",
+        "ai-llm",
+        "choosing",
+        "similarity",
+        "metrics",
+        "pgvector",
+        "qdrant",
+        "pinecone",
+        "compare",
+        "cosine",
+        "dot",
+        "product",
+        "distance",
+        "weigh"
+      ]
+    },
+    {
+      "index": 9,
+      "code": "009",
+      "slug": "vercel-ai-sdk-streaming-agents",
+      "category": "ai-llm",
+      "categoryLabel": "AI & LLMs",
+      "description": "Use to build streaming chat and multi-step agents with the Vercel AI SDK. Bound streamText tool loops with stopWhen and stepCountIs, validate generateObject schemas, render useChat message parts and handle provider failures.",
+      "path": "skills/ai-llm/vercel-ai-sdk-streaming-agents/SKILL.md",
+      "triggers": [
+        "vercel ai sdk streaming agents"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Vercel"
+      ],
+      "packs": [
+        "agents-kit-ai-mcp"
+      ],
+      "searchTokens": [
+        "vercel",
+        "ai",
+        "sdk",
+        "streaming",
+        "agents",
+        "ai-llm",
+        "chat",
+        "multi",
+        "step",
+        "bound",
+        "streamtext",
+        "tool",
+        "loops",
+        "stopwhen",
+        "stepcountis",
+        "validate"
+      ]
+    },
+    {
+      "index": 10,
+      "code": "010",
+      "slug": "api-and-interface-design",
+      "category": "architecture-domain",
+      "categoryLabel": "Architecture & domain",
+      "description": "Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.",
+      "path": "skills/architecture-domain/api-and-interface-design/SKILL.md",
+      "triggers": [
+        "api and interface design"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "api",
+        "and",
+        "interface",
+        "design",
+        "architecture-domain",
+        "guides",
+        "stable",
+        "designing",
+        "apis",
+        "module",
+        "boundaries",
+        "any",
+        "public",
+        "creating",
+        "rest",
+        "graphql"
+      ]
+    },
+    {
+      "index": 11,
+      "code": "011",
+      "slug": "authoring-developer-guide",
+      "category": "architecture-domain",
+      "categoryLabel": "Architecture & domain",
+      "description": "Use to write or revise a developer guide for an SDK, library, API, CLI or framework. Turn feature specs and API references into a verifiable first call, runnable integration examples, troubleshooting steps and migration notes.",
+      "path": "skills/architecture-domain/authoring-developer-guide/SKILL.md",
+      "triggers": [
+        "authoring developer guide"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "authoring",
+        "developer",
+        "guide",
+        "architecture-domain",
+        "write",
+        "revise",
+        "sdk",
+        "library",
+        "api",
+        "cli",
+        "framework",
+        "turn",
+        "feature",
+        "specs",
+        "references",
+        "verifiable"
+      ]
+    },
+    {
+      "index": 12,
+      "code": "012",
+      "slug": "authoring-technical-design",
+      "category": "architecture-domain",
+      "categoryLabel": "Architecture & domain",
+      "description": "Use to write or review a technical design document for one feature or component. Trace requirements to architecture decisions, interfaces and data flows, then specify tradeoffs, failure handling, verification, migration strategy and rollback criteria.",
+      "path": "skills/architecture-domain/authoring-technical-design/SKILL.md",
+      "triggers": [
+        "authoring technical design"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "authoring",
+        "technical",
+        "design",
+        "architecture-domain",
+        "write",
+        "review",
+        "document",
+        "one",
+        "feature",
+        "component",
+        "trace",
+        "requirements",
+        "architecture",
+        "decisions",
+        "interfaces",
+        "data"
+      ]
+    },
+    {
+      "index": 13,
+      "code": "013",
+      "slug": "authoring-test-plan",
+      "category": "architecture-domain",
+      "categoryLabel": "Architecture & domain",
+      "description": "Use to create or amend a risk-based QA test plan. Map requirements and acceptance criteria to executable cases, select test levels, specify environments and data, and define measurable security, performance and release criteria.",
+      "path": "skills/architecture-domain/authoring-test-plan/SKILL.md",
+      "triggers": [
+        "authoring test plan"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "authoring",
+        "test",
+        "plan",
+        "architecture-domain",
+        "amend",
+        "risk",
+        "based",
+        "map",
+        "requirements",
+        "acceptance",
+        "criteria",
+        "executable",
+        "cases",
+        "select",
+        "levels",
+        "specify"
+      ]
+    },
+    {
+      "index": 14,
+      "code": "014",
+      "slug": "codebase-design",
+      "category": "architecture-domain",
+      "categoryLabel": "Architecture & domain",
+      "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+      "path": "skills/architecture-domain/codebase-design/SKILL.md",
+      "triggers": [
+        "codebase design"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "codebase",
+        "design",
+        "architecture-domain",
+        "shared",
+        "vocabulary",
+        "designing",
+        "deep",
+        "modules",
+        "user",
+        "wants",
+        "improve",
+        "module",
+        "interface",
+        "find",
+        "deepening",
+        "opportunities"
+      ]
+    },
+    {
+      "index": 15,
+      "code": "015",
+      "slug": "database-design",
+      "category": "architecture-domain",
+      "categoryLabel": "Architecture & domain",
+      "description": "Use when designing a database schema or planning zero-downtime migrations for PostgreSQL, MySQL, SQLite or MongoDB. Map entities in a Mermaid ERD, define SQL DDL and integrity constraints, select indexes and plan expand-and-contract rollouts.",
+      "path": "skills/architecture-domain/database-design/SKILL.md",
+      "triggers": [
+        "database design"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "postgres"
+      ],
+      "stacks": [
+        "PostgreSQL",
+        "MySQL",
+        "SQLite",
+        "MongoDB",
+        "SQL"
+      ],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "database",
+        "design",
+        "architecture-domain",
+        "designing",
+        "schema",
+        "planning",
+        "zero",
+        "downtime",
+        "migrations",
+        "postgresql",
+        "mysql",
+        "sqlite",
+        "mongodb",
+        "map",
+        "entities",
+        "mermaid"
+      ]
+    },
+    {
+      "index": 16,
+      "code": "016",
+      "slug": "design-patterns",
+      "category": "architecture-domain",
+      "categoryLabel": "Architecture & domain",
+      "description": "Use to select or review software design patterns when refactoring code or designing services. Compare GoF patterns, Hexagonal Architecture, Repository and Unit of Work, CQRS, Transactional Outbox and Circuit Breaker against concrete coupling and failure risks.",
+      "path": "skills/architecture-domain/design-patterns/SKILL.md",
+      "triggers": [
+        "design patterns"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "design",
+        "patterns",
+        "architecture-domain",
+        "select",
+        "review",
+        "software",
+        "refactoring",
+        "code",
+        "designing",
+        "services",
+        "compare",
+        "gof",
+        "hexagonal",
+        "architecture",
+        "repository",
+        "unit"
+      ]
+    },
+    {
+      "index": 17,
+      "code": "017",
+      "slug": "domain-modeling",
+      "category": "architecture-domain",
+      "categoryLabel": "Architecture & domain",
+      "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+      "path": "skills/architecture-domain/domain-modeling/SKILL.md",
+      "triggers": [
+        "domain modeling"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "domain",
+        "modeling",
+        "architecture-domain",
+        "sharpen",
+        "project",
+        "model",
+        "discussing",
+        "codebase",
+        "terminology",
+        "writing",
+        "editing",
+        "glossary",
+        "recording",
+        "adr"
+      ]
+    },
+    {
+      "index": 18,
+      "code": "018",
+      "slug": "improve-codebase-architecture",
+      "category": "architecture-domain",
+      "categoryLabel": "Architecture & domain",
+      "description": "Use when a codebase is hard to change or test because behavior spans shallow modules. Identify deepening opportunities, compare before and after diagrams in a self-contained HTML report and work through the chosen refactor's constraints.",
+      "path": "skills/architecture-domain/improve-codebase-architecture/SKILL.md",
+      "triggers": [
+        "improve codebase architecture"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "HTML"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "improve",
+        "codebase",
+        "architecture",
+        "architecture-domain",
+        "hard",
+        "change",
+        "test",
+        "because",
+        "behavior",
+        "spans",
+        "shallow",
+        "modules",
+        "identify",
+        "deepening",
+        "opportunities",
+        "compare"
+      ]
+    },
+    {
+      "index": 19,
+      "code": "019",
+      "slug": "project-document-discovery",
+      "category": "architecture-domain",
+      "categoryLabel": "Architecture & domain",
+      "description": "Use when deciding which project documents to produce or revising a documentation plan after a scope change. Map product capabilities in capability-map.yaml and record shared and per-capability deliverables with depends_on links in manifest.yaml.",
+      "path": "skills/architecture-domain/project-document-discovery/SKILL.md",
+      "triggers": [
+        "project document discovery"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "project",
+        "document",
+        "discovery",
+        "architecture-domain",
+        "deciding",
+        "which",
+        "documents",
+        "produce",
+        "revising",
+        "documentation",
+        "plan",
+        "after",
+        "scope",
+        "change",
+        "map",
+        "product"
+      ]
+    },
+    {
+      "index": 20,
+      "code": "020",
+      "slug": "cloudflare-workers-pages",
+      "category": "cloud-infra",
+      "categoryLabel": "Cloud infrastructure",
+      "description": "Use when deploying edge applications on Cloudflare Workers and Pages. Configure KV namespaces and D1 bindings in Wrangler, implement health checks in a TypeScript fetch handler and stream other requests upstream.",
+      "path": "skills/cloud-infra/cloudflare-workers-pages/SKILL.md",
+      "triggers": [
+        "cloudflare workers pages"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "ts"
+      ],
+      "stacks": [
+        "TypeScript",
+        "Cloudflare"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "cloudflare",
+        "workers",
+        "pages",
+        "cloud-infra",
+        "deploying",
+        "edge",
+        "applications",
+        "configure",
+        "namespaces",
+        "bindings",
+        "wrangler",
+        "health",
+        "checks",
+        "typescript",
+        "fetch",
+        "handler"
+      ]
+    },
+    {
+      "index": 21,
+      "code": "021",
+      "slug": "neon-postgres-branching",
+      "category": "cloud-infra",
+      "categoryLabel": "Cloud infrastructure",
+      "description": "Use for Neon serverless Postgres branching when pull requests need ephemeral test databases or preview environments. Automate copy-on-write branch creation and cleanup in GitHub Actions, run schema migrations and pool connections with PgBouncer.",
+      "path": "skills/cloud-infra/neon-postgres-branching/SKILL.md",
+      "triggers": [
+        "neon postgres branching"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "postgres"
+      ],
+      "stacks": [
+        "Neon",
+        "GitHub",
+        "PgBouncer",
+        "PostgreSQL"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "neon",
+        "postgres",
+        "branching",
+        "cloud-infra",
+        "serverless",
+        "pull",
+        "requests",
+        "need",
+        "ephemeral",
+        "test",
+        "databases",
+        "preview",
+        "environments",
+        "automate",
+        "copy",
+        "write"
+      ]
+    },
+    {
+      "index": 22,
+      "code": "022",
+      "slug": "terraform-modular-iac",
+      "category": "cloud-infra",
+      "categoryLabel": "Cloud infrastructure",
+      "description": "Use when provisioning isolated AWS environments with reusable Terraform modules. Separate development, staging and production state, configure S3 storage and DynamoDB locking, and validate changes with tflint and a saved Terraform plan.",
+      "path": "skills/cloud-infra/terraform-modular-iac/SKILL.md",
+      "triggers": [
+        "terraform modular iac"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Terraform",
+        "AWS"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "terraform",
+        "modular",
+        "iac",
+        "cloud-infra",
+        "provisioning",
+        "isolated",
+        "aws",
+        "environments",
+        "reusable",
+        "modules",
+        "separate",
+        "development",
+        "staging",
+        "production",
+        "state",
+        "configure"
+      ]
+    },
+    {
+      "index": 23,
+      "code": "023",
+      "slug": "huggingface-hub-pipelines",
+      "category": "data-ml-analytics",
+      "categoryLabel": "Data & ML",
+      "description": "Use for Hugging Face Hub integration, Transformers inference and fine-tuning. Load 4-bit quantized models with bitsandbytes, distribute weights across devices, configure PEFT LoRA or QLoRA adapters and stream datasets that exceed RAM.",
+      "path": "skills/data-ml-analytics/huggingface-hub-pipelines/SKILL.md",
+      "triggers": [
+        "huggingface hub pipelines"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-docs-data"
+      ],
+      "searchTokens": [
+        "huggingface",
+        "hub",
+        "pipelines",
+        "data-ml-analytics",
+        "hugging",
+        "face",
+        "integration",
+        "transformers",
+        "inference",
+        "fine",
+        "tuning",
+        "load",
+        "bit",
+        "quantized",
+        "models",
+        "bitsandbytes"
+      ]
+    },
+    {
+      "index": 24,
+      "code": "024",
+      "slug": "nasa-earthdata-retrieval",
+      "category": "data-ml-analytics",
+      "categoryLabel": "Data & ML",
+      "description": "Use to retrieve and subset NASA Earth observation data from Earthdata CMR, SVS, GEOS-CF OPeNDAP and GIBS. Normalize timestamps, units and source metadata into validated time-series observations for visualization or sonification.",
+      "path": "skills/data-ml-analytics/nasa-earthdata-retrieval/SKILL.md",
+      "triggers": [
+        "nasa earthdata retrieval"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-docs-data"
+      ],
+      "searchTokens": [
+        "nasa",
+        "earthdata",
+        "retrieval",
+        "data-ml-analytics",
+        "retrieve",
+        "subset",
+        "earth",
+        "observation",
+        "data",
+        "cmr",
+        "svs",
+        "geos",
+        "opendap",
+        "gibs",
+        "normalize",
+        "timestamps"
+      ]
+    },
+    {
+      "index": 25,
+      "code": "025",
+      "slug": "better-accessibility",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to audit and fix accessibility against WCAG 2.2 A and AA. Walk flows with a keyboard and screen reader, check focus, ARIA labels, form errors, zoom and reduced motion, and tie each finding to a criterion or a blocked task.",
+      "path": "skills/design-uiux/better-accessibility/SKILL.md",
+      "triggers": [
+        "better accessibility"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "WCAG",
+        "ARIA"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "better",
+        "accessibility",
+        "design-uiux",
+        "audit",
+        "fix",
+        "against",
+        "wcag",
+        "walk",
+        "flows",
+        "keyboard",
+        "screen",
+        "reader",
+        "check",
+        "focus",
+        "aria",
+        "labels"
+      ]
+    },
+    {
+      "index": 26,
+      "code": "026",
+      "slug": "better-colors",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to build or audit a color palette. Generate neutral, accent and status ramps, map values to semantic tokens, convert between hex and OKLCH, and measure contrast using the actual foreground and background colors.",
+      "path": "skills/design-uiux/better-colors/SKILL.md",
+      "triggers": [
+        "better colors"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "better",
+        "colors",
+        "design-uiux",
+        "audit",
+        "color",
+        "palette",
+        "generate",
+        "neutral",
+        "accent",
+        "status",
+        "ramps",
+        "map",
+        "values",
+        "semantic",
+        "tokens",
+        "convert"
+      ]
+    },
+    {
+      "index": 27,
+      "code": "027",
+      "slug": "better-interface",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use for a cross-disciplinary review of a screen, flow or whole interface. Consolidate evidence on accessibility, layout, writing, typography, color, UI polish and motion into one report ranked by user impact.",
+      "path": "skills/design-uiux/better-interface/SKILL.md",
+      "triggers": [
+        "better interface"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "better",
+        "interface",
+        "design-uiux",
+        "cross",
+        "disciplinary",
+        "review",
+        "screen",
+        "flow",
+        "whole",
+        "consolidate",
+        "evidence",
+        "accessibility",
+        "layout",
+        "writing",
+        "typography",
+        "color"
+      ]
+    },
+    {
+      "index": 28,
+      "code": "028",
+      "slug": "better-layout",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use when a responsive layout loses alignment, grouping or reading order as content changes. Adjust spacing and shrink rules, use logical properties for RTL and check resizing, clipping and longer translations.",
+      "path": "skills/design-uiux/better-layout/SKILL.md",
+      "triggers": [
+        "better layout"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "better",
+        "layout",
+        "design-uiux",
+        "responsive",
+        "loses",
+        "alignment",
+        "grouping",
+        "reading",
+        "order",
+        "content",
+        "changes",
+        "adjust",
+        "spacing",
+        "shrink",
+        "rules",
+        "logical"
+      ]
+    },
+    {
+      "index": 29,
+      "code": "029",
+      "slug": "better-motion",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use when designing UI motion or tuning transitions and springs. Choose duration, easing, scale and distance for entrances, exits, icon swaps, shared layout animation and drag, and respect reduced-motion preferences.",
+      "path": "skills/design-uiux/better-motion/SKILL.md",
+      "triggers": [
+        "better motion"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "better",
+        "motion",
+        "design-uiux",
+        "designing",
+        "tuning",
+        "transitions",
+        "springs",
+        "choose",
+        "duration",
+        "easing",
+        "scale",
+        "distance",
+        "entrances",
+        "exits",
+        "icon",
+        "swaps"
+      ]
+    },
+    {
+      "index": 30,
+      "code": "030",
+      "slug": "better-typography",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to review typography and fix text rendering. Check font loading, type scale, visual heading hierarchy, line height, letter spacing, wrapping, truncation, tabular numbers and punctuation across screen sizes.",
+      "path": "skills/design-uiux/better-typography/SKILL.md",
+      "triggers": [
+        "better typography"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "better",
+        "typography",
+        "design-uiux",
+        "review",
+        "fix",
+        "text",
+        "rendering",
+        "check",
+        "font",
+        "loading",
+        "type",
+        "scale",
+        "visual",
+        "heading",
+        "hierarchy",
+        "line"
+      ]
+    },
+    {
+      "index": 31,
+      "code": "031",
+      "slug": "better-ui",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to polish UI surfaces and icons once interactions work. Calculate nested border radii, adjust optical alignment and layered shadows, match SVG strokes to text weight and limit hover effects to supported pointers.",
+      "path": "skills/design-uiux/better-ui/SKILL.md",
+      "triggers": [
+        "better ui"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "SVG"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "better",
+        "ui",
+        "design-uiux",
+        "polish",
+        "surfaces",
+        "icons",
+        "once",
+        "interactions",
+        "work",
+        "calculate",
+        "nested",
+        "border",
+        "radii",
+        "adjust",
+        "optical",
+        "alignment"
+      ]
+    },
+    {
+      "index": 32,
+      "code": "032",
+      "slug": "better-writing",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to write or review interface copy for labels, buttons, errors, empty states and confirmations. Keep product terminology consistent, give readers a clear next action and compose whole strings for translation.",
+      "path": "skills/design-uiux/better-writing/SKILL.md",
+      "triggers": [
+        "better writing"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "better",
+        "writing",
+        "design-uiux",
+        "write",
+        "review",
+        "interface",
+        "copy",
+        "labels",
+        "buttons",
+        "errors",
+        "empty",
+        "states",
+        "confirmations",
+        "keep",
+        "product",
+        "terminology"
+      ]
+    },
+    {
+      "index": 33,
+      "code": "033",
+      "slug": "brandkit",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to generate brand-kit images, brand guidelines boards or identity decks. Develop a logo concept and present its construction, color system, typography, image direction and digital and physical mockups in a coordinated panel layout.",
+      "path": "skills/design-uiux/brandkit/SKILL.md",
+      "triggers": [
+        "brandkit"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "brandkit",
+        "design-uiux",
+        "generate",
+        "brand",
+        "kit",
+        "images",
+        "guidelines",
+        "boards",
+        "identity",
+        "decks",
+        "develop",
+        "logo",
+        "concept",
+        "present",
+        "its",
+        "construction"
+      ]
+    },
+    {
+      "index": 34,
+      "code": "034",
+      "slug": "browser-testing-with-devtools",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use when testing or debugging a live browser page with Chrome DevTools MCP. Inspect the DOM, capture console errors and network requests, profile performance and verify visual output with screenshots. Requires a configured chrome-devtools MCP server.",
+      "path": "skills/design-uiux/browser-testing-with-devtools/SKILL.md",
+      "triggers": [
+        "browser testing with devtools"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "MCP"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "browser",
+        "testing",
+        "with",
+        "devtools",
+        "design-uiux",
+        "debugging",
+        "live",
+        "page",
+        "chrome",
+        "mcp",
+        "inspect",
+        "dom",
+        "capture",
+        "console",
+        "errors",
+        "network"
+      ]
+    },
+    {
+      "index": 35,
+      "code": "035",
+      "slug": "build-design",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to implement UI from a Figma file or supplied design image. Map frames and states to existing project tokens and components, compare rendered screenshots at each specified width and report deviations and missing states.",
+      "path": "skills/design-uiux/build-design/SKILL.md",
+      "triggers": [
+        "build design"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Figma"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "build",
+        "design",
+        "design-uiux",
+        "figma",
+        "file",
+        "supplied",
+        "image",
+        "map",
+        "frames",
+        "states",
+        "existing",
+        "project",
+        "tokens",
+        "components",
+        "compare",
+        "rendered"
+      ]
+    },
+    {
+      "index": 36,
+      "code": "036",
+      "slug": "explain-interface",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use when asked how a website, visual effect or animation works. Inspect the live URL to explain the contributing CSS layers and measurements, or reconstruct a plausible technique from a screenshot and label the inferences.",
+      "path": "skills/design-uiux/explain-interface/SKILL.md",
+      "triggers": [
+        "explain interface"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "CSS"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "explain",
+        "interface",
+        "design-uiux",
+        "asked",
+        "website",
+        "visual",
+        "effect",
+        "animation",
+        "works",
+        "inspect",
+        "live",
+        "url",
+        "contributing",
+        "css",
+        "layers",
+        "measurements"
+      ]
+    },
+    {
+      "index": 37,
+      "code": "037",
+      "slug": "frontend-design",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use when choosing a visual direction for a new frontend or redesigning an existing UI. Ground the hero, imagery, typography, palette and copy in the product, then critique the implementation against the brief.",
+      "path": "skills/design-uiux/frontend-design/SKILL.md",
+      "triggers": [
+        "frontend design"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "frontend",
+        "design",
+        "design-uiux",
+        "choosing",
+        "visual",
+        "direction",
+        "new",
+        "redesigning",
+        "existing",
+        "ground",
+        "hero",
+        "imagery",
+        "typography",
+        "palette",
+        "copy",
+        "product"
+      ]
+    },
+    {
+      "index": 38,
+      "code": "038",
+      "slug": "frontend-ui-engineering",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Builds production-quality, accessible, responsive user-facing UIs. Use when building or modifying interfaces and pages, creating components, implementing layouts, meeting WCAG accessibility requirements, managing state, or when the output needs to look and feel production-quality rather than AI-generated.",
+      "path": "skills/design-uiux/frontend-ui-engineering/SKILL.md",
+      "triggers": [
+        "frontend ui engineering"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "WCAG"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "frontend",
+        "ui",
+        "engineering",
+        "design-uiux",
+        "builds",
+        "production",
+        "quality",
+        "accessible",
+        "responsive",
+        "user",
+        "facing",
+        "uis",
+        "building",
+        "modifying",
+        "interfaces",
+        "pages"
+      ]
+    },
+    {
+      "index": 39,
+      "code": "039",
+      "slug": "full-output-enforcement",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use when a long LLM response must include complete code or multiple written deliverables. Check for placeholders, omissions and truncation, and split at a clean boundary with a precise continuation point if the token limit intervenes.",
+      "path": "skills/design-uiux/output-skill/SKILL.md",
+      "triggers": [
+        "full output enforcement"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "output-skill"
+      ],
+      "stacks": [
+        "LLM"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "full",
+        "output",
+        "enforcement",
+        "design-uiux",
+        "long",
+        "llm",
+        "response",
+        "must",
+        "include",
+        "complete",
+        "code",
+        "multiple",
+        "written",
+        "deliverables",
+        "check",
+        "placeholders"
+      ]
+    },
+    {
+      "index": 40,
+      "code": "040",
+      "slug": "game-ui-design",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use when designing game HUDs and menus for controllers, TVs and handhelds. Choose diegetic, spatial or overlay layers, map 2D focus navigation and input glyphs, set safe zones and check readability and accessibility during play.",
+      "path": "skills/design-uiux/game-ui-design/SKILL.md",
+      "triggers": [
+        "game ui design"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "game",
+        "ui",
+        "design",
+        "design-uiux",
+        "designing",
+        "huds",
+        "menus",
+        "controllers",
+        "tvs",
+        "handhelds",
+        "choose",
+        "diegetic",
+        "spatial",
+        "overlay",
+        "layers",
+        "map"
+      ]
+    },
+    {
+      "index": 41,
+      "code": "041",
+      "slug": "game-ui-frontend",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to implement DOM HUDs and menus over Canvas or WebGL browser games. Keep the playfield visible, style overlays with CSS theme tokens, isolate menu input from pointer lock and throttle simulation updates to the UI.",
+      "path": "skills/design-uiux/game-ui-frontend/SKILL.md",
+      "triggers": [
+        "game ui frontend"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "CSS"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "game",
+        "ui",
+        "frontend",
+        "design-uiux",
+        "dom",
+        "huds",
+        "menus",
+        "over",
+        "canvas",
+        "webgl",
+        "browser",
+        "games",
+        "keep",
+        "playfield",
+        "visible",
+        "style"
+      ]
+    },
+    {
+      "index": 42,
+      "code": "042",
+      "slug": "high-end-visual-design",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use for high-end visual design and motion on websites. Pair typography and spacing with a consistent layout and texture, build layered cards and inset buttons, and tune magnetic hover effects, navigation reveals and scroll animations.",
+      "path": "skills/design-uiux/soft-skill/SKILL.md",
+      "triggers": [
+        "high end visual design"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "soft-skill"
+      ],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "high",
+        "end",
+        "visual",
+        "design",
+        "design-uiux",
+        "motion",
+        "websites",
+        "pair",
+        "typography",
+        "spacing",
+        "consistent",
+        "layout",
+        "texture",
+        "layered",
+        "cards",
+        "inset"
+      ]
+    },
+    {
+      "index": 43,
+      "code": "043",
+      "slug": "image-to-code",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use when designing a website from generated visual references. Create fresh images for each section, extract typography, spacing, color and layout hierarchy, then implement matching responsive frontend code without redundant nested cards.",
+      "path": "skills/design-uiux/image-to-code-skill/SKILL.md",
+      "triggers": [
+        "image to code"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "image-to-code-skill"
+      ],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "image",
+        "to",
+        "code",
+        "design-uiux",
+        "designing",
+        "website",
+        "generated",
+        "visual",
+        "references",
+        "fresh",
+        "images",
+        "each",
+        "section",
+        "extract",
+        "typography",
+        "spacing"
+      ]
+    },
+    {
+      "index": 44,
+      "code": "044",
+      "slug": "impeccable",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
+      "path": "skills/design-uiux/impeccable/SKILL.md",
+      "triggers": [
+        "impeccable"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "impeccable",
+        "design-uiux",
+        "design",
+        "redesign",
+        "critique",
+        "audit",
+        "polish",
+        "animate",
+        "frontend",
+        "websites",
+        "landing",
+        "pages",
+        "dashboards",
+        "app",
+        "components",
+        "native"
+      ]
+    },
+    {
+      "index": 45,
+      "code": "045",
+      "slug": "industrial-brutalist-ui",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use for industrial brutalist interfaces on data-heavy dashboards, portfolios or editorial sites. Choose Swiss industrial print or a tactical CRT terminal style, then apply rigid grids, oversized headings, monospace telemetry and restrained analog effects.",
+      "path": "skills/design-uiux/brutalist-skill/SKILL.md",
+      "triggers": [
+        "industrial brutalist ui"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "brutalist-skill"
+      ],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "industrial",
+        "brutalist",
+        "ui",
+        "design-uiux",
+        "interfaces",
+        "data",
+        "heavy",
+        "dashboards",
+        "portfolios",
+        "editorial",
+        "sites",
+        "choose",
+        "swiss",
+        "print",
+        "tactical",
+        "crt"
+      ]
+    },
+    {
+      "index": 46,
+      "code": "046",
+      "slug": "interface-review",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to review UI regressions in a branch, pull request, commit range or uncommitted diff. Compare both sides of each change, trace affected screens and classify new or worsened interface issues in accessibility, layout, copy, typography, color and motion.",
+      "path": "skills/design-uiux/interface-review/SKILL.md",
+      "triggers": [
+        "interface review"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "interface",
+        "review",
+        "design-uiux",
+        "regressions",
+        "branch",
+        "pull",
+        "request",
+        "commit",
+        "range",
+        "uncommitted",
+        "diff",
+        "compare",
+        "both",
+        "sides",
+        "each",
+        "change"
+      ]
+    },
+    {
+      "index": 47,
+      "code": "047",
+      "slug": "minimalist-ui",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use for minimalist editorial interfaces with strong typographic contrast, warm monochrome palettes and muted pastel accents. Build flat bento grids with generous whitespace and subtle motion, avoiding gradients and heavy shadows.",
+      "path": "skills/design-uiux/minimalist-skill/SKILL.md",
+      "triggers": [
+        "minimalist ui"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "minimalist-skill"
+      ],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "minimalist",
+        "ui",
+        "design-uiux",
+        "editorial",
+        "interfaces",
+        "strong",
+        "typographic",
+        "contrast",
+        "warm",
+        "monochrome",
+        "palettes",
+        "muted",
+        "pastel",
+        "accents",
+        "flat",
+        "bento"
+      ]
+    },
+    {
+      "index": 48,
+      "code": "048",
+      "slug": "performance-optimization",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks.",
+      "path": "skills/design-uiux/performance-optimization/SKILL.md",
+      "triggers": [
+        "performance optimization"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "PgBouncer"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "performance",
+        "optimization",
+        "design-uiux",
+        "optimizes",
+        "application",
+        "across",
+        "frontend",
+        "backend",
+        "queries",
+        "databases",
+        "requirements",
+        "exist",
+        "suspect",
+        "regressions",
+        "core",
+        "web"
+      ]
+    },
+    {
+      "index": 49,
+      "code": "049",
+      "slug": "pixel-art-sprites",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to create pixel-art character sprites, low-frame animation cycles and seamless tilesets. Check silhouettes at native scale, build limited hue-shifted palettes, align atlas pivots and frame timings, and map terrain with 4-bit autotiling.",
+      "path": "skills/design-uiux/pixel-art-sprites/SKILL.md",
+      "triggers": [
+        "pixel art sprites"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "pixel",
+        "art",
+        "sprites",
+        "design-uiux",
+        "character",
+        "low",
+        "frame",
+        "animation",
+        "cycles",
+        "seamless",
+        "tilesets",
+        "check",
+        "silhouettes",
+        "native",
+        "scale",
+        "limited"
+      ]
+    },
+    {
+      "index": 50,
+      "code": "050",
+      "slug": "pixel-platformer-craft",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use when building a 2D HTML5 Canvas pixel platformer. Snap drawing to integer pixels, bake sprite slices into animation frames and build a compact DOM HUD with touch controls, stepped 16-bit RPG borders and readable Vietnamese diacritics.",
+      "path": "skills/design-uiux/pixel-platformer-craft/SKILL.md",
+      "triggers": [
+        "pixel platformer craft"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "pixel",
+        "platformer",
+        "craft",
+        "design-uiux",
+        "building",
+        "html5",
+        "canvas",
+        "snap",
+        "drawing",
+        "integer",
+        "pixels",
+        "bake",
+        "sprite",
+        "slices",
+        "animation",
+        "frames"
+      ]
+    },
+    {
+      "index": 51,
+      "code": "051",
+      "slug": "redesign-existing-projects",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to redesign an existing website or app while preserving behavior and its CSS stack. Audit typography, layout, surfaces, content and interaction states, then prioritize fixes for generic AI design patterns, missing feedback and weak visual hierarchy.",
+      "path": "skills/design-uiux/redesign-skill/SKILL.md",
+      "triggers": [
+        "redesign existing projects"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "redesign-skill"
+      ],
+      "stacks": [
+        "CSS"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "redesign",
+        "existing",
+        "projects",
+        "design-uiux",
+        "website",
+        "app",
+        "while",
+        "preserving",
+        "behavior",
+        "its",
+        "css",
+        "stack",
+        "audit",
+        "typography",
+        "layout",
+        "surfaces"
+      ]
+    },
+    {
+      "index": 52,
+      "code": "052",
+      "slug": "viewport-audit",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to audit responsive layouts from a narrow mobile viewport to a wide desktop. Sweep routes and breakpoint widths, fix overflow, clipping and wrapping issues, and capture annotated before and after screenshots where a browser is available.",
+      "path": "skills/design-uiux/viewport-audit/SKILL.md",
+      "triggers": [
+        "viewport audit"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "viewport",
+        "audit",
+        "design-uiux",
+        "responsive",
+        "layouts",
+        "narrow",
+        "mobile",
+        "wide",
+        "desktop",
+        "sweep",
+        "routes",
+        "breakpoint",
+        "widths",
+        "fix",
+        "overflow",
+        "clipping"
+      ]
+    },
+    {
+      "index": 53,
+      "code": "053",
+      "slug": "web-design-guidelines",
+      "category": "design-uiux",
+      "categoryLabel": "UI & UX design",
+      "description": "Use to review UI code for accessibility, UX and Web Interface Guidelines compliance. Apply the bundled Vercel rules to specified files or glob patterns and report each finding with its file and line number.",
+      "path": "skills/design-uiux/web-design-guidelines/SKILL.md",
+      "triggers": [
+        "web design guidelines"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Vercel"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "web",
+        "design",
+        "guidelines",
+        "design-uiux",
+        "review",
+        "code",
+        "accessibility",
+        "interface",
+        "compliance",
+        "apply",
+        "bundled",
+        "vercel",
+        "rules",
+        "specified",
+        "files",
+        "glob"
+      ]
+    },
+    {
+      "index": 54,
+      "code": "054",
+      "slug": "google-workspace-automation",
+      "category": "developer-productivity",
+      "categoryLabel": "Developer productivity",
+      "description": "Use to automate Google Workspace in Python with least-privilege service accounts. Batch Google Sheets updates, configure Drive access for document generation, send Gmail alerts and back off with jitter when API requests hit quota limits.",
+      "path": "skills/developer-productivity/google-workspace-automation/SKILL.md",
+      "triggers": [
+        "google workspace automation"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Python"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "google",
+        "workspace",
+        "automation",
+        "developer-productivity",
+        "automate",
+        "python",
+        "least",
+        "privilege",
+        "service",
+        "accounts",
+        "batch",
+        "sheets",
+        "updates",
+        "configure",
+        "drive",
+        "access"
+      ]
+    },
+    {
+      "index": 55,
+      "code": "055",
+      "slug": "docx",
+      "category": "documents-media",
+      "categoryLabel": "Documents & media",
+      "description": "Use to create, read or edit Microsoft Word documents and templates (.docx, .dotx). Build reports with docx-js, headings, a TOC, tables and images, edit XML for comments or tracked changes, then validate and render the result.",
+      "path": "skills/documents-media/docx/SKILL.md",
+      "triggers": [
+        "docx"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-docs-data"
+      ],
+      "searchTokens": [
+        "docx",
+        "documents-media",
+        "read",
+        "edit",
+        "microsoft",
+        "word",
+        "documents",
+        "templates",
+        "dotx",
+        "reports",
+        "headings",
+        "toc",
+        "tables",
+        "images",
+        "xml",
+        "comments"
+      ]
+    },
+    {
+      "index": 56,
+      "code": "056",
+      "slug": "pdf",
+      "category": "documents-media",
+      "categoryLabel": "Documents & media",
+      "description": "Use to process PDF files with Python or CLI tools. Extract text and tables with pdfplumber, OCR scanned pages, create reports with ReportLab, fill forms, merge or split documents, rotate or watermark pages and manage password protection with pypdf or qpdf.",
+      "path": "skills/documents-media/pdf/SKILL.md",
+      "triggers": [
+        "pdf"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Python"
+      ],
+      "packs": [
+        "agents-kit-docs-data"
+      ],
+      "searchTokens": [
+        "pdf",
+        "documents-media",
+        "process",
+        "files",
+        "python",
+        "cli",
+        "tools",
+        "extract",
+        "text",
+        "tables",
+        "pdfplumber",
+        "ocr",
+        "scanned",
+        "pages",
+        "reports",
+        "reportlab"
+      ]
+    },
+    {
+      "index": 57,
+      "code": "057",
+      "slug": "pptx",
+      "category": "documents-media",
+      "categoryLabel": "Documents & media",
+      "description": "Use to create, inspect or edit PowerPoint slide decks and templates (.pptx, .potx). Build slides with PptxGenJS, reuse layouts, add native charts and speaker notes, reorder slides in XML and verify the file and rendered slides.",
+      "path": "skills/documents-media/pptx/SKILL.md",
+      "triggers": [
+        "pptx"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-docs-data"
+      ],
+      "searchTokens": [
+        "pptx",
+        "documents-media",
+        "inspect",
+        "edit",
+        "powerpoint",
+        "slide",
+        "decks",
+        "templates",
+        "potx",
+        "slides",
+        "pptxgenjs",
+        "reuse",
+        "layouts",
+        "add",
+        "native",
+        "charts"
+      ]
+    },
+    {
+      "index": 58,
+      "code": "058",
+      "slug": "readme-crafting",
+      "category": "documents-media",
+      "categoryLabel": "Documents & media",
+      "description": "Use to create or review a GitHub README.md. State the project's purpose, add status badges and a Mermaid architecture diagram, provide installation steps and a runnable quickstart, and document configuration, repository layout and contribution links.",
+      "path": "skills/documents-media/readme-crafting/SKILL.md",
+      "triggers": [
+        "readme crafting"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "GitHub"
+      ],
+      "packs": [
+        "agents-kit-docs-data"
+      ],
+      "searchTokens": [
+        "readme",
+        "crafting",
+        "documents-media",
+        "review",
+        "github",
+        "state",
+        "project",
+        "purpose",
+        "add",
+        "status",
+        "badges",
+        "mermaid",
+        "architecture",
+        "diagram",
+        "provide",
+        "installation"
+      ]
+    },
+    {
+      "index": 59,
+      "code": "059",
+      "slug": "web-artifacts-builder",
+      "category": "documents-media",
+      "categoryLabel": "Documents & media",
+      "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",
+      "path": "skills/documents-media/web-artifacts-builder/SKILL.md",
+      "triggers": [
+        "web artifacts builder"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "reactjs"
+      ],
+      "stacks": [
+        "React",
+        "Tailwind",
+        "CSS",
+        "HTML",
+        "Claude"
+      ],
+      "packs": [
+        "agents-kit-docs-data"
+      ],
+      "searchTokens": [
+        "web",
+        "artifacts",
+        "builder",
+        "documents-media",
+        "suite",
+        "tools",
+        "creating",
+        "elaborate",
+        "multi",
+        "component",
+        "claude",
+        "html",
+        "modern",
+        "frontend",
+        "technologies",
+        "react"
+      ]
+    },
+    {
+      "index": 60,
+      "code": "060",
+      "slug": "xlsx",
+      "category": "documents-media",
+      "categoryLabel": "Documents & media",
+      "description": "Use to create, read, clean or format Excel spreadsheets and tabular data (.xlsx, .xlsm, .xltx, .csv, .tsv). Handle bulk data with pandas, edit formulas and styles with openpyxl, then recalculate in LibreOffice and check for formula errors.",
+      "path": "skills/documents-media/xlsx/SKILL.md",
+      "triggers": [
+        "xlsx"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-docs-data"
+      ],
+      "searchTokens": [
+        "xlsx",
+        "documents-media",
+        "read",
+        "clean",
+        "format",
+        "excel",
+        "spreadsheets",
+        "tabular",
+        "data",
+        "xlsm",
+        "xltx",
+        "csv",
+        "tsv",
+        "handle",
+        "bulk",
+        "pandas"
+      ]
+    },
+    {
+      "index": 61,
+      "code": "061",
+      "slug": "code-review-excellence",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use for an independent code review of a pull request or to establish review standards. Check architecture, correctness, security and test quality, separate blocking defects from suggestions and give the author an actionable verdict.",
+      "path": "skills/engineering-core/code-review-excellence/SKILL.md",
+      "triggers": [
+        "code review",
+        "pull request",
+        "diff review",
+        "architecture review"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "code",
+        "review",
+        "excellence",
+        "engineering-core",
+        "independent",
+        "pull",
+        "request",
+        "establish",
+        "standards",
+        "check",
+        "architecture",
+        "correctness",
+        "security",
+        "test",
+        "quality",
+        "separate"
+      ]
+    },
+    {
+      "index": 62,
+      "code": "062",
+      "slug": "code-simplification",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use when refactoring working code for clarity without changing behavior. Flatten nested conditionals, remove redundant abstractions and verify that outputs, side effects, errors and edge cases stay the same after each change.",
+      "path": "skills/engineering-core/code-simplification/SKILL.md",
+      "triggers": [
+        "code simplification"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "code",
+        "simplification",
+        "engineering-core",
+        "refactoring",
+        "working",
+        "clarity",
+        "without",
+        "changing",
+        "behavior",
+        "flatten",
+        "nested",
+        "conditionals",
+        "remove",
+        "redundant",
+        "abstractions",
+        "verify"
+      ]
+    },
+    {
+      "index": 63,
+      "code": "063",
+      "slug": "dispatching-parallel-agents",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use when two or more independent tasks can run in parallel without shared state or sequential dependencies. Give each agent a focused scope and expected output, then review results, check for conflicts and verify the combined changes.",
+      "path": "skills/engineering-core/dispatching-parallel-agents/SKILL.md",
+      "triggers": [
+        "dispatching parallel agents"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "dispatching",
+        "parallel",
+        "agents",
+        "engineering-core",
+        "two",
+        "more",
+        "independent",
+        "run",
+        "without",
+        "shared",
+        "state",
+        "sequential",
+        "dependencies",
+        "give",
+        "each",
+        "agent"
+      ]
+    },
+    {
+      "index": 64,
+      "code": "064",
+      "slug": "executing-plans",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use when implementing a written plan yourself in the current session without per-task subagents. Follow each task's red-green steps, record verification in the plan ledger and prepare the whole branch for a final review.",
+      "path": "skills/engineering-core/executing-plans/SKILL.md",
+      "triggers": [
+        "executing plans"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "executing",
+        "plans",
+        "engineering-core",
+        "implementing",
+        "written",
+        "plan",
+        "yourself",
+        "current",
+        "session",
+        "without",
+        "per",
+        "task",
+        "subagents",
+        "follow",
+        "each",
+        "red"
+      ]
+    },
+    {
+      "index": 65,
+      "code": "065",
+      "slug": "finishing-a-development-branch",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use when implementation is complete and tests pass. Identify the base branch and worktree, present options for a local merge, pull request or keeping the branch, and clean up the workspace according to the chosen path.",
+      "path": "skills/engineering-core/finishing-a-development-branch/SKILL.md",
+      "triggers": [
+        "finishing a development branch"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "finishing",
+        "a",
+        "development",
+        "branch",
+        "engineering-core",
+        "implementation",
+        "complete",
+        "tests",
+        "pass",
+        "identify",
+        "base",
+        "worktree",
+        "present",
+        "options",
+        "local",
+        "merge"
+      ]
+    },
+    {
+      "index": 66,
+      "code": "066",
+      "slug": "incremental-implementation",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use when a multi-file feature or implementation plan needs smaller, verifiable steps. Choose vertical, contract-first or risk-first slices, keep each increment buildable and tested, and use feature flags to control rollout and rollback.",
+      "path": "skills/engineering-core/incremental-implementation/SKILL.md",
+      "triggers": [
+        "incremental implementation"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "incremental",
+        "implementation",
+        "engineering-core",
+        "multi",
+        "file",
+        "feature",
+        "plan",
+        "needs",
+        "smaller",
+        "verifiable",
+        "steps",
+        "choose",
+        "vertical",
+        "contract",
+        "first",
+        "risk"
+      ]
+    },
+    {
+      "index": 67,
+      "code": "067",
+      "slug": "mcp-builder",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+      "path": "skills/engineering-core/mcp-builder/SKILL.md",
+      "triggers": [
+        "mcp builder"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "ts"
+      ],
+      "stacks": [
+        "Python",
+        "TypeScript",
+        "MCP"
+      ],
+      "packs": [
+        "agents-kit-ai-mcp"
+      ],
+      "searchTokens": [
+        "mcp",
+        "builder",
+        "engineering-core",
+        "creating",
+        "high",
+        "quality",
+        "model",
+        "context",
+        "protocol",
+        "servers",
+        "enable",
+        "llms",
+        "interact",
+        "external",
+        "services",
+        "well"
+      ]
+    },
+    {
+      "index": 68,
+      "code": "068",
+      "slug": "receiving-code-review",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use when receiving code review feedback before implementing suggestions. Clarify ambiguous requests, verify technical claims against the codebase, explain disagreements with evidence and test accepted changes individually.",
+      "path": "skills/engineering-core/receiving-code-review/SKILL.md",
+      "triggers": [
+        "receiving code review"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "receiving",
+        "code",
+        "review",
+        "engineering-core",
+        "feedback",
+        "before",
+        "implementing",
+        "suggestions",
+        "clarify",
+        "ambiguous",
+        "requests",
+        "verify",
+        "technical",
+        "claims",
+        "against",
+        "codebase"
+      ]
+    },
+    {
+      "index": 69,
+      "code": "069",
+      "slug": "requesting-code-review",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use to request an independent code review after a task or major feature and before merging. Give the reviewer the requirements, change summary and base and head Git SHAs, then triage findings by severity.",
+      "path": "skills/engineering-core/requesting-code-review/SKILL.md",
+      "triggers": [
+        "requesting code review"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Git"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "requesting",
+        "code",
+        "review",
+        "engineering-core",
+        "request",
+        "independent",
+        "after",
+        "task",
+        "major",
+        "feature",
+        "before",
+        "merging",
+        "give",
+        "reviewer",
+        "requirements",
+        "change"
+      ]
+    },
+    {
+      "index": 70,
+      "code": "070",
+      "slug": "software-engineering-principles",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Apply foundational software engineering principles including SOLID, YAGNI, KISS, DRY vs AHA, Law of Demeter, and Fail-Fast. Use when reviewing code architecture, refactoring smells, preventing premature abstraction, ensuring single responsibility, or designing clean class/module interfaces.",
+      "path": "skills/engineering-core/software-engineering-principles/SKILL.md",
+      "triggers": [
+        "software engineering principles"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "software",
+        "engineering",
+        "principles",
+        "engineering-core",
+        "apply",
+        "foundational",
+        "including",
+        "solid",
+        "yagni",
+        "kiss",
+        "dry",
+        "aha",
+        "law",
+        "demeter",
+        "fail",
+        "fast"
+      ]
+    },
+    {
+      "index": 71,
+      "code": "071",
+      "slug": "subagent-driven-development",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use when executing an implementation plan with independent tasks in the current session. Dispatch a fresh subagent for each task, review spec compliance and code quality, resolve findings and run a final review across the branch.",
+      "path": "skills/engineering-core/subagent-driven-development/SKILL.md",
+      "triggers": [
+        "subagent",
+        "delegate",
+        "multi-step plan",
+        "parallel implementation"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "subagent",
+        "driven",
+        "development",
+        "engineering-core",
+        "executing",
+        "implementation",
+        "plan",
+        "independent",
+        "current",
+        "session",
+        "dispatch",
+        "fresh",
+        "each",
+        "task",
+        "review",
+        "spec"
+      ]
+    },
+    {
+      "index": 72,
+      "code": "072",
+      "slug": "systematic-debugging",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use when investigating a bug, test failure or unexpected behavior. Reproduce the issue, trace data across component boundaries, compare working cases and test one hypothesis at a time before fixing and verifying the root cause.",
+      "path": "skills/engineering-core/systematic-debugging/SKILL.md",
+      "triggers": [
+        "bug",
+        "failure",
+        "stack trace",
+        "exception",
+        "root cause",
+        "debug",
+        "error"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "systematic",
+        "debugging",
+        "engineering-core",
+        "investigating",
+        "bug",
+        "test",
+        "failure",
+        "unexpected",
+        "behavior",
+        "reproduce",
+        "issue",
+        "trace",
+        "data",
+        "across",
+        "component",
+        "boundaries"
+      ]
+    },
+    {
+      "index": 73,
+      "code": "073",
+      "slug": "test-driven-development",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use when implementing a feature or bugfix with test-driven development (TDD). Follow red-green-refactor by watching a focused test fail, writing the minimum code to pass it, then refactoring while the suite stays green.",
+      "path": "skills/engineering-core/test-driven-development/SKILL.md",
+      "triggers": [
+        "tdd",
+        "unit test",
+        "test first",
+        "regression",
+        "feature",
+        "bugfix"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "test",
+        "driven",
+        "development",
+        "engineering-core",
+        "implementing",
+        "feature",
+        "bugfix",
+        "tdd",
+        "follow",
+        "red",
+        "green",
+        "refactor",
+        "watching",
+        "focused",
+        "fail",
+        "writing"
+      ]
+    },
+    {
+      "index": 74,
+      "code": "074",
+      "slug": "verification-before-completion",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+      "path": "skills/engineering-core/verification-before-completion/SKILL.md",
+      "triggers": [
+        "verify",
+        "complete",
+        "done",
+        "pr",
+        "commit",
+        "passing",
+        "build",
+        "lint"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "verification",
+        "before",
+        "completion",
+        "engineering-core",
+        "claim",
+        "work",
+        "complete",
+        "fixed",
+        "passing",
+        "committing",
+        "creating",
+        "prs",
+        "requires",
+        "running",
+        "commands",
+        "confirming"
+      ]
+    },
+    {
+      "index": 75,
+      "code": "075",
+      "slug": "webapp-testing",
+      "category": "engineering-core",
+      "categoryLabel": "Engineering core",
+      "description": "Use to test local web applications with Python Playwright. Start servers with the supplied helper, inspect the rendered DOM for selectors, exercise UI flows and debug E2E failures with browser screenshots and console logs.",
+      "path": "skills/engineering-core/webapp-testing/SKILL.md",
+      "triggers": [
+        "playwright",
+        "browser test",
+        "ui testing",
+        "e2e",
+        "screenshot",
+        "console logs"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [
+        "Python",
+        "Playwright"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "webapp",
+        "testing",
+        "engineering-core",
+        "test",
+        "local",
+        "web",
+        "applications",
+        "python",
+        "playwright",
+        "start",
+        "servers",
+        "supplied",
+        "helper",
+        "inspect",
+        "rendered",
+        "dom"
+      ]
+    },
+    {
+      "index": 76,
+      "code": "076",
+      "slug": "angular-signals-modern",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use when building Angular 18/19 standalone components with reactive Signals. Derive state with computed, isolate side effects with effect, and combine signal inputs and models with OnPush or zoneless change detection.",
+      "path": "skills/frontend-mastery/angular-signals-modern/SKILL.md",
+      "triggers": [
+        "angular signals modern"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Angular"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "angular",
+        "signals",
+        "modern",
+        "frontend-mastery",
+        "building",
+        "standalone",
+        "components",
+        "reactive",
+        "derive",
+        "state",
+        "computed",
+        "isolate",
+        "side",
+        "effects",
+        "effect",
+        "combine"
+      ]
+    },
+    {
+      "index": 77,
+      "code": "077",
+      "slug": "better-auth-passkeys-multitenant",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use when configuring Better-Auth authentication for a multi-tenant app. Set up WebAuthn passkeys and two-factor auth, scope authorization to organization roles and manage secure session cookies and renewal.",
+      "path": "skills/frontend-mastery/better-auth-passkeys-multitenant/SKILL.md",
+      "triggers": [
+        "better auth passkeys multitenant"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "better",
+        "auth",
+        "passkeys",
+        "multitenant",
+        "frontend-mastery",
+        "configuring",
+        "authentication",
+        "multi",
+        "tenant",
+        "app",
+        "set",
+        "webauthn",
+        "two",
+        "factor",
+        "scope",
+        "authorization"
+      ]
+    },
+    {
+      "index": 78,
+      "code": "078",
+      "slug": "break",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use to stress test one UI component on a temporary page. Derive reachable scenarios from props, slots and data, render fixtures in a single column, and mark visible failures for review.",
+      "path": "skills/frontend-mastery/break/SKILL.md",
+      "triggers": [
+        "break"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "break",
+        "frontend-mastery",
+        "stress",
+        "test",
+        "one",
+        "component",
+        "temporary",
+        "page",
+        "derive",
+        "reachable",
+        "scenarios",
+        "props",
+        "slots",
+        "data",
+        "render",
+        "fixtures"
+      ]
+    },
+    {
+      "index": 79,
+      "code": "079",
+      "slug": "dashboard-tables-charts-architecture",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use when building high-density SaaS analytics dashboards. Combine TanStack Table v8 server-side filtering, virtualized rows and sticky column pinning with URL filter sync, KPI cards and responsive Recharts or Visx charts.",
+      "path": "skills/frontend-mastery/dashboard-tables-charts-architecture/SKILL.md",
+      "triggers": [
+        "dashboard tables charts architecture"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "TanStack"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "dashboard",
+        "tables",
+        "charts",
+        "architecture",
+        "frontend-mastery",
+        "building",
+        "high",
+        "density",
+        "saas",
+        "analytics",
+        "dashboards",
+        "combine",
+        "tanstack",
+        "table",
+        "server",
+        "side"
+      ]
+    },
+    {
+      "index": 80,
+      "code": "080",
+      "slug": "i18n-localization-architecture",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use for Next.js SSR and RSC internationalization with next-intl. Configure locale routing, type-check message keys, format ICU plurals, numbers and dates, and adapt layouts for RTL with logical CSS properties.",
+      "path": "skills/frontend-mastery/i18n-localization-architecture/SKILL.md",
+      "triggers": [
+        "i18n localization architecture"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "nextjs"
+      ],
+      "stacks": [
+        "Next.js",
+        "CSS"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "i18n",
+        "localization",
+        "architecture",
+        "frontend-mastery",
+        "next",
+        "ssr",
+        "rsc",
+        "internationalization",
+        "intl",
+        "configure",
+        "locale",
+        "routing",
+        "type",
+        "check",
+        "message",
+        "keys"
+      ]
+    },
+    {
+      "index": 81,
+      "code": "081",
+      "slug": "motion-choreography-microinteractions",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use to choreograph 60fps UI microinteractions with Motion v12 layoutId and AnimatePresence. Combine shared elements, CSS scroll-driven animations and the View Transitions API with reduced-motion fallbacks.",
+      "path": "skills/frontend-mastery/motion-choreography-microinteractions/SKILL.md",
+      "triggers": [
+        "motion choreography microinteractions"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "CSS"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "motion",
+        "choreography",
+        "microinteractions",
+        "frontend-mastery",
+        "choreograph",
+        "60fps",
+        "v12",
+        "layoutid",
+        "animatepresence",
+        "combine",
+        "shared",
+        "elements",
+        "css",
+        "scroll",
+        "driven",
+        "animations"
+      ]
+    },
+    {
+      "index": 82,
+      "code": "082",
+      "slug": "nextjs-app-router-deep-dive",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use when designing Next.js 15/16 App Router pages with async request APIs, RSC streaming and client boundaries. Apply 'use cache' and tag revalidation, secure Server Actions, and build modals with parallel and intercepting routes.",
+      "path": "skills/frontend-mastery/nextjs-app-router-deep-dive/SKILL.md",
+      "triggers": [
+        "nextjs app router deep dive"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "nextjs"
+      ],
+      "stacks": [
+        "Next.js"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "nextjs",
+        "app",
+        "router",
+        "deep",
+        "dive",
+        "frontend-mastery",
+        "designing",
+        "next",
+        "pages",
+        "async",
+        "request",
+        "apis",
+        "rsc",
+        "streaming",
+        "client",
+        "boundaries"
+      ]
+    },
+    {
+      "index": 83,
+      "code": "083",
+      "slug": "react-19-actions-hooks",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use for React 19 Actions and concurrent forms with useActionState, useOptimistic and useFormStatus. Unwrap streamed promises with use(), handle native ref cleanup and preserve React Compiler purity.",
+      "path": "skills/frontend-mastery/react-19-actions-hooks/SKILL.md",
+      "triggers": [
+        "react 19 actions hooks"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "reactjs"
+      ],
+      "stacks": [
+        "React"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "react",
+        "19",
+        "actions",
+        "hooks",
+        "frontend-mastery",
+        "concurrent",
+        "forms",
+        "useactionstate",
+        "useoptimistic",
+        "useformstatus",
+        "unwrap",
+        "streamed",
+        "promises",
+        "handle",
+        "native",
+        "ref"
+      ]
+    },
+    {
+      "index": 84,
+      "code": "084",
+      "slug": "react-hook-form-zod",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use when building accessible forms with React Hook Form (RHF) and Zod v3/v4. Validate discriminated unions, isolate useFieldArray updates with useWatch and map Server Action errors back to fields.",
+      "path": "skills/frontend-mastery/react-hook-form-zod/SKILL.md",
+      "triggers": [
+        "react hook form zod"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "reactjs"
+      ],
+      "stacks": [
+        "React",
+        "Zod"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "react",
+        "hook",
+        "form",
+        "zod",
+        "frontend-mastery",
+        "building",
+        "accessible",
+        "forms",
+        "rhf",
+        "validate",
+        "discriminated",
+        "unions",
+        "isolate",
+        "usefieldarray",
+        "updates",
+        "usewatch"
+      ]
+    },
+    {
+      "index": 85,
+      "code": "085",
+      "slug": "resend-react-email",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use to build and send transactional emails with Resend and React Email. Create typed templates, handle delivery errors and idempotency, verify SPF/DKIM and track bounces and complaints through webhooks.",
+      "path": "skills/frontend-mastery/resend-react-email/SKILL.md",
+      "triggers": [
+        "resend react email"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "reactjs"
+      ],
+      "stacks": [
+        "React"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "resend",
+        "react",
+        "email",
+        "frontend-mastery",
+        "send",
+        "transactional",
+        "emails",
+        "typed",
+        "templates",
+        "handle",
+        "delivery",
+        "errors",
+        "idempotency",
+        "verify",
+        "spf",
+        "dkim"
+      ]
+    },
+    {
+      "index": 86,
+      "code": "086",
+      "slug": "shadcn-tailwind-v4-design-tokens",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use when building a CSS-first shadcn/ui design system with Tailwind CSS v4. Map semantic OKLCH colors to @theme inline tokens, compose CVA variants with Radix Slot and prevent dark mode hydration mismatches during SSR.",
+      "path": "skills/frontend-mastery/shadcn-tailwind-v4-design-tokens/SKILL.md",
+      "triggers": [
+        "shadcn tailwind v4 design tokens"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Tailwind",
+        "CSS"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "shadcn",
+        "tailwind",
+        "v4",
+        "design",
+        "tokens",
+        "frontend-mastery",
+        "building",
+        "css",
+        "first",
+        "system",
+        "map",
+        "semantic",
+        "oklch",
+        "colors",
+        "theme",
+        "inline"
+      ]
+    },
+    {
+      "index": 87,
+      "code": "087",
+      "slug": "state-machine",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use to render every reachable state of one UI component on a throwaway page. Inject mock data at the data boundary, switch between states and recheck each state as the component changes.",
+      "path": "skills/frontend-mastery/state-machine/SKILL.md",
+      "triggers": [
+        "state machine"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "state",
+        "machine",
+        "frontend-mastery",
+        "render",
+        "every",
+        "reachable",
+        "one",
+        "component",
+        "throwaway",
+        "page",
+        "inject",
+        "mock",
+        "data",
+        "boundary",
+        "switch",
+        "between"
+      ]
+    },
+    {
+      "index": 88,
+      "code": "088",
+      "slug": "tanstack-query-v5-caching",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use for TanStack Query v5 server state and caching. Build typed queryOptions factories, stream RSC data through HydrationBoundary, roll back optimistic mutations from snapshots and delegate errors with throwOnError.",
+      "path": "skills/frontend-mastery/tanstack-query-v5-caching/SKILL.md",
+      "triggers": [
+        "tanstack query v5 caching"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "TanStack"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "tanstack",
+        "query",
+        "v5",
+        "caching",
+        "frontend-mastery",
+        "server",
+        "state",
+        "typed",
+        "queryoptions",
+        "factories",
+        "stream",
+        "rsc",
+        "data",
+        "hydrationboundary",
+        "roll",
+        "back"
+      ]
+    },
+    {
+      "index": 89,
+      "code": "089",
+      "slug": "tanstack-router-url-state",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use when managing type-safe URL state with TanStack Router. Validate search parameters with Zod, prefetch TanStack Query data in route loaders, isolate errors with route boundaries and adapt shared filters to Next.js with nuqs.",
+      "path": "skills/frontend-mastery/tanstack-router-url-state/SKILL.md",
+      "triggers": [
+        "tanstack router url state"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "nextjs"
+      ],
+      "stacks": [
+        "Next.js",
+        "TanStack",
+        "Zod"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "tanstack",
+        "router",
+        "url",
+        "state",
+        "frontend-mastery",
+        "managing",
+        "type",
+        "safe",
+        "validate",
+        "search",
+        "parameters",
+        "zod",
+        "prefetch",
+        "query",
+        "data",
+        "route"
+      ]
+    },
+    {
+      "index": 90,
+      "code": "090",
+      "slug": "typescript-advanced-type-gymnastics",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use for advanced TypeScript type-level programming. Distinguish IDs with branded types, validate template literal types, unwrap nested promises with generic inference via infer and check shapes with satisfies.",
+      "path": "skills/frontend-mastery/typescript-advanced-type-gymnastics/SKILL.md",
+      "triggers": [
+        "typescript advanced type gymnastics"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "ts"
+      ],
+      "stacks": [
+        "TypeScript"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "typescript",
+        "advanced",
+        "type",
+        "gymnastics",
+        "frontend-mastery",
+        "level",
+        "programming",
+        "distinguish",
+        "ids",
+        "branded",
+        "types",
+        "validate",
+        "template",
+        "literal",
+        "unwrap",
+        "nested"
+      ]
+    },
+    {
+      "index": 91,
+      "code": "091",
+      "slug": "variant",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use to compare three distinct variants of one UI component with a picker on the real page. Define what varies, explain the tradeoffs, iterate on the chosen version and remove the temporary alternatives.",
+      "path": "skills/frontend-mastery/variant/SKILL.md",
+      "triggers": [
+        "variant"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "variant",
+        "frontend-mastery",
+        "compare",
+        "three",
+        "distinct",
+        "variants",
+        "one",
+        "component",
+        "picker",
+        "real",
+        "page",
+        "define",
+        "what",
+        "varies",
+        "explain",
+        "tradeoffs"
+      ]
+    },
+    {
+      "index": 92,
+      "code": "092",
+      "slug": "vercel-composition-patterns",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use when refactoring React components with too many boolean props or designing reusable component library APIs. Apply compound components, context providers and lifted state, compare children with render props and adopt React 19 ref conventions.",
+      "path": "skills/frontend-mastery/vercel-composition-patterns/SKILL.md",
+      "triggers": [
+        "vercel composition patterns"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "reactjs"
+      ],
+      "stacks": [
+        "React",
+        "Vercel"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "vercel",
+        "composition",
+        "patterns",
+        "frontend-mastery",
+        "refactoring",
+        "react",
+        "components",
+        "too",
+        "many",
+        "boolean",
+        "props",
+        "designing",
+        "reusable",
+        "component",
+        "library",
+        "apis"
+      ]
+    },
+    {
+      "index": 93,
+      "code": "093",
+      "slug": "vercel-react-best-practices",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use when writing, reviewing or refactoring React and Next.js code for performance. Apply Vercel guidelines to remove data fetching waterfalls, reduce bundle size, improve server rendering and avoid unnecessary re-renders.",
+      "path": "skills/frontend-mastery/vercel-react-best-practices/SKILL.md",
+      "triggers": [
+        "vercel react best practices"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "nextjs",
+        "reactjs"
+      ],
+      "stacks": [
+        "Next.js",
+        "React",
+        "Vercel"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "vercel",
+        "react",
+        "best",
+        "practices",
+        "frontend-mastery",
+        "writing",
+        "reviewing",
+        "refactoring",
+        "next",
+        "code",
+        "performance",
+        "apply",
+        "guidelines",
+        "remove",
+        "data",
+        "fetching"
+      ]
+    },
+    {
+      "index": 94,
+      "code": "094",
+      "slug": "vercel-react-view-transitions",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use to animate React navigation, shared elements and list reordering with the native View Transition API. Coordinate <ViewTransition> with startTransition, Suspense, addTransitionType and CSS view transition pseudo-elements.",
+      "path": "skills/frontend-mastery/vercel-react-view-transitions/SKILL.md",
+      "triggers": [
+        "vercel react view transitions"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "reactjs"
+      ],
+      "stacks": [
+        "React",
+        "CSS",
+        "Vercel"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "vercel",
+        "react",
+        "view",
+        "transitions",
+        "frontend-mastery",
+        "animate",
+        "navigation",
+        "shared",
+        "elements",
+        "list",
+        "reordering",
+        "native",
+        "transition",
+        "api",
+        "coordinate",
+        "viewtransition"
+      ]
+    },
+    {
+      "index": 95,
+      "code": "095",
+      "slug": "vitest-react-testing-library",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use to test React component behavior with Vitest and React Testing Library. Drive interactions with userEvent.setup(), query by accessible role and mock success and error responses at the network boundary with MSW v2 HttpResponse.",
+      "path": "skills/frontend-mastery/vitest-react-testing-library/SKILL.md",
+      "triggers": [
+        "vitest react testing library"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "reactjs"
+      ],
+      "stacks": [
+        "React",
+        "Vitest"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "vitest",
+        "react",
+        "testing",
+        "library",
+        "frontend-mastery",
+        "test",
+        "component",
+        "behavior",
+        "drive",
+        "interactions",
+        "userevent",
+        "setup",
+        "query",
+        "accessible",
+        "role",
+        "mock"
+      ]
+    },
+    {
+      "index": 96,
+      "code": "096",
+      "slug": "web-accessibility-wcag-aria",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use for WCAG 2.2 AA accessibility reviews and WAI-ARIA implementation. Check contrast and 24x24px targets, implement roving tabindex for tabs and focus restoration for dialogs, and audit with Playwright and axe.",
+      "path": "skills/frontend-mastery/web-accessibility-wcag-aria/SKILL.md",
+      "triggers": [
+        "web accessibility wcag aria"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Playwright",
+        "WCAG",
+        "ARIA"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "web",
+        "accessibility",
+        "wcag",
+        "aria",
+        "frontend-mastery",
+        "reviews",
+        "wai",
+        "implementation",
+        "check",
+        "contrast",
+        "24x24px",
+        "targets",
+        "roving",
+        "tabindex",
+        "tabs",
+        "focus"
+      ]
+    },
+    {
+      "index": 97,
+      "code": "097",
+      "slug": "zustand-state-management",
+      "category": "frontend-mastery",
+      "categoryLabel": "Frontend",
+      "description": "Use when managing client state with Zustand v5 in React and Next.js. Compose TypeScript slices, stabilize selectors with useShallow, isolate SSR stores per request with React Context and guard persist hydration.",
+      "path": "skills/frontend-mastery/zustand-state-management/SKILL.md",
+      "triggers": [
+        "zustand state management"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "nextjs",
+        "reactjs",
+        "ts"
+      ],
+      "stacks": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Zustand"
+      ],
+      "packs": [
+        "agents-kit-frontend"
+      ],
+      "searchTokens": [
+        "zustand",
+        "state",
+        "management",
+        "frontend-mastery",
+        "managing",
+        "client",
+        "react",
+        "next",
+        "compose",
+        "typescript",
+        "slices",
+        "stabilize",
+        "selectors",
+        "useshallow",
+        "isolate",
+        "ssr"
+      ]
+    },
+    {
+      "index": 98,
+      "code": "098",
+      "slug": "vercel-react-native-skills",
+      "category": "mobile-crossplatform",
+      "categoryLabel": "Mobile",
+      "description": "Use when building React Native and Expo mobile apps or tuning list performance and animations. Virtualize large lists with FlashList, memoize rows, use native navigation and configure native modules in monorepos.",
+      "path": "skills/mobile-crossplatform/vercel-react-native-skills/SKILL.md",
+      "triggers": [
+        "vercel react native skills"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "reactjs"
+      ],
+      "stacks": [
+        "React Native",
+        "React",
+        "Vercel"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "vercel",
+        "react",
+        "native",
+        "skills",
+        "mobile-crossplatform",
+        "building",
+        "expo",
+        "mobile",
+        "apps",
+        "tuning",
+        "list",
+        "performance",
+        "animations",
+        "virtualize",
+        "large",
+        "lists"
+      ]
+    },
+    {
+      "index": 99,
+      "code": "099",
+      "slug": "agents-kit-router",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use to route a task on demand to the top 1-2 verified skills via bin/agents-kit route or catalog/router-index.json. Keep agent context small by reading only the relevant SKILL.md sections.",
+      "path": "skills/ops-guardrails/agents-kit-router/SKILL.md",
+      "triggers": [
+        "agents kit router"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "agents",
+        "kit",
+        "router",
+        "ops-guardrails",
+        "route",
+        "task",
+        "demand",
+        "top",
+        "verified",
+        "via",
+        "bin",
+        "catalog",
+        "index",
+        "json",
+        "keep",
+        "agent"
+      ]
+    },
+    {
+      "index": 100,
+      "code": "100",
+      "slug": "ci-cd-and-automation",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use when setting up CI/CD pipelines and automated quality gates in GitHub Actions. Configure lint, type checks, builds, integration and E2E test runners, preview deployments, staged rollouts and rollback plans.",
+      "path": "skills/ops-guardrails/ci-cd-and-automation/SKILL.md",
+      "triggers": [
+        "ci cd and automation"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "GitHub",
+        "CI/CD"
+      ],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "ci",
+        "cd",
+        "and",
+        "automation",
+        "ops-guardrails",
+        "setting",
+        "pipelines",
+        "automated",
+        "quality",
+        "gates",
+        "github",
+        "actions",
+        "configure",
+        "lint",
+        "type",
+        "checks"
+      ]
+    },
+    {
+      "index": 101,
+      "code": "101",
+      "slug": "cloud-and-production-deploy",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use when planning production deployments to Vercel, Cloudflare, Railway, Fly.io or a Docker VPS. Configure an Nginx reverse proxy, SSL certificates, CI/CD via GitHub Actions, health checks and rollback steps.",
+      "path": "skills/ops-guardrails/cloud-and-production-deploy/SKILL.md",
+      "triggers": [
+        "cloud and production deploy"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Docker",
+        "Vercel",
+        "Cloudflare",
+        "GitHub",
+        "CI/CD",
+        "PgBouncer"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "cloud",
+        "and",
+        "production",
+        "deploy",
+        "ops-guardrails",
+        "planning",
+        "deployments",
+        "vercel",
+        "cloudflare",
+        "railway",
+        "fly",
+        "docker",
+        "vps",
+        "configure",
+        "nginx",
+        "reverse"
+      ]
+    },
+    {
+      "index": 102,
+      "code": "102",
+      "slug": "context-engineering-and-subagents",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use for context window optimization and subagent orchestration in long LLM sessions. Reduce token use with bounded reads and context firewalls, and coordinate Supervisor, Do-and-Judge or parallel fan-out workflows with recursion limits.",
+      "path": "skills/ops-guardrails/context-engineering-and-subagents/SKILL.md",
+      "triggers": [
+        "context engineering and subagents"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "LLM"
+      ],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "context",
+        "engineering",
+        "and",
+        "subagents",
+        "ops-guardrails",
+        "window",
+        "optimization",
+        "subagent",
+        "orchestration",
+        "long",
+        "llm",
+        "sessions",
+        "reduce",
+        "token",
+        "bounded",
+        "reads"
+      ]
+    },
+    {
+      "index": 103,
+      "code": "103",
+      "slug": "deploy-to-vercel",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use to deploy an app or website to Vercel and return the deployment link. Check team and project linking, choose Git or Vercel CLI deployment and create a preview unless the user explicitly requests production.",
+      "path": "skills/ops-guardrails/deploy-to-vercel/SKILL.md",
+      "triggers": [
+        "deploy to vercel"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Vercel",
+        "Git"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "deploy",
+        "to",
+        "vercel",
+        "ops-guardrails",
+        "app",
+        "website",
+        "return",
+        "deployment",
+        "link",
+        "check",
+        "team",
+        "project",
+        "linking",
+        "choose",
+        "git",
+        "cli"
+      ]
+    },
+    {
+      "index": 104,
+      "code": "104",
+      "slug": "docker-and-containerization",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use when containerizing applications with Docker. Write multi-stage Dockerfiles, optimize the build cache, harden runtime images and configure docker-compose.yml with health checks, persistent volumes and isolated networks.",
+      "path": "skills/ops-guardrails/docker-and-containerization/SKILL.md",
+      "triggers": [
+        "docker and containerization"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Docker"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "docker",
+        "and",
+        "containerization",
+        "ops-guardrails",
+        "containerizing",
+        "applications",
+        "write",
+        "multi",
+        "stage",
+        "dockerfiles",
+        "optimize",
+        "cache",
+        "harden",
+        "runtime",
+        "images",
+        "configure"
+      ]
+    },
+    {
+      "index": 105,
+      "code": "105",
+      "slug": "git-advanced-workflows",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use for advanced Git workflows across feature branches. Clean up history with interactive rebase, cherry-pick commits, locate regressions with bisect, isolate parallel work in worktrees and recover lost commits with reflog.",
+      "path": "skills/ops-guardrails/git-advanced-workflows/SKILL.md",
+      "triggers": [
+        "git advanced workflows"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Git"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "git",
+        "advanced",
+        "workflows",
+        "ops-guardrails",
+        "across",
+        "feature",
+        "branches",
+        "clean",
+        "history",
+        "interactive",
+        "rebase",
+        "cherry",
+        "pick",
+        "commits",
+        "locate",
+        "regressions"
+      ]
+    },
+    {
+      "index": 106,
+      "code": "106",
+      "slug": "git-conflict-resolution",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use when a Git merge, pull, rebase or cherry-pick stops on conflicts. Inspect unmerged paths, interpret conflict markers, reconcile both sides, verify the result and continue or safely abort the operation.",
+      "path": "skills/ops-guardrails/git-conflict-resolution/SKILL.md",
+      "triggers": [
+        "git conflict resolution"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Git"
+      ],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "git",
+        "conflict",
+        "resolution",
+        "ops-guardrails",
+        "merge",
+        "pull",
+        "rebase",
+        "cherry",
+        "pick",
+        "stops",
+        "conflicts",
+        "inspect",
+        "unmerged",
+        "paths",
+        "interpret",
+        "markers"
+      ]
+    },
+    {
+      "index": 107,
+      "code": "107",
+      "slug": "git-guardrails-claude-code",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use to set up Claude Code PreToolUse hooks that block dangerous Git commands before execution. Configure project or global guardrails for git push, reset --hard, clean, forced branch deletion and destructive file restores.",
+      "path": "skills/ops-guardrails/git-guardrails/SKILL.md",
+      "triggers": [
+        "git guardrails claude code"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "git-guardrails"
+      ],
+      "stacks": [
+        "Git",
+        "Claude"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "git",
+        "guardrails",
+        "claude",
+        "code",
+        "ops-guardrails",
+        "set",
+        "pretooluse",
+        "hooks",
+        "block",
+        "dangerous",
+        "commands",
+        "before",
+        "execution",
+        "configure",
+        "project",
+        "global"
+      ]
+    },
+    {
+      "index": 108,
+      "code": "108",
+      "slug": "github-pr-and-collaboration",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use for GitHub collaboration from branch naming and atomic Conventional Commits through safe git push and pull request (PR) authoring. Prepare PR descriptions, choose semantic version increments and tag releases.",
+      "path": "skills/ops-guardrails/github-pr-and-collaboration/SKILL.md",
+      "triggers": [
+        "github pr and collaboration"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "GitHub",
+        "Git"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "github",
+        "pr",
+        "and",
+        "collaboration",
+        "ops-guardrails",
+        "branch",
+        "naming",
+        "atomic",
+        "conventional",
+        "commits",
+        "safe",
+        "git",
+        "push",
+        "pull",
+        "request",
+        "authoring"
+      ]
+    },
+    {
+      "index": 109,
+      "code": "109",
+      "slug": "observability-and-instrumentation",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use when adding production observability or diagnosing gaps in telemetry. Correlate structured logs, track RED metrics in Prometheus, trace requests with OpenTelemetry and connect SLO-based alerts to runbooks.",
+      "path": "skills/ops-guardrails/observability-and-instrumentation/SKILL.md",
+      "triggers": [
+        "observability and instrumentation"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "otel"
+      ],
+      "stacks": [
+        "OpenTelemetry"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "observability",
+        "and",
+        "instrumentation",
+        "ops-guardrails",
+        "adding",
+        "production",
+        "diagnosing",
+        "gaps",
+        "telemetry",
+        "correlate",
+        "structured",
+        "logs",
+        "track",
+        "red",
+        "metrics",
+        "prometheus"
+      ]
+    },
+    {
+      "index": 110,
+      "code": "110",
+      "slug": "token-optimization",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use to reduce LLM token usage, API cost and slow agent loops. Measure tokens per task, enable prompt caching, compact context history, batch tools, bound verbose outputs and verify the savings.",
+      "path": "skills/ops-guardrails/token-optimization/SKILL.md",
+      "triggers": [
+        "token optimization"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "LLM"
+      ],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "token",
+        "optimization",
+        "ops-guardrails",
+        "reduce",
+        "llm",
+        "usage",
+        "api",
+        "cost",
+        "slow",
+        "agent",
+        "loops",
+        "measure",
+        "tokens",
+        "per",
+        "task",
+        "enable"
+      ]
+    },
+    {
+      "index": 111,
+      "code": "111",
+      "slug": "triage",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use to triage issues and external PRs through a state machine of review roles. Classify and verify reports, request missing information, write agent-ready briefs and flag work that needs human review.",
+      "path": "skills/ops-guardrails/triage/SKILL.md",
+      "triggers": [
+        "triage"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "triage",
+        "ops-guardrails",
+        "issues",
+        "external",
+        "prs",
+        "state",
+        "machine",
+        "review",
+        "roles",
+        "classify",
+        "verify",
+        "reports",
+        "request",
+        "missing",
+        "information",
+        "write"
+      ]
+    },
+    {
+      "index": 112,
+      "code": "112",
+      "slug": "vercel-cli-with-tokens",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use when deploying or managing Vercel projects with token-based authentication in the Vercel CLI. Resolve team and project IDs, link projects, manage environment variables and deploy without interactive login.",
+      "path": "skills/ops-guardrails/vercel-cli-with-tokens/SKILL.md",
+      "triggers": [
+        "vercel cli with tokens"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Vercel"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "vercel",
+        "cli",
+        "with",
+        "tokens",
+        "ops-guardrails",
+        "deploying",
+        "managing",
+        "projects",
+        "token",
+        "based",
+        "authentication",
+        "resolve",
+        "team",
+        "project",
+        "ids",
+        "link"
+      ]
+    },
+    {
+      "index": 113,
+      "code": "113",
+      "slug": "vercel-optimize",
+      "category": "ops-guardrails",
+      "categoryLabel": "Operations",
+      "description": "Use for Vercel cost and performance optimization on deployed Next.js, SvelteKit, Nuxt and supported Astro projects. Collect usage and metrics, narrow source review to flagged routes and verify recommendations against the evidence.",
+      "path": "skills/ops-guardrails/vercel-optimize/SKILL.md",
+      "triggers": [
+        "vercel optimize"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "nextjs"
+      ],
+      "stacks": [
+        "Next.js",
+        "Vercel"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "vercel",
+        "optimize",
+        "ops-guardrails",
+        "cost",
+        "performance",
+        "optimization",
+        "deployed",
+        "next",
+        "sveltekit",
+        "nuxt",
+        "supported",
+        "astro",
+        "projects",
+        "collect",
+        "usage",
+        "metrics"
+      ]
+    },
+    {
+      "index": 114,
+      "code": "114",
+      "slug": "brainstorming",
+      "category": "planning-grilling",
+      "categoryLabel": "Planning & specs",
+      "description": "Use when brainstorming a new feature, component, behavior change or creative project before building it. Clarify goals with concrete questions, confirm your understanding, size the work and capture larger decisions in a written design.",
+      "path": "skills/planning-grilling/brainstorming/SKILL.md",
+      "triggers": [
+        "brainstorm",
+        "design",
+        "new feature",
+        "architecture",
+        "requirements"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "brainstorming",
+        "planning-grilling",
+        "new",
+        "feature",
+        "component",
+        "behavior",
+        "change",
+        "creative",
+        "project",
+        "before",
+        "building",
+        "clarify",
+        "goals",
+        "concrete",
+        "questions",
+        "confirm"
+      ]
+    },
+    {
+      "index": 115,
+      "code": "115",
+      "slug": "gstack-product-launch-workflow",
+      "category": "planning-grilling",
+      "categoryLabel": "Planning & specs",
+      "description": "Use for the Garry Tan / YC product launch workflow. Scope an MVP to one user problem and metric, design UI states and data, build a vertical slice, run hands-on QA and launch with telemetry and feedback.",
+      "path": "skills/planning-grilling/gstack-product-launch-workflow/SKILL.md",
+      "triggers": [
+        "gstack product launch workflow"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "gstack",
+        "product",
+        "launch",
+        "workflow",
+        "planning-grilling",
+        "garry",
+        "tan",
+        "scope",
+        "mvp",
+        "one",
+        "user",
+        "problem",
+        "metric",
+        "design",
+        "states",
+        "data"
+      ]
+    },
+    {
+      "index": 116,
+      "code": "116",
+      "slug": "idea-refine",
+      "category": "planning-grilling",
+      "categoryLabel": "Planning & specs",
+      "description": "Use to refine a vague idea or stress-test a plan through divergent and convergent thinking. Expand options, compare user value, feasibility and differentiation, then document assumptions, success criteria and exclusions.",
+      "path": "skills/planning-grilling/idea-refine/SKILL.md",
+      "triggers": [
+        "idea refine"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "idea",
+        "refine",
+        "planning-grilling",
+        "vague",
+        "stress",
+        "test",
+        "plan",
+        "divergent",
+        "convergent",
+        "thinking",
+        "expand",
+        "options",
+        "compare",
+        "user",
+        "value",
+        "feasibility"
+      ]
+    },
+    {
+      "index": 117,
+      "code": "117",
+      "slug": "iterative-solution-design",
+      "category": "planning-grilling",
+      "categoryLabel": "Planning & specs",
+      "description": "Use when comparing architectural fixes, migrations or performance strategies. Verify ground-truth contracts, weigh benefits and limits, test mitigations for second-order risks and document residual gaps before a phased rollout.",
+      "path": "skills/planning-grilling/iterative-solution-design/SKILL.md",
+      "triggers": [
+        "iterative solution design"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "iterative",
+        "solution",
+        "design",
+        "planning-grilling",
+        "comparing",
+        "architectural",
+        "fixes",
+        "migrations",
+        "performance",
+        "strategies",
+        "verify",
+        "ground",
+        "truth",
+        "contracts",
+        "weigh",
+        "benefits"
+      ]
+    },
+    {
+      "index": 118,
+      "code": "118",
+      "slug": "problem-based-srs",
+      "category": "planning-grilling",
+      "categoryLabel": "Planning & specs",
+      "description": "Use for Problem-Based Software Requirements Specification (SRS) with the Gorski and Stadzisz methodology. Trace business problems through customer needs to functional and non-functional requirements, then validate the traceability matrix.",
+      "path": "skills/planning-grilling/problem-based-srs/SKILL.md",
+      "triggers": [
+        "problem based srs"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "problem",
+        "based",
+        "srs",
+        "planning-grilling",
+        "software",
+        "requirements",
+        "specification",
+        "gorski",
+        "stadzisz",
+        "methodology",
+        "trace",
+        "business",
+        "problems",
+        "customer",
+        "needs",
+        "functional"
+      ]
+    },
+    {
+      "index": 119,
+      "code": "119",
+      "slug": "spec-forge",
+      "category": "planning-grilling",
+      "categoryLabel": "Planning & specs",
+      "description": "Use to create, review or audit a PRD, SRS, technical design or feature specification. Coordinate Spec-Forge workflows, preserve requirement IDs and propagate changes across documents while checking traceability and test coverage.",
+      "path": "skills/planning-grilling/spec-forge/SKILL.md",
+      "triggers": [
+        "spec forge"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "spec",
+        "forge",
+        "planning-grilling",
+        "review",
+        "audit",
+        "prd",
+        "srs",
+        "technical",
+        "design",
+        "feature",
+        "specification",
+        "coordinate",
+        "workflows",
+        "preserve",
+        "requirement",
+        "ids"
+      ]
+    },
+    {
+      "index": 120,
+      "code": "120",
+      "slug": "srs-authoring",
+      "category": "planning-grilling",
+      "categoryLabel": "Planning & specs",
+      "description": "Use to write a Software Requirements Specification (SRS) from scope and user stories. Define testable functional requirements with Gherkin acceptance criteria, measurable non-functional requirements and data and interface constraints.",
+      "path": "skills/planning-grilling/srs-authoring/SKILL.md",
+      "triggers": [
+        "srs",
+        "software requirements specification",
+        "functional requirements",
+        "acceptance criteria"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "srs",
+        "authoring",
+        "planning-grilling",
+        "write",
+        "software",
+        "requirements",
+        "specification",
+        "scope",
+        "user",
+        "stories",
+        "define",
+        "testable",
+        "functional",
+        "gherkin",
+        "acceptance",
+        "criteria"
+      ]
+    },
+    {
+      "index": 121,
+      "code": "121",
+      "slug": "to-spec",
+      "category": "planning-grilling",
+      "categoryLabel": "Planning & specs",
+      "description": "Use to turn the current conversation and codebase context into a spec without a new interview. Synthesize user stories, implementation and testing decisions and scope exclusions, then publish to the project issue tracker.",
+      "path": "skills/planning-grilling/to-spec/SKILL.md",
+      "triggers": [
+        "to spec"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "to",
+        "spec",
+        "planning-grilling",
+        "turn",
+        "current",
+        "conversation",
+        "codebase",
+        "context",
+        "without",
+        "new",
+        "interview",
+        "synthesize",
+        "user",
+        "stories",
+        "implementation",
+        "testing"
+      ]
+    },
+    {
+      "index": 122,
+      "code": "122",
+      "slug": "to-tickets",
+      "category": "planning-grilling",
+      "categoryLabel": "Planning & specs",
+      "description": "Use to split a plan, spec or conversation into tracer-bullet tickets. Define vertical slices with acceptance criteria and explicit blocking dependencies, then publish them as local files or linked issues on the configured tracker.",
+      "path": "skills/planning-grilling/to-tickets/SKILL.md",
+      "triggers": [
+        "to tickets"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "to",
+        "tickets",
+        "planning-grilling",
+        "split",
+        "plan",
+        "spec",
+        "conversation",
+        "tracer",
+        "bullet",
+        "define",
+        "vertical",
+        "slices",
+        "acceptance",
+        "criteria",
+        "explicit",
+        "blocking"
+      ]
+    },
+    {
+      "index": 123,
+      "code": "123",
+      "slug": "wayfinder",
+      "category": "planning-grilling",
+      "categoryLabel": "Planning & specs",
+      "description": "Use when work spans multiple agent sessions and key decisions remain open. Create a shared map of decision tickets on the issue tracker, then resolve research, prototype and design questions one at a time.",
+      "path": "skills/planning-grilling/wayfinder/SKILL.md",
+      "triggers": [
+        "wayfinder"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "wayfinder",
+        "planning-grilling",
+        "work",
+        "spans",
+        "multiple",
+        "agent",
+        "sessions",
+        "key",
+        "decisions",
+        "remain",
+        "open",
+        "shared",
+        "map",
+        "decision",
+        "tickets",
+        "issue"
+      ]
+    },
+    {
+      "index": 124,
+      "code": "124",
+      "slug": "writing-plans",
+      "category": "planning-grilling",
+      "categoryLabel": "Planning & specs",
+      "description": "Use when a spec or set of requirements needs a multi-step implementation plan before coding. Break work into testable tasks with exact file paths, interfaces, TDD steps, verification commands and an execution handoff.",
+      "path": "skills/planning-grilling/writing-plans/SKILL.md",
+      "triggers": [
+        "plan",
+        "implementation plan",
+        "roadmap",
+        "task breakdown",
+        "blueprint"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [],
+      "packs": [],
+      "searchTokens": [
+        "writing",
+        "plans",
+        "planning-grilling",
+        "spec",
+        "set",
+        "requirements",
+        "needs",
+        "multi",
+        "step",
+        "implementation",
+        "plan",
+        "before",
+        "coding",
+        "break",
+        "work",
+        "testable"
+      ]
+    },
+    {
+      "index": 125,
+      "code": "125",
+      "slug": "attack-tree-construction",
+      "category": "security-threat",
+      "categoryLabel": "Security",
+      "description": "Use to build attack trees that visualize threat paths and reveal defense gaps. Model alternative and required steps with OR and AND nodes, then compare cost, time, skill and likelihood of detection to prioritize defenses.",
+      "path": "skills/security-threat/attack-tree-construction/SKILL.md",
+      "triggers": [
+        "attack tree",
+        "threat path",
+        "attack scenario",
+        "defense gap"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-security"
+      ],
+      "searchTokens": [
+        "attack",
+        "tree",
+        "construction",
+        "security-threat",
+        "trees",
+        "visualize",
+        "threat",
+        "paths",
+        "reveal",
+        "defense",
+        "gaps",
+        "model",
+        "alternative",
+        "required",
+        "steps",
+        "nodes"
+      ]
+    },
+    {
+      "index": 126,
+      "code": "126",
+      "slug": "external-content-sanitizer",
+      "category": "security-threat",
+      "categoryLabel": "Security",
+      "description": "Use to sanitize untrusted external content from webpages, files, issues and tool outputs. Combine regex and LLM checks for prompt injection, remove flagged passages and halt on high-severity findings.",
+      "path": "skills/security-threat/external-content-sanitizer/SKILL.md",
+      "triggers": [
+        "prompt injection",
+        "untrusted input",
+        "sanitize",
+        "external content",
+        "fetch"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [
+        "LLM"
+      ],
+      "packs": [
+        "agents-kit-security"
+      ],
+      "searchTokens": [
+        "external",
+        "content",
+        "sanitizer",
+        "security-threat",
+        "sanitize",
+        "untrusted",
+        "webpages",
+        "files",
+        "issues",
+        "tool",
+        "outputs",
+        "combine",
+        "regex",
+        "llm",
+        "checks",
+        "prompt"
+      ]
+    },
+    {
+      "index": 127,
+      "code": "127",
+      "slug": "sast-configuration",
+      "category": "security-threat",
+      "categoryLabel": "Security",
+      "description": "Use when configuring Static Application Security Testing (SAST) in DevSecOps workflows. Integrate Semgrep, SonarQube or CodeQL scans into CI/CD, write custom rules and tune automated vulnerability detection to reduce false positives.",
+      "path": "skills/security-threat/sast-configuration/SKILL.md",
+      "triggers": [
+        "sast",
+        "semgrep",
+        "codeql",
+        "sonarqube",
+        "static security scan"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [
+        "CI/CD"
+      ],
+      "packs": [
+        "agents-kit-security"
+      ],
+      "searchTokens": [
+        "sast",
+        "configuration",
+        "security-threat",
+        "configuring",
+        "static",
+        "application",
+        "security",
+        "testing",
+        "devsecops",
+        "workflows",
+        "integrate",
+        "semgrep",
+        "sonarqube",
+        "codeql",
+        "scans",
+        "write"
+      ]
+    },
+    {
+      "index": 128,
+      "code": "128",
+      "slug": "security-and-hardening",
+      "category": "security-threat",
+      "categoryLabel": "Security",
+      "description": "Use for application security audits and hardening against OWASP Top 10 risks. Review input validation, authentication, session controls, XSS and SSRF defenses, dependency supply-chain risks and GDPR/CCPA privacy gaps.",
+      "path": "skills/security-threat/security-and-hardening/SKILL.md",
+      "triggers": [
+        "security audit",
+        "owasp",
+        "hardening",
+        "vulnerability",
+        "auth flaw",
+        "input validation"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "security",
+        "and",
+        "hardening",
+        "security-threat",
+        "application",
+        "audits",
+        "against",
+        "owasp",
+        "top",
+        "risks",
+        "review",
+        "input",
+        "validation",
+        "authentication",
+        "session",
+        "controls"
+      ]
+    },
+    {
+      "index": 129,
+      "code": "129",
+      "slug": "security-requirement-extraction",
+      "category": "security-threat",
+      "categoryLabel": "Security",
+      "description": "Use to derive security requirements from threat models and business context. Write security user stories with priorities and testable acceptance criteria, map compliance obligations and define security test cases.",
+      "path": "skills/security-threat/security-requirement-extraction/SKILL.md",
+      "triggers": [
+        "security requirement extraction"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-security"
+      ],
+      "searchTokens": [
+        "security",
+        "requirement",
+        "extraction",
+        "security-threat",
+        "derive",
+        "requirements",
+        "threat",
+        "models",
+        "business",
+        "context",
+        "write",
+        "user",
+        "stories",
+        "priorities",
+        "testable",
+        "acceptance"
+      ]
+    },
+    {
+      "index": 130,
+      "code": "130",
+      "slug": "smart-contract-security-evm",
+      "category": "security-threat",
+      "categoryLabel": "Security",
+      "description": "Use when auditing or hardening EVM smart contracts and Solidity escrow state machines. Review access control, reentrancy and EIP-712 replay defenses, then verify backend transaction receipts, confirmations and event logs.",
+      "path": "skills/security-threat/smart-contract-security-evm/SKILL.md",
+      "triggers": [
+        "smart contract security evm"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Solidity"
+      ],
+      "packs": [
+        "agents-kit-security"
+      ],
+      "searchTokens": [
+        "smart",
+        "contract",
+        "security",
+        "evm",
+        "security-threat",
+        "auditing",
+        "hardening",
+        "contracts",
+        "solidity",
+        "escrow",
+        "state",
+        "machines",
+        "review",
+        "access",
+        "control",
+        "reentrancy"
+      ]
+    },
+    {
+      "index": 131,
+      "code": "131",
+      "slug": "stride-analysis-patterns",
+      "category": "security-threat",
+      "categoryLabel": "Security",
+      "description": "Use for STRIDE threat modeling during system security and architecture reviews. Document spoofing, tampering, repudiation, information disclosure, denial of service and privilege escalation in a matrix linked to control families.",
+      "path": "skills/security-threat/stride-analysis-patterns/SKILL.md",
+      "triggers": [
+        "stride",
+        "threat model",
+        "security architecture",
+        "spoofing",
+        "tampering"
+      ],
+      "explicitTriggers": true,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-security"
+      ],
+      "searchTokens": [
+        "stride",
+        "analysis",
+        "patterns",
+        "security-threat",
+        "threat",
+        "modeling",
+        "during",
+        "system",
+        "security",
+        "architecture",
+        "reviews",
+        "document",
+        "spoofing",
+        "tampering",
+        "repudiation",
+        "information"
+      ]
+    },
+    {
+      "index": 132,
+      "code": "132",
+      "slug": "threat-mitigation-mapping",
+      "category": "security-threat",
+      "categoryLabel": "Security",
+      "description": "Use to map identified threats to preventive, detective and corrective security controls. Assess defense-in-depth coverage, prioritize security investments, plan remediation and validate control effectiveness.",
+      "path": "skills/security-threat/threat-mitigation-mapping/SKILL.md",
+      "triggers": [
+        "threat mitigation mapping"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-security"
+      ],
+      "searchTokens": [
+        "threat",
+        "mitigation",
+        "mapping",
+        "security-threat",
+        "map",
+        "identified",
+        "threats",
+        "preventive",
+        "detective",
+        "corrective",
+        "security",
+        "controls",
+        "assess",
+        "defense",
+        "depth",
+        "coverage"
+      ]
+    },
+    {
+      "index": 133,
+      "code": "133",
+      "slug": "avalanche-solidity-hardhat",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use when writing, compiling, testing or deploying Solidity smart contracts on Avalanche C-Chain or Fuji testnet. Configure Hardhat 3 with viem, apply OpenZeppelin 5.x patterns and run Foundry tests with forge and anvil.",
+      "path": "skills/stacks/avalanche-solidity-hardhat/SKILL.md",
+      "triggers": [
+        "avalanche solidity hardhat"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Solidity",
+        "Hardhat"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "avalanche",
+        "solidity",
+        "hardhat",
+        "stacks",
+        "writing",
+        "compiling",
+        "testing",
+        "deploying",
+        "smart",
+        "contracts",
+        "chain",
+        "fuji",
+        "testnet",
+        "configure",
+        "viem",
+        "apply"
+      ]
+    },
+    {
+      "index": 134,
+      "code": "134",
+      "slug": "debugging-strategies",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use for systematic debugging and root cause analysis of intermittent bugs, performance issues and unexpected production behavior. Reproduce the failure, gather logs and profiling data, test one hypothesis at a time and verify the fix.",
+      "path": "skills/stacks/debugging-strategies/SKILL.md",
+      "triggers": [
+        "debugging strategies"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "debugging",
+        "strategies",
+        "stacks",
+        "systematic",
+        "root",
+        "cause",
+        "analysis",
+        "intermittent",
+        "bugs",
+        "performance",
+        "issues",
+        "unexpected",
+        "production",
+        "behavior",
+        "reproduce",
+        "failure"
+      ]
+    },
+    {
+      "index": 135,
+      "code": "135",
+      "slug": "drizzle-orm-postgres-performance",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use to optimize Drizzle ORM on Postgres. Define indexed schemas with $inferSelect, avoid N+1 queries with lateral or explicit SQL joins, and configure pooling, prepared statements and interactive transactions for Neon or Supabase.",
+      "path": "skills/stacks/drizzle-orm-postgres-performance/SKILL.md",
+      "triggers": [
+        "drizzle orm postgres performance"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "postgres"
+      ],
+      "stacks": [
+        "SQL",
+        "Drizzle",
+        "Neon",
+        "PgBouncer",
+        "PostgreSQL"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "drizzle",
+        "orm",
+        "postgres",
+        "performance",
+        "stacks",
+        "optimize",
+        "define",
+        "indexed",
+        "schemas",
+        "inferselect",
+        "avoid",
+        "queries",
+        "lateral",
+        "explicit",
+        "sql",
+        "joins"
+      ]
+    },
+    {
+      "index": 136,
+      "code": "136",
+      "slug": "error-handling-patterns",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use when designing reliable APIs or implementing error handling across application layers. Classify failures, choose exceptions or Result types, preserve context during error propagation and plan graceful degradation.",
+      "path": "skills/stacks/error-handling-patterns/SKILL.md",
+      "triggers": [
+        "error handling patterns"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [],
+      "packs": [
+        "agents-kit-core"
+      ],
+      "searchTokens": [
+        "error",
+        "handling",
+        "patterns",
+        "stacks",
+        "designing",
+        "reliable",
+        "apis",
+        "implementing",
+        "across",
+        "application",
+        "layers",
+        "classify",
+        "failures",
+        "choose",
+        "exceptions",
+        "result"
+      ]
+    },
+    {
+      "index": 137,
+      "code": "137",
+      "slug": "fastapi-async-sqlalchemy2-production",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use to build production FastAPI services with async SQLAlchemy 2.0 and asyncpg. Manage pools with lifespan, configure expire_on_commit=False, inject a Unit of Work, validate Pydantic v2 DTOs and plan zero-downtime Alembic migrations.",
+      "path": "skills/stacks/fastapi-async-sqlalchemy2-production/SKILL.md",
+      "triggers": [
+        "fastapi async sqlalchemy2 production"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "FastAPI",
+        "Pydantic",
+        "SQLAlchemy",
+        "Python"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "fastapi",
+        "async",
+        "sqlalchemy2",
+        "production",
+        "stacks",
+        "services",
+        "sqlalchemy",
+        "asyncpg",
+        "manage",
+        "pools",
+        "lifespan",
+        "configure",
+        "expire",
+        "commit",
+        "false",
+        "inject"
+      ]
+    },
+    {
+      "index": 138,
+      "code": "138",
+      "slug": "go-clean-concurrency-services",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use when building Go 1.23+ HTTP or ConnectRPC services. Propagate context cancellation, bound concurrency with errgroup, wire sqlc and pgxpool, log JSON with slog and handle graceful shutdown on signals.",
+      "path": "skills/stacks/go-clean-concurrency-services/SKILL.md",
+      "triggers": [
+        "go clean concurrency services"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Go"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "go",
+        "clean",
+        "concurrency",
+        "services",
+        "stacks",
+        "building",
+        "http",
+        "connectrpc",
+        "propagate",
+        "context",
+        "cancellation",
+        "bound",
+        "errgroup",
+        "wire",
+        "sqlc",
+        "pgxpool"
+      ]
+    },
+    {
+      "index": 139,
+      "code": "139",
+      "slug": "hono-bun-edge-apis",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use to build portable Hono edge APIs on Bun, Cloudflare Workers or Node.js. Type RPC clients with hc<AppType>, validate routes with @hono/zod-openapi and wire ContextVariableMap, JWT and rate-limit middleware.",
+      "path": "skills/stacks/hono-bun-edge-apis/SKILL.md",
+      "triggers": [
+        "hono bun edge apis"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "nodejs"
+      ],
+      "stacks": [
+        "Node.js",
+        "Zod",
+        "Bun",
+        "Hono",
+        "Cloudflare"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "hono",
+        "bun",
+        "edge",
+        "apis",
+        "stacks",
+        "portable",
+        "cloudflare",
+        "workers",
+        "node",
+        "type",
+        "rpc",
+        "clients",
+        "apptype",
+        "validate",
+        "routes",
+        "zod"
+      ]
+    },
+    {
+      "index": 140,
+      "code": "140",
+      "slug": "nestjs-modular-clean-architecture",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use when structuring NestJS services with modular Clean Architecture. Isolate domain ports from application and infrastructure code, validate DTOs with Zod or ValidationPipe and wire Guards, Interceptors and RFC 9457 exception filters.",
+      "path": "skills/stacks/nestjs-modular-clean-architecture/SKILL.md",
+      "triggers": [
+        "nestjs modular clean architecture"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Zod",
+        "NestJS"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "nestjs",
+        "modular",
+        "clean",
+        "architecture",
+        "stacks",
+        "structuring",
+        "services",
+        "isolate",
+        "domain",
+        "ports",
+        "application",
+        "infrastructure",
+        "code",
+        "validate",
+        "dtos",
+        "zod"
+      ]
+    },
+    {
+      "index": 141,
+      "code": "141",
+      "slug": "pydantic-v2",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use to implement or review Pydantic v2 models and schemas. Constrain fields with Annotated, apply field and model validators, control serialization with model_dump and load configuration with pydantic-settings.",
+      "path": "skills/stacks/pydantic-v2/SKILL.md",
+      "triggers": [
+        "pydantic v2"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Pydantic",
+        "Python"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "pydantic",
+        "v2",
+        "stacks",
+        "review",
+        "models",
+        "schemas",
+        "constrain",
+        "fields",
+        "annotated",
+        "apply",
+        "field",
+        "model",
+        "validators",
+        "control",
+        "serialization",
+        "dump"
+      ]
+    },
+    {
+      "index": 142,
+      "code": "142",
+      "slug": "python-code-style",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use when writing or reviewing Python code style and documentation standards. Apply Ruff linting and formatting, follow naming and import conventions, annotate public interfaces and write Google-style docstrings.",
+      "path": "skills/stacks/python-code-style/SKILL.md",
+      "triggers": [
+        "python code style"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Python"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "python",
+        "code",
+        "style",
+        "stacks",
+        "writing",
+        "reviewing",
+        "documentation",
+        "standards",
+        "apply",
+        "ruff",
+        "linting",
+        "formatting",
+        "follow",
+        "naming",
+        "import",
+        "conventions"
+      ]
+    },
+    {
+      "index": 143,
+      "code": "143",
+      "slug": "python-monorepo-architecture",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use to design or maintain a Python monorepo with a uv workspace. Define package boundaries and public APIs, enforce an acyclic dependency graph with import-linter and organize shared fixtures and tests across packages.",
+      "path": "skills/stacks/python-monorepo-architecture/SKILL.md",
+      "triggers": [
+        "python monorepo architecture"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Python"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "python",
+        "monorepo",
+        "architecture",
+        "stacks",
+        "design",
+        "maintain",
+        "workspace",
+        "define",
+        "package",
+        "boundaries",
+        "public",
+        "apis",
+        "enforce",
+        "acyclic",
+        "dependency",
+        "graph"
+      ]
+    },
+    {
+      "index": 144,
+      "code": "144",
+      "slug": "python-project-structure",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use when setting up a Python project or reorganizing its module architecture. Plan flat directory layouts, group cohesive modules, expose public APIs through __init__.py and __all__, and align test files with the source tree.",
+      "path": "skills/stacks/python-project-structure/SKILL.md",
+      "triggers": [
+        "python project structure"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Python"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "python",
+        "project",
+        "structure",
+        "stacks",
+        "setting",
+        "reorganizing",
+        "its",
+        "module",
+        "architecture",
+        "plan",
+        "flat",
+        "directory",
+        "layouts",
+        "group",
+        "cohesive",
+        "modules"
+      ]
+    },
+    {
+      "index": 145,
+      "code": "145",
+      "slug": "python-testing-patterns",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use when writing Python tests or setting up pytest suites for test-driven development. Isolate cases with fixtures and parameterization, test retries with mocks, freeze time with Freezegun and measure coverage.",
+      "path": "skills/stacks/python-testing-patterns/SKILL.md",
+      "triggers": [
+        "python testing patterns"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Python",
+        "pytest"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "python",
+        "testing",
+        "patterns",
+        "stacks",
+        "writing",
+        "tests",
+        "setting",
+        "pytest",
+        "suites",
+        "test",
+        "driven",
+        "development",
+        "isolate",
+        "cases",
+        "fixtures",
+        "parameterization"
+      ]
+    },
+    {
+      "index": 146,
+      "code": "146",
+      "slug": "python-type-safety",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use to configure mypy or Pyright for strict Python type checking. Improve type safety with annotations on public signatures, generic classes, structural protocols and guards that narrow union types.",
+      "path": "skills/stacks/python-type-safety/SKILL.md",
+      "triggers": [
+        "python type safety"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Python"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "python",
+        "type",
+        "safety",
+        "stacks",
+        "configure",
+        "mypy",
+        "pyright",
+        "strict",
+        "checking",
+        "improve",
+        "annotations",
+        "public",
+        "signatures",
+        "generic",
+        "classes",
+        "structural"
+      ]
+    },
+    {
+      "index": 147,
+      "code": "147",
+      "slug": "python-uv-ruff-modern-tooling",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use to modernize Python tooling with uv workspaces, lockfiles and PEP 723 inline scripts. Replace flake8, isort and Black with Ruff linting and formatting, and configure strict Pyright or mypy checks in pyproject.toml.",
+      "path": "skills/stacks/python-uv-ruff-modern-tooling/SKILL.md",
+      "triggers": [
+        "python uv ruff modern tooling"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Python"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "python",
+        "uv",
+        "ruff",
+        "modern",
+        "tooling",
+        "stacks",
+        "modernize",
+        "workspaces",
+        "lockfiles",
+        "pep",
+        "723",
+        "inline",
+        "scripts",
+        "replace",
+        "flake8",
+        "isort"
+      ]
+    },
+    {
+      "index": 148,
+      "code": "148",
+      "slug": "rust-axum-tokio-services",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use when building Rust HTTP services with Axum 0.8 and Tokio. Wire {id} routes, FromRef state and Tower middleware, check sqlx queries at compile time, map thiserror to responses and handle cancellation during shutdown.",
+      "path": "skills/stacks/rust-axum-tokio-services/SKILL.md",
+      "triggers": [
+        "rust axum tokio services"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Rust",
+        "Axum"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "rust",
+        "axum",
+        "tokio",
+        "services",
+        "stacks",
+        "building",
+        "http",
+        "wire",
+        "routes",
+        "fromref",
+        "state",
+        "tower",
+        "middleware",
+        "check",
+        "sqlx",
+        "queries"
+      ]
+    },
+    {
+      "index": 149,
+      "code": "149",
+      "slug": "setup-ts-deep-modules",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use when explicitly asked to enforce deep modules in a TypeScript repo. Configure dependency-cruiser so callers reach each package only through public entry points, then test that boundary checks reject imports from hidden subfolders.",
+      "path": "skills/stacks/setup-ts-deep-modules/SKILL.md",
+      "triggers": [
+        "setup ts deep modules"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "ts"
+      ],
+      "stacks": [
+        "TypeScript"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "setup",
+        "ts",
+        "deep",
+        "modules",
+        "stacks",
+        "explicitly",
+        "asked",
+        "enforce",
+        "typescript",
+        "repo",
+        "configure",
+        "dependency",
+        "cruiser",
+        "callers",
+        "reach",
+        "each"
+      ]
+    },
+    {
+      "index": 150,
+      "code": "150",
+      "slug": "stripe-webhooks-idempotent-billing",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use for idempotent Stripe Checkout and Billing Portal integrations. Verify raw-body webhook HMACs with constructEvent, deduplicate events in Postgres and keep subscription state consistent across retries and out-of-order delivery.",
+      "path": "skills/stacks/stripe-webhooks-idempotent-billing/SKILL.md",
+      "triggers": [
+        "stripe webhooks idempotent billing"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "postgres"
+      ],
+      "stacks": [
+        "Stripe",
+        "PostgreSQL"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "stripe",
+        "webhooks",
+        "idempotent",
+        "billing",
+        "stacks",
+        "checkout",
+        "portal",
+        "integrations",
+        "verify",
+        "raw",
+        "body",
+        "webhook",
+        "hmacs",
+        "constructevent",
+        "deduplicate",
+        "events"
+      ]
+    },
+    {
+      "index": 151,
+      "code": "151",
+      "slug": "trpc-v11-typesafe-fullstack",
+      "category": "stacks",
+      "categoryLabel": "Language stacks",
+      "description": "Use to build end-to-end typesafe tRPC v11 APIs with superjson, auth middleware and TRPCError mapping. Integrate TanStack Query v5 with createTRPCOptionsProxy for React Server Component prefetching and hydration.",
+      "path": "skills/stacks/trpc-v11-typesafe-fullstack/SKILL.md",
+      "triggers": [
+        "trpc v11 typesafe fullstack"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "reactjs"
+      ],
+      "stacks": [
+        "React",
+        "TanStack",
+        "tRPC"
+      ],
+      "packs": [
+        "agents-kit-backend"
+      ],
+      "searchTokens": [
+        "trpc",
+        "v11",
+        "typesafe",
+        "fullstack",
+        "stacks",
+        "end",
+        "apis",
+        "superjson",
+        "auth",
+        "middleware",
+        "trpcerror",
+        "mapping",
+        "integrate",
+        "tanstack",
+        "query",
+        "createtrpcoptionsproxy"
+      ]
+    },
+    {
+      "index": 152,
+      "code": "152",
+      "slug": "browserbase-cloud-automation",
+      "category": "testing-performance",
+      "categoryLabel": "Testing & performance",
+      "description": "Use for cloud headless browser automation and QA with Browserbase. Connect Playwright to managed Chromium sessions over CDP, inspect session replays, handle CAPTCHA and downloads, and set timeouts to limit cloud costs.",
+      "path": "skills/testing-performance/browserbase-cloud-automation/SKILL.md",
+      "triggers": [
+        "browserbase cloud automation"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Playwright"
+      ],
+      "packs": [
+        "agents-kit-cloud-sre"
+      ],
+      "searchTokens": [
+        "browserbase",
+        "cloud",
+        "automation",
+        "testing-performance",
+        "headless",
+        "browser",
+        "connect",
+        "playwright",
+        "managed",
+        "chromium",
+        "sessions",
+        "over",
+        "cdp",
+        "inspect",
+        "session",
+        "replays"
+      ]
+    },
+    {
+      "index": 153,
+      "code": "153",
+      "slug": "framer-motion-animation-patterns",
+      "category": "web-advanced-graphics",
+      "categoryLabel": "Web graphics",
+      "description": "Use when building high-FPS Framer Motion graphics with Motion v12. Trim bundles with LazyMotion, drive pointer effects with MotionValue and springs without React re-renders, and animate FLIP layouts and SVG path drawing.",
+      "path": "skills/web-advanced-graphics/framer-motion-animation-patterns/SKILL.md",
+      "triggers": [
+        "framer motion animation patterns"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "reactjs"
+      ],
+      "stacks": [
+        "React",
+        "SVG"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "framer",
+        "motion",
+        "animation",
+        "patterns",
+        "web-advanced-graphics",
+        "building",
+        "high",
+        "fps",
+        "graphics",
+        "v12",
+        "trim",
+        "bundles",
+        "lazymotion",
+        "drive",
+        "pointer",
+        "effects"
+      ]
+    },
+    {
+      "index": 154,
+      "code": "154",
+      "slug": "remotion-video-generation",
+      "category": "web-advanced-graphics",
+      "categoryLabel": "Web graphics",
+      "description": "Use for programmatic video generation and automated rendering with React and Remotion. Compose frame-based sequences with useCurrentFrame, interpolate and spring, and sync Three.js or OffscreenCanvas rendering to the frame clock.",
+      "path": "skills/web-advanced-graphics/remotion-video-generation/SKILL.md",
+      "triggers": [
+        "remotion video generation"
+      ],
+      "explicitTriggers": false,
+      "aliases": [
+        "reactjs"
+      ],
+      "stacks": [
+        "React"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "remotion",
+        "video",
+        "generation",
+        "web-advanced-graphics",
+        "programmatic",
+        "automated",
+        "rendering",
+        "react",
+        "compose",
+        "frame",
+        "based",
+        "sequences",
+        "usecurrentframe",
+        "interpolate",
+        "spring",
+        "sync"
+      ]
+    },
+    {
+      "index": 155,
+      "code": "155",
+      "slug": "tailwind-v4-performance",
+      "category": "web-advanced-graphics",
+      "categoryLabel": "Web graphics",
+      "description": "Use to optimize Tailwind CSS v4 Oxide compilation and browser rendering. Scope @source scanning, reduce @theme inline cascade costs, define @utility rules, animate typed @property values and contain paint in long feeds.",
+      "path": "skills/web-advanced-graphics/tailwind-v4-performance/SKILL.md",
+      "triggers": [
+        "tailwind v4 performance"
+      ],
+      "explicitTriggers": false,
+      "aliases": [],
+      "stacks": [
+        "Tailwind",
+        "CSS"
+      ],
+      "packs": [],
+      "searchTokens": [
+        "tailwind",
+        "v4",
+        "performance",
+        "web-advanced-graphics",
+        "optimize",
+        "css",
+        "oxide",
+        "compilation",
+        "browser",
+        "rendering",
+        "scope",
+        "source",
+        "scanning",
+        "reduce",
+        "theme",
+        "inline"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "slug": "agents-kit-core",
+      "title": "Core",
+      "tagline": "Start with the essentials.",
+      "description": "Use on-demand anti-token skill routing and context engineering to guide API, codebase and database design, security hardening, systematic debugging, error handling, Git conflict resolution and CI/CD setup.",
+      "skillCount": 12,
+      "categories": [
+        "architecture-domain",
+        "ops-guardrails",
+        "security-threat",
+        "stacks"
+      ],
+      "skills": [
+        "agents-kit-router",
+        "token-optimization",
+        "api-and-interface-design",
+        "codebase-design",
+        "database-design",
+        "security-and-hardening",
+        "debugging-strategies",
+        "error-handling-patterns",
+        "git-conflict-resolution",
+        "ci-cd-and-automation",
+        "context-engineering-and-subagents",
+        "authoring-technical-design"
+      ],
+      "installCmd": "./bin/agents-kit build-packs",
+      "symlinkCmd": "mkdir -p \"$HOME/.gemini/config/plugins\" && ln -sT \"$PWD/packs/agents-kit-core\" \"$HOME/.gemini/config/plugins/agents-kit-core\""
+    },
+    {
+      "slug": "agents-kit-frontend",
+      "title": "Frontend",
+      "tagline": "From design tokens to interaction.",
+      "description": "Build anti-slop UI/UX and data dashboards with WCAG 2.2 accessibility and Tailwind v4 design tokens. Wire Next.js App Router, React 19 Actions, TanStack Query v5, RHF + Zod forms and Zustand, then test with Vitest.",
+      "skillCount": 22,
+      "categories": [
+        "design-uiux",
+        "frontend-mastery"
+      ],
+      "skills": [
+        "impeccable",
+        "frontend-design",
+        "better-ui",
+        "better-typography",
+        "better-colors",
+        "better-layout",
+        "better-motion",
+        "better-accessibility",
+        "better-interface",
+        "interface-review",
+        "viewport-audit",
+        "web-design-guidelines",
+        "shadcn-tailwind-v4-design-tokens",
+        "dashboard-tables-charts-architecture",
+        "vercel-react-best-practices",
+        "vercel-composition-patterns",
+        "nextjs-app-router-deep-dive",
+        "react-19-actions-hooks",
+        "tanstack-query-v5-caching",
+        "react-hook-form-zod",
+        "zustand-state-management",
+        "vitest-react-testing-library"
+      ],
+      "installCmd": "./bin/agents-kit build-packs",
+      "symlinkCmd": "mkdir -p \"$HOME/.gemini/config/plugins\" && ln -sT \"$PWD/packs/agents-kit-frontend\" \"$HOME/.gemini/config/plugins/agents-kit-frontend\""
+    },
+    {
+      "slug": "agents-kit-backend",
+      "title": "Backend",
+      "tagline": "Build a typed service.",
+      "description": "Build production backend services and typed APIs with deep modules in Python (FastAPI, Pydantic v2, pytest, uv/Ruff), TypeScript (tRPC v11, Hono/Bun, NestJS, Drizzle), Go and Rust/Axum. Integrate Stripe billing and webhooks.",
+      "skillCount": 22,
+      "categories": [
+        "architecture-domain",
+        "stacks"
+      ],
+      "skills": [
+        "python-code-style",
+        "pydantic-v2",
+        "python-testing-patterns",
+        "python-project-structure",
+        "python-type-safety",
+        "python-monorepo-architecture",
+        "stripe-webhooks-idempotent-billing",
+        "trpc-v11-typesafe-fullstack",
+        "hono-bun-edge-apis",
+        "go-clean-concurrency-services",
+        "nestjs-modular-clean-architecture",
+        "rust-axum-tokio-services",
+        "fastapi-async-sqlalchemy2-production",
+        "python-uv-ruff-modern-tooling",
+        "drizzle-orm-postgres-performance",
+        "setup-ts-deep-modules",
+        "avalanche-solidity-hardhat",
+        "project-document-discovery",
+        "authoring-developer-guide",
+        "authoring-test-plan",
+        "design-patterns",
+        "domain-modeling"
+      ],
+      "installCmd": "./bin/agents-kit build-packs",
+      "symlinkCmd": "mkdir -p \"$HOME/.gemini/config/plugins\" && ln -sT \"$PWD/packs/agents-kit-backend\" \"$HOME/.gemini/config/plugins/agents-kit-backend\""
+    },
+    {
+      "slug": "agents-kit-ai-mcp",
+      "title": "AI & MCP",
+      "tagline": "Give agents reliable tools.",
+      "description": "Design production LLM agents and MCP servers with OAuth for Streamable HTTP. Use the OpenAI Responses SDK, Vercel AI SDK streaming and LangGraph workflows for tool calling, prompt caching and RAG evaluation.",
+      "skillCount": 10,
+      "categories": [
+        "ai-llm",
+        "engineering-core"
+      ],
+      "skills": [
+        "mcp-builder",
+        "mcp-streamable-http-oauth-security",
+        "openai-responses-agents-sdk",
+        "vercel-ai-sdk-streaming-agents",
+        "langgraph-agent-workflows",
+        "function-calling-tool-use",
+        "token-optimization-tricks",
+        "rag-evaluation",
+        "vector-database-ops",
+        "anthropic-prompt-caching-xml"
+      ],
+      "installCmd": "./bin/agents-kit build-packs",
+      "symlinkCmd": "mkdir -p \"$HOME/.gemini/config/plugins\" && ln -sT \"$PWD/packs/agents-kit-ai-mcp\" \"$HOME/.gemini/config/plugins/agents-kit-ai-mcp\""
+    },
+    {
+      "slug": "agents-kit-cloud-sre",
+      "title": "Cloud & SRE",
+      "tagline": "Take a release to production.",
+      "description": "Deploy cloud infrastructure with modular Terraform IaC, Docker, Cloudflare Workers, Vercel CLI and Neon Postgres branching. Apply SRE guardrails with Prometheus/OTel observability, Git and PR workflows and issue triage.",
+      "skillCount": 14,
+      "categories": [
+        "cloud-infra",
+        "ops-guardrails",
+        "testing-performance"
+      ],
+      "skills": [
+        "neon-postgres-branching",
+        "terraform-modular-iac",
+        "cloudflare-workers-pages",
+        "vercel-cli-with-tokens",
+        "vercel-optimize",
+        "observability-and-instrumentation",
+        "deploy-to-vercel",
+        "git-advanced-workflows",
+        "triage",
+        "git-guardrails-claude-code",
+        "github-pr-and-collaboration",
+        "cloud-and-production-deploy",
+        "docker-and-containerization",
+        "browserbase-cloud-automation"
+      ],
+      "installCmd": "./bin/agents-kit build-packs",
+      "symlinkCmd": "mkdir -p \"$HOME/.gemini/config/plugins\" && ln -sT \"$PWD/packs/agents-kit-cloud-sre\" \"$HOME/.gemini/config/plugins/agents-kit-cloud-sre\""
+    },
+    {
+      "slug": "agents-kit-security",
+      "title": "Security",
+      "tagline": "Trace threats to controls.",
+      "description": "Model application and infrastructure threats with STRIDE and attack trees. Derive security requirements, map mitigations, run Semgrep SAST pipelines, sanitize prompt injections and review EVM contract security.",
+      "skillCount": 7,
+      "categories": [
+        "security-threat"
+      ],
+      "skills": [
+        "external-content-sanitizer",
+        "sast-configuration",
+        "threat-mitigation-mapping",
+        "attack-tree-construction",
+        "stride-analysis-patterns",
+        "security-requirement-extraction",
+        "smart-contract-security-evm"
+      ],
+      "installCmd": "./bin/agents-kit build-packs",
+      "symlinkCmd": "mkdir -p \"$HOME/.gemini/config/plugins\" && ln -sT \"$PWD/packs/agents-kit-security\" \"$HOME/.gemini/config/plugins/agents-kit-security\""
+    },
+    {
+      "slug": "agents-kit-docs-data",
+      "title": "Docs & data",
+      "tagline": "From source data to a deliverable.",
+      "description": "Automate PDF, Word, PowerPoint and Excel workflows, write READMEs and bundle standalone web artifacts. Build data and ML pipelines with Hugging Face Hub and retrieve scientific datasets from Earthdata.",
+      "skillCount": 8,
+      "categories": [
+        "data-ml-analytics",
+        "documents-media"
+      ],
+      "skills": [
+        "pdf",
+        "pptx",
+        "xlsx",
+        "docx",
+        "readme-crafting",
+        "web-artifacts-builder",
+        "nasa-earthdata-retrieval",
+        "huggingface-hub-pipelines"
+      ],
+      "installCmd": "./bin/agents-kit build-packs",
+      "symlinkCmd": "mkdir -p \"$HOME/.gemini/config/plugins\" && ln -sT \"$PWD/packs/agents-kit-docs-data\" \"$HOME/.gemini/config/plugins/agents-kit-docs-data\""
+    }
+  ],
+  "subagentGroups": [
+    {
+      "id": "gemini_native_roles",
+      "title": "Gemini native roles",
+      "agents": [
+        {
+          "id": "frontend_architect",
+          "group": "gemini_native_roles",
+          "role": "Frontend Architect",
+          "engine": "Gemini / Antigravity",
+          "model": "inherit",
+          "effort": "inherit",
+          "mode": "edit",
+          "description": "Plan components, tokens and server/client ownership.",
+          "whenToUse": "Map component architecture, Tailwind v4 OKLCH tokens and RSC/client boundaries.",
+          "sampleInvoke": "define_subagent → invoke_subagent · frontend_architect"
+        },
+        {
+          "id": "ui_visual_critic",
+          "group": "gemini_native_roles",
+          "role": "UI Visual Critic",
+          "engine": "Gemini / Antigravity",
+          "model": "inherit",
+          "effort": "inherit",
+          "mode": "read-only",
+          "description": "Critique hierarchy, type, color and anti-slop craft.",
+          "whenToUse": "Give anti-slop art direction grounded in screenshots and incumbent tokens.",
+          "sampleInvoke": "define_subagent → invoke_subagent · ui_visual_critic"
+        },
+        {
+          "id": "a11y_ux_auditor",
+          "group": "gemini_native_roles",
+          "role": "Accessibility and UX Auditor",
+          "engine": "Gemini / Antigravity",
+          "model": "inherit",
+          "effort": "inherit",
+          "mode": "read-only",
+          "description": "Check keyboard, motion, contrast and semantics.",
+          "whenToUse": "Audit WCAG 2.2 AA, including 4.5:1 normal text contrast, keyboard operation, roving tabindex and ARIA semantics.",
+          "sampleInvoke": "define_subagent → invoke_subagent · a11y_ux_auditor"
+        },
+        {
+          "id": "browser_qa_runner",
+          "group": "gemini_native_roles",
+          "role": "Browser QA Runner",
+          "engine": "Gemini / Antigravity",
+          "model": "flash",
+          "effort": "inherit",
+          "mode": "read-only",
+          "description": "Verify live UI behavior with the Antigravity browser.",
+          "whenToUse": "Use the browser subagent to inspect live DOM, layout and console errors.",
+          "sampleInvoke": "invoke_subagent · browser"
+        },
+        {
+          "id": "fast_doc_scout",
+          "group": "gemini_native_roles",
+          "role": "Fast Documentation Scout",
+          "engine": "Gemini / Antigravity",
+          "model": "flash_lite",
+          "effort": "inherit",
+          "mode": "read-only",
+          "description": "Find relevant documentation, catalog entries and symbols.",
+          "whenToUse": "Perform read-only research.",
+          "sampleInvoke": "invoke_subagent · research"
+        }
+      ]
+    },
+    {
+      "id": "codex_offload_profiles",
+      "title": "Codex offload profiles",
+      "agents": [
+        {
+          "id": "deep_recon_tracer",
+          "group": "codex_offload_profiles",
+          "role": "Deep Recon Tracer",
+          "engine": "Codex / gpt-6.3-astra",
+          "model": "gpt-6.3-astra",
+          "effort": "ultra",
+          "mode": "read-only",
+          "description": "Trace multi-file call chains and isolate root causes.",
+          "whenToUse": "Trace the failing input across module boundaries to its first broken invariant.",
+          "sampleInvoke": "codex-dispatch --role recon --target-path \"$PWD\" --dispatch-id \"$DISPATCH_ID\" --prompt-file \"$PROMPT_FILE\""
+        },
+        {
+          "id": "architecture_challenger",
+          "group": "codex_offload_profiles",
+          "role": "Architecture Challenger",
+          "engine": "Codex / gpt-6.3-astra",
+          "model": "gpt-6.3-astra",
+          "effort": "ultra",
+          "mode": "read-only",
+          "description": "Independently critique architecture and migration plans.",
+          "whenToUse": "Challenge Gemini's plan.",
+          "sampleInvoke": "codex-dispatch --role think --target-path \"$PWD\" --dispatch-id \"$DISPATCH_ID\" --prompt-file \"$PROMPT_FILE\""
+        },
+        {
+          "id": "backend_implementer",
+          "group": "codex_offload_profiles",
+          "role": "Backend Implementer",
+          "engine": "Codex / gpt-6.3-astra",
+          "model": "gpt-6.3-astra",
+          "effort": "ultra",
+          "mode": "write",
+          "description": "Implement scoped APIs, CLI commands, hooks, state and tests.",
+          "whenToUse": "Implement backend, API, CLI or hook/state changes against the frozen contract.",
+          "sampleInvoke": "codex-dispatch --role impl --target-path \"$PWD\" --scope \"${SCOPE:?}\" --dispatch-id \"$DISPATCH_ID\" --prompt-file \"$PROMPT_FILE\""
+        },
+        {
+          "id": "hard_debugger",
+          "group": "codex_offload_profiles",
+          "role": "Hard Debugger",
+          "engine": "Codex / gpt-6.3-astra",
+          "model": "gpt-6.3-astra",
+          "effort": "ultra",
+          "mode": "write",
+          "description": "Reproduce async failures and repair multi-file invariants.",
+          "whenToUse": "Reproduce async, state and race failures deterministically.",
+          "sampleInvoke": "codex-dispatch --role hard --target-path \"$PWD\" --scope \"${SCOPE:?}\" --dispatch-id \"$DISPATCH_ID\" --prompt-file \"$PROMPT_FILE\""
+        },
+        {
+          "id": "appsec_diff_reviewer",
+          "group": "codex_offload_profiles",
+          "role": "AppSec Diff Reviewer",
+          "engine": "Codex / gpt-6.3-astra",
+          "model": "gpt-6.3-astra",
+          "effort": "ultra",
+          "mode": "read-only",
+          "description": "Independently audit sensitive or >80-line changes in two passes.",
+          "whenToUse": "Review diffs >80 lines or touching auth, DB or concurrency.",
+          "sampleInvoke": "codex-review"
+        }
+      ]
+    },
+    {
+      "id": "specialist_blueprints",
+      "title": "Specialist blueprints",
+      "agents": [
+        {
+          "id": "database_architect",
+          "group": "specialist_blueprints",
+          "role": "Database Architect",
+          "engine": "Host-selected specialist",
+          "model": "inherit",
+          "effort": "inherit",
+          "mode": "edit",
+          "description": "Design indexes, normalized schemas and compatible migrations.",
+          "whenToUse": "Normalize schema and select indexes from query patterns.",
+          "sampleInvoke": "define_subagent → invoke_subagent · database_architect"
+        },
+        {
+          "id": "devops_engineer",
+          "group": "specialist_blueprints",
+          "role": "DevOps Engineer",
+          "engine": "Host-selected specialist",
+          "model": "inherit",
+          "effort": "inherit",
+          "mode": "edit",
+          "description": "Design reproducible builds, deployment gates and rollback.",
+          "whenToUse": "Pin reproducible Dockerfiles, validate IaC and gate CI/CD with health probes.",
+          "sampleInvoke": "define_subagent → invoke_subagent · devops_engineer"
+        },
+        {
+          "id": "qa_automation_engineer",
+          "group": "specialist_blueprints",
+          "role": "QA Automation Engineer",
+          "engine": "Host-selected specialist",
+          "model": "inherit",
+          "effort": "inherit",
+          "mode": "edit",
+          "description": "Build deterministic unit, integration and E2E coverage.",
+          "whenToUse": "Build a deterministic unit, integration and E2E test matrix.",
+          "sampleInvoke": "define_subagent → invoke_subagent · qa_automation_engineer"
+        },
+        {
+          "id": "performance_engineer",
+          "group": "specialist_blueprints",
+          "role": "Performance Engineer",
+          "engine": "Host-selected specialist",
+          "model": "inherit",
+          "effort": "inherit",
+          "mode": "edit",
+          "description": "Measure Web Vitals, tail latency, memory and query cost.",
+          "whenToUse": "Profile Core Web Vitals (INP/LCP/CLS), p95/p99 latency, memory and query bottlenecks under comparable load.",
+          "sampleInvoke": "define_subagent → invoke_subagent · performance_engineer"
+        },
+        {
+          "id": "technical_writer",
+          "group": "specialist_blueprints",
+          "role": "Technical Writer",
+          "engine": "Host-selected specialist",
+          "model": "inherit",
+          "effort": "inherit",
+          "mode": "edit",
+          "description": "Keep operational and design documentation grounded in code.",
+          "whenToUse": "Verify APIs, commands and architecture diagrams against live code.",
+          "sampleInvoke": "define_subagent → invoke_subagent · technical_writer"
+        },
+        {
+          "id": "security_auditor",
+          "group": "specialist_blueprints",
+          "role": "Security Auditor",
+          "engine": "Host-selected specialist",
+          "model": "inherit",
+          "effort": "inherit",
+          "mode": "read-only",
+          "description": "Provide the independent AgentRouter security gate.",
+          "whenToUse": "Model trust boundaries with STRIDE and attack trees.",
+          "sampleInvoke": "define_subagent → invoke_subagent · security_auditor"
+        }
+      ]
+    }
+  ],
+  "mcpServers": [
+    {
+      "id": "brave-search",
+      "category": "search",
+      "description": "Real-time web search and content retrieval."
+    },
+    {
+      "id": "context-mode",
+      "category": "core-guardrails",
+      "description": "FTS5 SQLite sandbox execution for token-saving search and bash piping."
+    },
+    {
+      "id": "docker",
+      "category": "devops",
+      "description": "Container inspection, logs, and container execution management."
+    },
+    {
+      "id": "filesystem",
+      "category": "core-io",
+      "description": "Secure scoped filesystem operations and file tree exploration."
+    },
+    {
+      "id": "github",
+      "category": "collaboration",
+      "description": "Interact with GitHub PRs, issues, commits, and repos."
+    },
+    {
+      "id": "memory",
+      "category": "ai-memory",
+      "description": "Persistent knowledge-graph memory across agent sessions."
+    },
+    {
+      "id": "postgres",
+      "category": "database",
+      "description": "Read-only schema inspection, table metadata, and query analysis."
+    },
+    {
+      "id": "puppeteer",
+      "category": "browser-testing",
+      "description": "Headless browser automation, UI snapshots, and console log inspection."
+    },
+    {
+      "id": "sentry",
+      "category": "observability",
+      "description": "Query production error breadcrumbs and stack traces from Sentry."
+    },
+    {
+      "id": "sqlite",
+      "category": "database",
+      "description": "Local SQLite database querying and schema inspection."
+    }
+  ]
+}
