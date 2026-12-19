@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import shutil
 import statistics
 import subprocess
@@ -21,7 +22,7 @@ from core.planner import InstallationPlanner, uninstall_managed
 from core.registry import SkillRegistry
 from core.routing import SkillRouter
 from core.skill_index import route_skills
-from tools.pack_builder import EXTERNAL_PLUGIN_DUPLICATES, build_packs
+from tools.pack_builder import EXTERNAL_PLUGIN_DUPLICATES, PACK_DESCRIPTIONS, PACKS, build_packs
 from tools.quarantine_stubs import quarantine_stubs
 from tools.skill_linter import lint_all_skills, lint_skills
 
@@ -376,6 +377,73 @@ class TestV5Architecture(unittest.TestCase):
                 self.assertEqual(manifest.installed_skills, ["active"])
                 self.assertEqual(uninstall_managed(target)["removed_skills"], 1)
                 self.assertFalse(link.is_symlink())
+
+    def test_all_155_active_skills_have_trigger_descriptions_and_zero_lint_issues(self):
+        active = paths.iter_active_skill_mds(ROOT / "skills")
+        catalog = json.loads((ROOT / "catalog/skills.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(active), 155)
+        self.assertEqual(catalog["total_skills"], 155)
+        self.assertCountEqual(
+            (item["path"] for item in catalog["skills"]),
+            (md.relative_to(ROOT).as_posix() for md in active),
+        )
+
+        descriptions = {skill.rel_path: skill.description for skill in SkillRegistry(ROOT).list_all()}
+        triggers = ("use when", "use for", "use to", "triggers")
+        for item in catalog["skills"]:
+            with self.subTest(path=item["path"]):
+                description = item["description"]
+                self.assertEqual(description, descriptions[item["path"]])
+                self.assertGreaterEqual(len(description.strip()), 80)
+                self.assertLessEqual(len(description), 350)
+                self.assertTrue(any(phrase in description.lower() for phrase in triggers))
+
+        # lint_all_skills appends "skills" to the kit root and includes nested guides.
+        report = lint_all_skills(ROOT)
+        self.assertEqual(report["total_scanned"], 166)
+        self.assertEqual(report["errors"], [])
+        self.assertEqual(report["warnings"], [])
+        self.assertEqual(report["valid"], 166)
+
+    def test_readme_documents_all_155_active_skills_and_valid_relative_links(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        markdown = re.sub(r"^ {0,3}```[^\n]*\n.*?^ {0,3}```[ \t]*$", "", readme, flags=re.M | re.S)
+        # Match destinations independently so linked badges expose both URLs.
+        targets = set(re.findall(r"\]\(([^)\n]+)\)", markdown))
+        active = {md.relative_to(ROOT).as_posix() for md in paths.iter_active_skill_mds(ROOT / "skills")}
+        self.assertEqual(len(active), 155)
+        self.assertEqual(active - targets, set())
+        for target in sorted(targets):
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            with self.subTest(target=target):
+                relative = Path(target.partition("#")[0])
+                self.assertFalse(relative.is_absolute())
+                self.assertTrue((ROOT / relative).resolve().is_relative_to(ROOT))
+                self.assertTrue((ROOT / relative).exists())
+
+        packs = build_packs(ROOT, output_dir=self.tmp_path / "packs")["packs"]
+        by_slug = {slug: name for name, pack in packs.items() for slug in pack["skills"]}
+        self.assertEqual(len(by_slug), 95)
+        catalog = json.loads((ROOT / "catalog/skills.json").read_text(encoding="utf-8"))
+        rows = set(markdown.splitlines())
+        for item in catalog["skills"]:
+            path = item["path"]
+            pack = by_slug.get(Path(path).parent.name, "Catalog CLI")
+            description = item["description"].replace("|", r"\|")
+            row = f"| [`{item['name']}`]({path}) | `{pack}` | {description} |"
+            self.assertTrue(row in rows, f"Missing or outdated README row for {path}")
+
+    def test_pack_builder_descriptions_are_rich_and_non_placeholder(self):
+        self.assertEqual(len(PACKS), 7)
+        self.assertEqual(set(PACK_DESCRIPTIONS), set(PACKS))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for pack, description in PACK_DESCRIPTIONS.items():
+            with self.subTest(pack=pack):
+                self.assertIsInstance(description, str)
+                self.assertGreaterEqual(len(description.strip()), 80)
+                self.assertFalse(description.strip().startswith("Verified skills for "))
+                self.assertIn(description, readme)
 
     def test_search_finds_every_active_skill_by_name(self):
         router = SkillRouter(ROOT)
