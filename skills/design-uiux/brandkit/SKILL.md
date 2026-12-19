@@ -1,6 +1,6 @@
 ---
 name: brandkit
-description: Brand-kit image generation for brand-guidelines boards, logo systems, identity decks, and visual-world presentations with intentional composition and minimal typography.
+description: "Use to generate brand-kit images, brand guidelines boards or identity decks. Develop a logo concept and present its construction, color system, typography, image direction and digital and physical mockups in a coordinated panel layout."
 ---
 
 # BRANDKIT IMAGE GENERATION SKILL

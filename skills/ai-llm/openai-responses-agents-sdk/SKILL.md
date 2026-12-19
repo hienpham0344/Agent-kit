@@ -1,6 +1,6 @@
 ---
 name: openai-responses-agents-sdk
-description: "Implements OpenAI Responses API and Agents SDK workflows with strict JSON Schema outputs, typed Runner handoffs, parallel input/output guardrails, and PII-safe observability tracing."
+description: "Use for Python integration with the OpenAI Responses API and Agents SDK. Define strict JSON Schema output with Pydantic, route typed handoffs through Runner, bound tool loops, apply input and output guardrails and exclude PII from tracing."
 ---
 
 # OpenAI Responses API & Agents SDK Production Workflows

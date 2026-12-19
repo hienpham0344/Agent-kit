@@ -1,6 +1,6 @@
 ---
 name: vector-database-ops
-description: Production vector database design, HNSW index optimization, similarity metrics, metadata filtering, and high-performance querying (pgvector, Qdrant, Pinecone).
+description: "Use when choosing vector database similarity metrics for pgvector, Qdrant or Pinecone. Compare cosine, dot product and L2 distance, weigh HNSW against IVFFlat and tune a pgvector index for retrieval with tenant metadata filters."
 ---
 
 # Vector Database Operations & Indexing

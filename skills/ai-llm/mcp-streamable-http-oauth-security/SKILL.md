@@ -1,6 +1,6 @@
 ---
 name: mcp-streamable-http-oauth-security
-description: "Secures remote MCP servers over Streamable HTTP transport with stateful/stateless sessions, OAuth 2.1 PKCE audience-bound tokens, tool annotations, and output injection sanitization."
+description: "Use when securing remote MCP servers over Streamable HTTP. Review OAuth 2.1 authorization, PKCE and JWT audience checks, validate origins, choose stateful or stateless sessions, gate annotated tools by scope and sanitize output to limit prompt injection."
 ---
 
 # MCP Streamable HTTP Transport, OAuth 2.1 & Tool Security

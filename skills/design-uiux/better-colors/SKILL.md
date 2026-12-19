@@ -1,6 +1,6 @@
 ---
 name: better-colors
-description: Builds and checks color systems by generating palettes, naming semantic tokens, converting between formats and measuring contrast.
+description: "Use to build or audit a color palette. Generate neutral, accent and status ramps, map values to semantic tokens, convert between hex and OKLCH, and measure contrast using the actual foreground and background colors."
 ---
 
 # Colors

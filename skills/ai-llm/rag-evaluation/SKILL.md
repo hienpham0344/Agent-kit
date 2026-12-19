@@ -1,6 +1,6 @@
 ---
 name: rag-evaluation
-description: Systematic evaluation of Retrieval-Augmented Generation (RAG) pipelines measuring faithfulness, answer relevance, context recall, and precision.
+description: "Use for retrieval-augmented generation (RAG) evaluation and regression tests when answers lack support in retrieved passages. Build a golden dataset, measure faithfulness, answer relevance, context recall and precision with Ragas, and tune retrieval or grounding based on failures."
 ---
 
 # RAG Evaluation Framework

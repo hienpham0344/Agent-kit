@@ -1,6 +1,6 @@
 ---
 name: webapp-testing
-description: Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.
+description: "Use to test local web applications with Python Playwright. Start servers with the supplied helper, inspect the rendered DOM for selectors, exercise UI flows and debug E2E failures with browser screenshots and console logs."
 triggers: [playwright, browser test, ui testing, e2e, screenshot, console logs]
 risk_level: low
 required_tools: [terminal, python3, playwright]

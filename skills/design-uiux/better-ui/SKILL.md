@@ -1,6 +1,6 @@
 ---
 name: better-ui
-description: Polishes surfaces and icons with exact values for border radius, optical alignment, shadows and icon states.
+description: "Use to polish UI surfaces and icons once interactions work. Calculate nested border radii, adjust optical alignment and layered shadows, match SVG strokes to text weight and limit hover effects to supported pointers."
 ---
 
 # UI polish

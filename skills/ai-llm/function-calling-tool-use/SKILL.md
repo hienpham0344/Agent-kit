@@ -1,6 +1,6 @@
 ---
 name: function-calling-tool-use
-description: "Hardens LLM function calling and tool dispatchers with strict Pydantic v2 schemas, context-injected tenant auth, timeouts, idempotency keys, and self-healing error envelopes."
+description: "Use when designing LLM function calling schemas or a Python tool dispatcher. Validate arguments with strict Pydantic v2 models, inject tenant auth from trusted context, and enforce timeouts, idempotency keys, output limits and structured error envelopes for retries."
 ---
 
 # Resilient Function Calling & Tool Use Architecture

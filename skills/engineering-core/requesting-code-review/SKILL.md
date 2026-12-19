@@ -1,6 +1,6 @@
 ---
 name: requesting-code-review
-description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
+description: "Use to request an independent code review after a task or major feature and before merging. Give the reviewer the requirements, change summary and base and head Git SHAs, then triage findings by severity."
 ---
 
 # Requesting Code Review

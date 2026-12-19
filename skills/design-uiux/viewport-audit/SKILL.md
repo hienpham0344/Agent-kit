@@ -1,6 +1,6 @@
 ---
 name: viewport-audit
-description: Audits your app at every width from phone to desktop, fixes what breaks or looks awkward and saves annotated before and after screenshots to your desktop.
+description: "Use to audit responsive layouts from a narrow mobile viewport to a wide desktop. Sweep routes and breakpoint widths, fix overflow, clipping and wrapping issues, and capture annotated before and after screenshots where a browser is available."
 disable-model-invocation: true
 ---
 

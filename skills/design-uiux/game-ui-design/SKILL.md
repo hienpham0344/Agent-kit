@@ -1,6 +1,6 @@
 ---
 name: game-ui-design
-description: "Designs immersive, high-readability game HUDs and menus across diegetic/spatial layers, controller-first 2D focus navigation, TV/handheld safe zones, and game accessibility."
+description: "Use when designing game HUDs and menus for controllers, TVs and handhelds. Choose diegetic, spatial or overlay layers, map 2D focus navigation and input glyphs, set safe zones and check readability and accessibility during play."
 ---
 
 # Game UI & HUD Systems Design

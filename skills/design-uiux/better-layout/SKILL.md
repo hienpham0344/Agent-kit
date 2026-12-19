@@ -1,6 +1,6 @@
 ---
 name: better-layout
-description: Sets grouping, alignment, reading order, responsive structure and room for translated text, so a layout holds up when it is resized, translated or mirrored.
+description: "Use when a responsive layout loses alignment, grouping or reading order as content changes. Adjust spacing and shrink rules, use logical properties for RTL and check resizing, clipping and longer translations."
 ---
 
 # Layout

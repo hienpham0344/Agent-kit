@@ -1,6 +1,6 @@
 ---
 name: cloudflare-workers-pages
-description: Edge compute architecture, Wrangler deployment pipelines, routing, and sub-millisecond cold starts on Cloudflare Workers and Pages.
+description: "Use when deploying edge applications on Cloudflare Workers and Pages. Configure KV namespaces and D1 bindings in Wrangler, implement health checks in a TypeScript fetch handler and stream other requests upstream."
 ---
 
 # Cloudflare Workers & Pages Architecture

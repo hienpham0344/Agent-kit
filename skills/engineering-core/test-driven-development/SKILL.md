@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Use when implementing any feature or bugfix, before writing implementation code
+description: "Use when implementing a feature or bugfix with test-driven development (TDD). Follow red-green-refactor by watching a focused test fail, writing the minimum code to pass it, then refactoring while the suite stays green."
 triggers: [tdd, unit test, test first, regression, feature, bugfix]
 risk_level: low
 required_tools: [read_file, write_file, terminal]

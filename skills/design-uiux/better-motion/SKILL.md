@@ -1,6 +1,6 @@
 ---
 name: better-motion
-description: Decides what should animate and builds it, with exact values for duration, easing, scale and distance and recipes for enters, exits, icon swaps, shared layout animation and drag.
+description: "Use when designing UI motion or tuning transitions and springs. Choose duration, easing, scale and distance for entrances, exits, icon swaps, shared layout animation and drag, and respect reduced-motion preferences."
 ---
 
 # Motion

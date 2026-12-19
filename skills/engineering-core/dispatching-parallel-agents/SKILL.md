@@ -1,6 +1,6 @@
 ---
 name: dispatching-parallel-agents
-description: Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
+description: "Use when two or more independent tasks can run in parallel without shared state or sequential dependencies. Give each agent a focused scope and expected output, then review results, check for conflicts and verify the combined changes."
 ---
 
 # Dispatching Parallel Agents

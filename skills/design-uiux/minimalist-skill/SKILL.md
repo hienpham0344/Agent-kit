@@ -1,6 +1,6 @@
 ---
 name: minimalist-ui
-description: Clean editorial-style interfaces. Warm monochrome palette, typographic contrast, flat bento grids, muted pastels. No gradients, no heavy shadows.
+description: "Use for minimalist editorial interfaces with strong typographic contrast, warm monochrome palettes and muted pastel accents. Build flat bento grids with generous whitespace and subtle motion, avoiding gradients and heavy shadows."
 ---
 
 # Protocol: Premium Utilitarian Minimalism UI Architect

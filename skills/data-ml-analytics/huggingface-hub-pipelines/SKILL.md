@@ -1,6 +1,6 @@
 ---
 name: huggingface-hub-pipelines
-description: Hugging Face Hub integration, Transformers inference optimization, PEFT/LoRA fine-tuning, and quantized model deployment.
+description: "Use for Hugging Face Hub integration, Transformers inference and fine-tuning. Load 4-bit quantized models with bitsandbytes, distribute weights across devices, configure PEFT LoRA or QLoRA adapters and stream datasets that exceed RAM."
 ---
 
 # Hugging Face Hub, Transformers & PEFT Fine-Tuning

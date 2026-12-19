@@ -1,6 +1,6 @@
 ---
 name: better-typography
-description: Sets and reviews how text renders, from the type scale and spacing to font features, wrapping, truncation and punctuation.
+description: "Use to review typography and fix text rendering. Check font loading, type scale, visual heading hierarchy, line height, letter spacing, wrapping, truncation, tabular numbers and punctuation across screen sizes."
 ---
 
 # Typography

@@ -1,6 +1,6 @@
 ---
 name: authoring-developer-guide
-description: "Write or revise tested developer guides for SDKs, libraries, APIs, CLIs, and frameworks."
+description: "Use to write or revise a developer guide for an SDK, library, API, CLI or framework. Turn feature specs and API references into a verifiable first call, runnable integration examples, troubleshooting steps and migration notes."
 ---
 
 # `authoring-developer-guide` — SKILL.md

@@ -1,6 +1,6 @@
 ---
 name: terraform-modular-iac
-description: Production Terraform architecture with reusable modules, remote S3/GCS state locking, drift detection, and automated validation.
+description: "Use when provisioning isolated AWS environments with reusable Terraform modules. Separate development, staging and production state, configure S3 storage and DynamoDB locking, and validate changes with tflint and a saved Terraform plan."
 ---
 
 # Modular Infrastructure as Code with Terraform

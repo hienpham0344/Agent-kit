@@ -1,6 +1,6 @@
 ---
 name: xlsx
-description: "Create, read, edit, clean, and format spreadsheet files (.xlsx, .xlsm, .xltx, .csv, .tsv) with formulas, charts, and openpyxl/pandas workflows."
+description: "Use to create, read, clean or format Excel spreadsheets and tabular data (.xlsx, .xlsm, .xltx, .csv, .tsv). Handle bulk data with pandas, edit formulas and styles with openpyxl, then recalculate in LibreOffice and check for formula errors."
 license: Proprietary. LICENSE.txt has complete terms
 ---
 

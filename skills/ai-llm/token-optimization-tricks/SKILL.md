@@ -1,6 +1,6 @@
 ---
 name: token-optimization-tricks
-description: "Reduces agent token footprint by 60-85% via progressive disclosure, precision file slicing, bounded shell pipes, prompt-cache prefix ordering, and isolated worker compaction."
+description: "Use when reducing token costs and latency in LLM agents. Apply progressive disclosure, narrow file reads to matching lines, bound shell output, compact tool and subagent reports and keep prompt cache prefixes stable with deterministic tool ordering."
 ---
 
 # Token Optimization, Prompt Caching & Context Hygiene

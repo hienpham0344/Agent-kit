@@ -1,6 +1,6 @@
 ---
 name: pptx
-description: "Create, read, parse, edit, combine, or split PowerPoint (.pptx/.potx) slide decks, templates, layouts, speaker notes, and comments."
+description: "Use to create, inspect or edit PowerPoint slide decks and templates (.pptx, .potx). Build slides with PptxGenJS, reuse layouts, add native charts and speaker notes, reorder slides in XML and verify the file and rendered slides."
 license: Proprietary. LICENSE.txt has complete terms
 ---
 

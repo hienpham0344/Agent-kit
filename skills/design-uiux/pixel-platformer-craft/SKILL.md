@@ -1,6 +1,6 @@
 ---
 name: pixel-platformer-craft
-description: "Implements 2D HTML5 Canvas integer pixel rendering, procedural sprite-slice animation baking, stepped 16-bit RPG DOM borders with Vietnamese/Unicode clarity, and arcade HUDs."
+description: "Use when building a 2D HTML5 Canvas pixel platformer. Snap drawing to integer pixels, bake sprite slices into animation frames and build a compact DOM HUD with touch controls, stepped 16-bit RPG borders and readable Vietnamese diacritics."
 ---
 
 # Pixel Platformer Craft (HTML5 Canvas + 16-Bit Retro DOM UI)

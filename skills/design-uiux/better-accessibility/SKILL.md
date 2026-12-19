@@ -1,6 +1,6 @@
 ---
 name: better-accessibility
-description: Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2.
+description: "Use to audit and fix accessibility against WCAG 2.2 A and AA. Walk flows with a keyboard and screen reader, check focus, ARIA labels, form errors, zoom and reduced motion, and tie each finding to a criterion or a blocked task."
 ---
 
 # Accessibility

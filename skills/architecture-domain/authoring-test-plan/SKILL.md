@@ -1,6 +1,6 @@
 ---
 name: authoring-test-plan
-description: "Create risk-based test plans from requirements and acceptance criteria, including security and release validation."
+description: "Use to create or amend a risk-based QA test plan. Map requirements and acceptance criteria to executable cases, select test levels, specify environments and data, and define measurable security, performance and release criteria."
 ---
 
 # `authoring-test-plan` — SKILL.md

@@ -1,6 +1,6 @@
 ---
 name: build-design
-description: Builds UI from a Figma file or a design image so it matches the design, using the project's existing tokens and components.
+description: "Use to implement UI from a Figma file or supplied design image. Map frames and states to existing project tokens and components, compare rendered screenshots at each specified width and report deviations and missing states."
 ---
 
 # Build design

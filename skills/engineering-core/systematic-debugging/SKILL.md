@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+description: "Use when investigating a bug, test failure or unexpected behavior. Reproduce the issue, trace data across component boundaries, compare working cases and test one hypothesis at a time before fixing and verifying the root cause."
 triggers: [bug, failure, stack trace, exception, root cause, debug, error]
 risk_level: low
 required_tools: [read_file, grep, terminal]

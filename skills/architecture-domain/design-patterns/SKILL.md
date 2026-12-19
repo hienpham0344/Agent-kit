@@ -1,6 +1,6 @@
 ---
 name: design-patterns
-description: Select, implement, and review pragmatic software design patterns (GoF, Clean Architecture, Hexagonal, Repository/UnitOfWork, CQRS, Outbox, Circuit Breaker). Use when designing software architecture, refactoring spaghetti code, selecting creational/structural/behavioral patterns, or designing fault-tolerant distributed systems.
+description: "Use to select or review software design patterns when refactoring code or designing services. Compare GoF patterns, Hexagonal Architecture, Repository and Unit of Work, CQRS, Transactional Outbox and Circuit Breaker against concrete coupling and failure risks."
 ---
 
 # Pragmatic Design Patterns & Architectural Standards

@@ -1,6 +1,6 @@
 ---
 name: docx
-description: "Create, read, edit, and manipulate Word (.docx/.dotx) documents, including TOC, headings, tables, images, tracked changes, and reports. Not for PDFs or spreadsheets."
+description: "Use to create, read or edit Microsoft Word documents and templates (.docx, .dotx). Build reports with docx-js, headings, a TOC, tables and images, edit XML for comments or tracked changes, then validate and render the result."
 license: Proprietary. LICENSE.txt has complete terms
 ---
 

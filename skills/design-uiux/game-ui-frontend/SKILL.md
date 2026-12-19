@@ -1,6 +1,6 @@
 ---
 name: game-ui-frontend
-description: "Builds playfield-first browser game DOM HUDs and menus layered over Canvas or WebGL scenes with pointer-lock gating, CSS theme tokens, and throttled frame-state bridges."
+description: "Use to implement DOM HUDs and menus over Canvas or WebGL browser games. Keep the playfield visible, style overlays with CSS theme tokens, isolate menu input from pointer lock and throttle simulation updates to the UI."
 ---
 
 # Browser Game UI Frontend (Canvas/WebGL + DOM HUD Architecture)

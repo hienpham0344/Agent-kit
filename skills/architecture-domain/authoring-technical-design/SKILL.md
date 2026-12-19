@@ -1,6 +1,6 @@
 ---
 name: authoring-technical-design
-description: "Create or update technical design documents covering requirements, architecture, interfaces, tradeoffs, and verification."
+description: "Use to write or review a technical design document for one feature or component. Trace requirements to architecture decisions, interfaces and data flows, then specify tradeoffs, failure handling, verification, migration strategy and rollback criteria."
 ---
 
 # `authoring-technical-design` — SKILL.md

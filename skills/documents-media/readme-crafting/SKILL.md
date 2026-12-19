@@ -1,6 +1,6 @@
 ---
 name: readme-crafting
-description: Author world-class, high-impact, and professional GitHub README.md files for software projects. Use when the user asks to create or update a README, generate project documentation, design a repository landing page, or improve open-source presentation with architecture diagrams, badges, and quickstarts.
+description: "Use to create or review a GitHub README.md. State the project's purpose, add status badges and a Mermaid architecture diagram, provide installation steps and a runnable quickstart, and document configuration, repository layout and contribution links."
 ---
 
 # Professional README Crafting

@@ -1,6 +1,6 @@
 ---
 name: better-interface
-description: Reviews a screen, flow or whole interface across accessibility, layout, writing, typography, color, UI polish and motion, and returns one ranked report.
+description: "Use for a cross-disciplinary review of a screen, flow or whole interface. Consolidate evidence on accessibility, layout, writing, typography, color, UI polish and motion into one report ranked by user impact."
 ---
 
 # Interface

@@ -1,6 +1,6 @@
 ---
 name: database-design
-description: Design robust, high-performance database architectures, relational schemas, ER diagrams, indexing strategies, and zero-downtime migration plans. Use when designing databases, defining tables/collections, writing DDL schemas (PostgreSQL, MySQL, SQLite, MongoDB), generating Mermaid ERDs, creating indexes, or planning schema migrations.
+description: "Use when designing a database schema or planning zero-downtime migrations for PostgreSQL, MySQL, SQLite or MongoDB. Map entities in a Mermaid ERD, define SQL DDL and integrity constraints, select indexes and plan expand-and-contract rollouts."
 ---
 
 # Database Architecture & Data Modeling

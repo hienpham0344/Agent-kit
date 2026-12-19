@@ -1,6 +1,6 @@
 ---
 name: project-document-discovery
-description: "Locate and map project documentation and source-of-truth files before implementation or documentation changes."
+description: "Use when deciding which project documents to produce or revising a documentation plan after a scope change. Map product capabilities in capability-map.yaml and record shared and per-capability deliverables with depends_on links in manifest.yaml."
 ---
 
 # `project-document-discovery` — SKILL.md

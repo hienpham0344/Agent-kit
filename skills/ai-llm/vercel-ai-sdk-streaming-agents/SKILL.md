@@ -1,6 +1,6 @@
 ---
 name: vercel-ai-sdk-streaming-agents
-description: "Builds streaming multi-step AI agents with Vercel AI SDK streamText, stepCountIs/stopWhen tool loops, generateObject schemas, useChat message parts, and resilient provider fallbacks."
+description: "Use to build streaming chat and multi-step agents with the Vercel AI SDK. Bound streamText tool loops with stopWhen and stepCountIs, validate generateObject schemas, render useChat message parts and handle provider failures."
 ---
 
 # Vercel AI SDK Streaming Agents & Structured Tool Loops

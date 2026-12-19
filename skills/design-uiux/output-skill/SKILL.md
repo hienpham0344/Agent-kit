@@ -1,6 +1,6 @@
 ---
 name: full-output-enforcement
-description: Overrides default LLM truncation behavior. Enforces complete code generation, bans placeholder patterns, and handles token-limit splits cleanly. Apply to any task requiring exhaustive, unabridged output.
+description: "Use when a long LLM response must include complete code or multiple written deliverables. Check for placeholders, omissions and truncation, and split at a clean boundary with a precise continuation point if the token limit intervenes."
 ---
 
 # Full-Output Enforcement

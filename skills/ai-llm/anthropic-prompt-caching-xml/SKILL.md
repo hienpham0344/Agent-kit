@@ -1,6 +1,6 @@
 ---
 name: anthropic-prompt-caching-xml
-description: Anthropic Claude official prompt caching standards, hierarchical XML tag parsing (<context>, <thinking>), and 5-minute cache breakpoint optimization.
+description: "Use when optimizing Anthropic Claude prompt caching for repeated API calls. Separate instructions, context and documents with XML tags, place 5-minute ephemeral cache_control breakpoints after stable prefixes, and check cache creation and read counts."
 ---
 
 # Anthropic Claude Prompt Caching & XML Hierarchy

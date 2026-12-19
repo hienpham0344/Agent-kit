@@ -1,6 +1,6 @@
 ---
 name: nasa-earthdata-retrieval
-description: "Retrieves, subsets, and normalizes NASA Earth Observation datasets (SVS, GEOS-CF OPeNDAP, GIBS, Earthdata CMR) into validated time-series observations for visualization."
+description: "Use to retrieve and subset NASA Earth observation data from Earthdata CMR, SVS, GEOS-CF OPeNDAP and GIBS. Normalize timestamps, units and source metadata into validated time-series observations for visualization or sonification."
 ---
 
 # NASA Earthdata, SVS, GEOS-CF & GIBS Retrieval

@@ -1,6 +1,6 @@
 ---
 name: subagent-driven-development
-description: Use when executing implementation plans with independent tasks in the current session
+description: "Use when executing an implementation plan with independent tasks in the current session. Dispatch a fresh subagent for each task, review spec compliance and code quality, resolve findings and run a final review across the branch."
 triggers: [subagent, delegate, multi-step plan, parallel implementation]
 risk_level: medium
 required_tools: [invoke_subagent, define_subagent, read_file]

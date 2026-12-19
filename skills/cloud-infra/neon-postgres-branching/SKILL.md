@@ -1,6 +1,6 @@
 ---
 name: neon-postgres-branching
-description: Serverless Postgres copy-on-write branching for instant ephemeral test databases, PR previews, and schema migrations.
+description: "Use for Neon serverless Postgres branching when pull requests need ephemeral test databases or preview environments. Automate copy-on-write branch creation and cleanup in GitHub Actions, run schema migrations and pool connections with PgBouncer."
 ---
 
 # Neon Serverless Postgres Branching & Ephemeral Environments

@@ -1,6 +1,6 @@
 ---
 name: image-to-code
-description: Image-first website design-to-code workflow. Generates clean section reference imagery, analyzes layout hierarchy, and implements matching responsive frontend code without card bloat.
+description: "Use when designing a website from generated visual references. Create fresh images for each section, extract typography, spacing, color and layout hierarchy, then implement matching responsive frontend code without redundant nested cards."
 ---
 
 # CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE

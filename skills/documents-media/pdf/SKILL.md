@@ -1,6 +1,6 @@
 ---
 name: pdf
-description: Read, extract text/tables, merge, split, rotate, watermark, create, fill forms, encrypt/decrypt, and OCR .pdf files using Python and CLI tools.
+description: "Use to process PDF files with Python or CLI tools. Extract text and tables with pdfplumber, OCR scanned pages, create reports with ReportLab, fill forms, merge or split documents, rotate or watermark pages and manage password protection with pypdf or qpdf."
 license: Proprietary. LICENSE.txt has complete terms
 ---
 

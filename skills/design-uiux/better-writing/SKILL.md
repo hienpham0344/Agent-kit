@@ -1,6 +1,6 @@
 ---
 name: better-writing
-description: Writes and reviews interface copy, from labels and errors to empty states and confirmations, so it matches the product's voice and tells people what to do next.
+description: "Use to write or review interface copy for labels, buttons, errors, empty states and confirmations. Keep product terminology consistent, give readers a clear next action and compose whole strings for translation."
 ---
 
 # Writing

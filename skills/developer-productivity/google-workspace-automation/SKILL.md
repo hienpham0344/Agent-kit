@@ -1,6 +1,6 @@
 ---
 name: google-workspace-automation
-description: Google Workspace API automation for Gmail, Google Sheets, Drive, and Docs with Service Accounts and batch operations.
+description: "Use to automate Google Workspace in Python with least-privilege service accounts. Batch Google Sheets updates, configure Drive access for document generation, send Gmail alerts and back off with jitter when API requests hit quota limits."
 ---
 
 # Google Workspace Automation (Sheets, Gmail, Drive)

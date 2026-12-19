@@ -1,6 +1,6 @@
 ---
 name: explain-interface
-description: Explains how a website, a visual effect or an animation was built, from a live URL or a screenshot.
+description: "Use when asked how a website, visual effect or animation works. Inspect the live URL to explain the contributing CSS layers and measurements, or reconstruct a plausible technique from a screenshot and label the inferences."
 disable-model-invocation: true
 ---
 

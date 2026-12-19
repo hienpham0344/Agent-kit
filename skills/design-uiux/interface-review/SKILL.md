@@ -1,7 +1,7 @@
 ---
 name: interface-review
 disable-model-invocation: true
-description: Reviews a branch, pull request or uncommitted change for the interface problems it introduced or regressed, across accessibility, layout, writing, typography, color, UI and motion.
+description: "Use to review UI regressions in a branch, pull request, commit range or uncommitted diff. Compare both sides of each change, trace affected screens and classify new or worsened interface issues in accessibility, layout, copy, typography, color and motion."
 ---
 
 # Interface review

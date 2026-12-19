@@ -1,6 +1,6 @@
 ---
 name: langgraph-agent-workflows
-description: "Orchestrates stateful cyclical AI workflows with LangGraph StateGraph reducers, bounded loop circuit breakers, AsyncPostgresSaver checkpoints, and human-in-the-loop interrupt gates."
+description: "Use for stateful AI agent workflows with LangGraph in Python. Define StateGraph reducers, bound cyclical retries, persist thread checkpoints with AsyncPostgresSaver and resume human-in-the-loop approvals with interrupt and Command."
 ---
 
 # LangGraph Stateful & Cyclical Agent Workflows

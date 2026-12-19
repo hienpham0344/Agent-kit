@@ -1,6 +1,6 @@
 ---
 name: pixel-art-sprites
-description: "Crafts crisp pixel-art character sprites, hue-shifted limited palettes, seamless tilesets, low-frame animation cycles, and atlas metadata with zero jaggies or pillow shading."
+description: "Use to create pixel-art character sprites, low-frame animation cycles and seamless tilesets. Check silhouettes at native scale, build limited hue-shifted palettes, align atlas pivots and frame timings, and map terrain with 4-bit autotiling."
 ---
 
 # Pixel Art Sprite, Palette & Tileset Engineering

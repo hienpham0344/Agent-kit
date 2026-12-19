@@ -1,6 +1,6 @@
 ---
 name: executing-plans
-description: Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available
+description: "Use when implementing a written plan yourself in the current session without per-task subagents. Follow each task's red-green steps, record verification in the plan ledger and prepare the whole branch for a final review."
 ---
 
 # Executing Plans
