@@ -1,6 +1,6 @@
 ---
 name: pydantic-v2
-description: "Implement or review Pydantic v2 models, validation, serialization, settings, and schemas."
+description: "Use to implement or review Pydantic v2 models and schemas. Constrain fields with Annotated, apply field and model validators, control serialization with model_dump and load configuration with pydantic-settings."
 ---
 
 # Pydantic v2

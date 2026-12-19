@@ -1,6 +1,6 @@
 ---
 name: python-code-style
-description: Python code style, linting, formatting, naming conventions, and documentation standards. Use when writing new code, reviewing style, configuring linters, writing docstrings, or establishing project standards.
+description: "Use when writing or reviewing Python code style and documentation standards. Apply Ruff linting and formatting, follow naming and import conventions, annotate public interfaces and write Google-style docstrings."
 ---
 
 # Python Code Style & Documentation

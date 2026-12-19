@@ -1,6 +1,6 @@
 ---
 name: vercel-optimize
-description: "Use for Vercel cost and performance optimization on deployed projects, especially Next.js, SvelteKit, Nuxt, and limited Astro apps."
+description: "Use for Vercel cost and performance optimization on deployed Next.js, SvelteKit, Nuxt and supported Astro projects. Collect usage and metrics, narrow source review to flagged routes and verify recommendations against the evidence."
 ---
 
 # Vercel Optimize

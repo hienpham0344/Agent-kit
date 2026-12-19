@@ -1,8 +1,6 @@
 ---
 name: agents-kit-router
-description: >-
-  Routes tasks on demand to the top 1-2 verified skills via bin/agents-kit route
-  or catalog/router-index.json so active agent context stays ultra-light.
+description: "Use to route a task on demand to the top 1-2 verified skills via bin/agents-kit route or catalog/router-index.json. Keep agent context small by reading only the relevant SKILL.md sections."
 ---
 
 # Agents-Kit On-Demand Skill Router

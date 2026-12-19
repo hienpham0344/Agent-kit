@@ -1,6 +1,6 @@
 ---
 name: problem-based-srs
-description: Complete Problem-Based Software Requirements Specification methodology following Gorski & Stadzisz research. Use when you need to perform requirements engineering from business problems to functional requirements with full traceability.
+description: "Use for Problem-Based Software Requirements Specification (SRS) with the Gorski and Stadzisz methodology. Trace business problems through customer needs to functional and non-functional requirements, then validate the traceability matrix."
 license: MIT
 metadata:
   author: rafael-gorski

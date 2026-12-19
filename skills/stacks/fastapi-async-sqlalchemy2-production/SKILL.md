@@ -1,6 +1,6 @@
 ---
 name: fastapi-async-sqlalchemy2-production
-description: "Builds production FastAPI services with lifespan pools, async SQLAlchemy 2.0 + asyncpg, expire_on_commit=False, strict Pydantic v2 DTOs, Unit-of-Work DI, and zero-downtime Alembic."
+description: "Use to build production FastAPI services with async SQLAlchemy 2.0 and asyncpg. Manage pools with lifespan, configure expire_on_commit=False, inject a Unit of Work, validate Pydantic v2 DTOs and plan zero-downtime Alembic migrations."
 ---
 
 # FastAPI + Async SQLAlchemy 2.0 Production Architecture

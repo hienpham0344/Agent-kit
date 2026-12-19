@@ -1,6 +1,6 @@
 ---
 name: gstack-product-launch-workflow
-description: "Garry Tan / YC product engineering workflow: Think, Design, Build, QA, and Launch with ruthless MVP scoping and user obsession."
+description: "Use for the Garry Tan / YC product launch workflow. Scope an MVP to one user problem and metric, design UI states and data, build a vertical slice, run hands-on QA and launch with telemetry and feedback."
 ---
 
 # Garry Tan & YC Product Launch Workflow (`gstack`)

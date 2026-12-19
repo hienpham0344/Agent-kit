@@ -1,6 +1,6 @@
 ---
 name: nestjs-modular-clean-architecture
-description: "Structures NestJS services with Clean Architecture domain/application/infrastructure module seams, Zod or ValidationPipe DTO boundaries, Guards, Interceptors, and RFC 9457 filters."
+description: "Use when structuring NestJS services with modular Clean Architecture. Isolate domain ports from application and infrastructure code, validate DTOs with Zod or ValidationPipe and wire Guards, Interceptors and RFC 9457 exception filters."
 ---
 
 # NestJS Modular Clean Architecture

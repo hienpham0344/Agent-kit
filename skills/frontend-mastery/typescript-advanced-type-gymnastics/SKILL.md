@@ -1,6 +1,6 @@
 ---
 name: typescript-advanced-type-gymnastics
-description: Advanced TypeScript type-level programming, branded types, generic inference (infer), template literal types, satisfies, and AST codemods.
+description: "Use for advanced TypeScript type-level programming. Distinguish IDs with branded types, validate template literal types, unwrap nested promises with generic inference via infer and check shapes with satisfies."
 ---
 
 # Advanced TypeScript Type Gymnastics (Matt Pocock Patterns)

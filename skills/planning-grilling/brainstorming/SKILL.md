@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."
+description: "Use when brainstorming a new feature, component, behavior change or creative project before building it. Clarify goals with concrete questions, confirm your understanding, size the work and capture larger decisions in a written design."
 triggers: [brainstorm, design, new feature, architecture, requirements]
 risk_level: low
 required_tools: [read_file]

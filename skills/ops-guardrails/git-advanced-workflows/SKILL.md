@@ -1,6 +1,6 @@
 ---
 name: git-advanced-workflows
-description: Master advanced Git workflows including rebasing, cherry-picking, bisect, worktrees, and reflog to maintain clean history and recover from any situation. Use when managing complex Git histories, collaborating on feature branches, or troubleshooting repository issues.
+description: "Use for advanced Git workflows across feature branches. Clean up history with interactive rebase, cherry-pick commits, locate regressions with bisect, isolate parallel work in worktrees and recover lost commits with reflog."
 ---
 
 # Git Advanced Workflows

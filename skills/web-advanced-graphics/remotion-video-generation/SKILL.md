@@ -1,6 +1,6 @@
 ---
 name: remotion-video-generation
-description: Programmatic video authoring and automated rendering in React with Remotion, frame-based timing, Canvas/Three.js integration, and SSR.
+description: "Use for programmatic video generation and automated rendering with React and Remotion. Compose frame-based sequences with useCurrentFrame, interpolate and spring, and sync Three.js or OffscreenCanvas rendering to the frame clock."
 ---
 
 # Programmatic Video Generation with Remotion

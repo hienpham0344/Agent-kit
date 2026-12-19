@@ -1,6 +1,6 @@
 ---
 name: go-clean-concurrency-services
-description: "Builds production Go 1.23+ HTTP and ConnectRPC services with context propagation, errgroup bounded concurrency, sqlc + pgxpool, slog JSON telemetry, and graceful signal shutdown."
+description: "Use when building Go 1.23+ HTTP or ConnectRPC services. Propagate context cancellation, bound concurrency with errgroup, wire sqlc and pgxpool, log JSON with slog and handle graceful shutdown on signals."
 ---
 
 # Go Clean Concurrency & Production Services

@@ -1,6 +1,6 @@
 ---
 name: rust-axum-tokio-services
-description: "Builds production Rust Axum 0.8 and Tokio services with {id} routing, FromRef state, Tower middleware, compile-time checked sqlx queries, thiserror responses, and cancellation safety."
+description: "Use when building Rust HTTP services with Axum 0.8 and Tokio. Wire {id} routes, FromRef state and Tower middleware, check sqlx queries at compile time, map thiserror to responses and handle cancellation during shutdown."
 ---
 
 # Rust Axum 0.8 & Tokio Production Services

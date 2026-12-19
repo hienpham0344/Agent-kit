@@ -1,6 +1,6 @@
 # Bootstrap Agents-kit v5.0
 
-Use Python 3.11+ and Git. Run setup from a trusted kit checkout. Keep the kit and the target project separate.
+Agents-kit v5.0 includes 155 verified skills, 7 modular domain packs (up to 22 skills per pack) and 16 Dual-Brain v3.0 subagents (10 global roles and 6 specialist blueprints). The anti-token router selects skills on demand with `agents-kit route`. Use Python 3.11+ and Git, and keep the trusted kit checkout separate from the target project.
 
 ## 1. Locate the CLI
 
@@ -18,6 +18,8 @@ agents-kit doctor --json
 Confirm kit health (`155` verified active skills, `0` missing/broken dependencies) before installing into target workspaces or mounting global packs.
 
 ## 2. Select the context budget
+
+Run `agents-kit build-packs` to generate the 7 modular domain packs. Use `agents-kit route "<task>"` to find the most relevant skills for a task before loading their guides.
 
 ```bash
 cd "$KIT"
@@ -64,4 +66,4 @@ mkdir -p "$HOME/.gemini/config"
 cp --backup=numbered "$KIT/configs/agents/antigravity-global-agents.toml" "$HOME/.gemini/config/agents.toml"
 ```
 
-Reload the host and verify the ten global roles. The project registry also includes six specialist blueprints.
+Reload the host and verify the 10 global roles. The project registry adds 6 specialist blueprints, bringing the Dual-Brain v3.0 total to 16 subagents.

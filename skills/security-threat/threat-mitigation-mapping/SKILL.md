@@ -1,6 +1,6 @@
 ---
 name: threat-mitigation-mapping
-description: Map identified threats to appropriate security controls and mitigations. Use when prioritizing security investments, creating remediation plans, or validating control effectiveness.
+description: "Use to map identified threats to preventive, detective and corrective security controls. Assess defense-in-depth coverage, prioritize security investments, plan remediation and validate control effectiveness."
 ---
 
 # Threat Mitigation Mapping

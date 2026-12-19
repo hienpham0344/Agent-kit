@@ -1,6 +1,6 @@
 ---
 name: spec-forge
-description: Specification system for creating, auditing, and propagating requirements docs (PRD, IEEE 830 SRS, tech design, feature specs, and test plans).
+description: "Use to create, review or audit a PRD, SRS, technical design or feature specification. Coordinate Spec-Forge workflows, preserve requirement IDs and propagate changes across documents while checking traceability and test coverage."
 version: 1.0
 subcommands:
   - idea

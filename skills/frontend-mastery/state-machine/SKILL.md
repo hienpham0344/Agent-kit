@@ -1,6 +1,6 @@
 ---
 name: state-machine
-description: Renders every state of a component you choose on a throwaway page, with mock data and a switcher, so you can work on each state.
+description: "Use to render every reachable state of one UI component on a throwaway page. Inject mock data at the data boundary, switch between states and recheck each state as the component changes."
 disable-model-invocation: true
 ---
 

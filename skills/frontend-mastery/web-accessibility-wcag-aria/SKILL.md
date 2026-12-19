@@ -1,6 +1,6 @@
 ---
 name: web-accessibility-wcag-aria
-description: "Enforces WCAG 2.2 AA compliance across contrast, 24x24px target sizing, WAI-ARIA dialog/tabs/combobox keyboard roving tabindex, focus restoration, and Playwright axe audits."
+description: "Use for WCAG 2.2 AA accessibility reviews and WAI-ARIA implementation. Check contrast and 24x24px targets, implement roving tabindex for tabs and focus restoration for dialogs, and audit with Playwright and axe."
 ---
 
 # Web Accessibility (WCAG 2.2 AA & WAI-ARIA Engineering)

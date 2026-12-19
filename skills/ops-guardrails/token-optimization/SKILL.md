@@ -1,6 +1,6 @@
 ---
 name: token-optimization
-description: "Reduce token and context use, API cost, and slow agent loops through compact prompts, batched tools, caching, bounded outputs, and context management."
+description: "Use to reduce LLM token usage, API cost and slow agent loops. Measure tokens per task, enable prompt caching, compact context history, batch tools, bound verbose outputs and verify the savings."
 ---
 
 # Token Optimization

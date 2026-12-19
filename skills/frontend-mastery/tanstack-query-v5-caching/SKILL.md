@@ -1,6 +1,6 @@
 ---
 name: tanstack-query-v5-caching
-description: "Manages server state with TanStack Query v5 queryOptions factories, RSC HydrationBoundary streaming, optimistic mutation rollbacks, and granular error delegation."
+description: "Use for TanStack Query v5 server state and caching. Build typed queryOptions factories, stream RSC data through HydrationBoundary, roll back optimistic mutations from snapshots and delegate errors with throwOnError."
 ---
 
 # TanStack Query v5 Caching, SSR Hydration & Optimistic Mutations

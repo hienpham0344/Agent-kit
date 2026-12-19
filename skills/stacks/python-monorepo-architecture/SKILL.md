@@ -1,6 +1,6 @@
 ---
 name: python-monorepo-architecture
-description: "Design or maintain Python monorepos, package boundaries, dependency graphs, and workspace tooling."
+description: "Use to design or maintain a Python monorepo with a uv workspace. Define package boundaries and public APIs, enforce an acyclic dependency graph with import-linter and organize shared fixtures and tests across packages."
 ---
 
 # `python-monorepo-architecture` — SKILL.md

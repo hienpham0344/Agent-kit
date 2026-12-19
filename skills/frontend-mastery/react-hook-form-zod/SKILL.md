@@ -1,6 +1,6 @@
 ---
 name: react-hook-form-zod
-description: "Builds accessible, high-performance forms with React Hook Form, Zod v3/v4 discriminated unions, isolated useFieldArray subscriptions, and Server Action error hydration."
+description: "Use when building accessible forms with React Hook Form (RHF) and Zod v3/v4. Validate discriminated unions, isolate useFieldArray updates with useWatch and map Server Action errors back to fields."
 ---
 
 # React Hook Form & Zod Type-Safe Validation Architecture

@@ -1,6 +1,6 @@
 ---
 name: resend-react-email
-description: Transactional email engineering using Resend and React Email with strict delivery hygiene, SPF/DKIM verification, and webhooks.
+description: "Use to build and send transactional emails with Resend and React Email. Create typed templates, handle delivery errors and idempotency, verify SPF/DKIM and track bounces and complaints through webhooks."
 ---
 
 # Transactional Email Engineering with Resend & React Email

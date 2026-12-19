@@ -1,6 +1,6 @@
 ---
 name: trpc-v11-typesafe-fullstack
-description: "Implements end-to-end typesafe tRPC v11 APIs with superjson context middleware, TanStack Query v5 createTRPCOptionsProxy, React Server Component prefetching, and TRPCError mapping."
+description: "Use to build end-to-end typesafe tRPC v11 APIs with superjson, auth middleware and TRPCError mapping. Integrate TanStack Query v5 with createTRPCOptionsProxy for React Server Component prefetching and hydration."
 ---
 
 # tRPC v11 + TanStack Query v5 Typesafe Fullstack Architecture

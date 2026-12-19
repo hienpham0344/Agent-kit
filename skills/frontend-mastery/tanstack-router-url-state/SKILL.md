@@ -1,6 +1,6 @@
 ---
 name: tanstack-router-url-state
-description: "Implements type-safe routing and URL state management using TanStack Router, Zod search schemas, nuqs adapters, TanStack Query route loaders, and granular error boundaries."
+description: "Use when managing type-safe URL state with TanStack Router. Validate search parameters with Zod, prefetch TanStack Query data in route loaders, isolate errors with route boundaries and adapt shared filters to Next.js with nuqs."
 ---
 
 # TanStack Router & Type-Safe URL State Architecture

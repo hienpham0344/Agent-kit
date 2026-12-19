@@ -1,6 +1,6 @@
 ---
 name: avalanche-solidity-hardhat
-description: "Use when writing, testing, compiling, or deploying Solidity smart contracts on Avalanche C-Chain or Fuji testnet with Hardhat, Foundry, OpenZeppelin, and viem."
+description: "Use when writing, compiling, testing or deploying Solidity smart contracts on Avalanche C-Chain or Fuji testnet. Configure Hardhat 3 with viem, apply OpenZeppelin 5.x patterns and run Foundry tests with forge and anvil."
 ---
 
 # Avalanche Solidity, Hardhat & Foundry Engineering

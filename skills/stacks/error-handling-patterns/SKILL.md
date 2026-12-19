@@ -1,6 +1,6 @@
 ---
 name: error-handling-patterns
-description: Master error handling patterns across languages including exceptions, Result types, error propagation, and graceful degradation to build resilient applications. Use when implementing error handling, designing APIs, or improving application reliability.
+description: "Use when designing reliable APIs or implementing error handling across application layers. Classify failures, choose exceptions or Result types, preserve context during error propagation and plan graceful degradation."
 ---
 
 # Error Handling Patterns

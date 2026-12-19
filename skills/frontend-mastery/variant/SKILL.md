@@ -1,6 +1,6 @@
 ---
 name: variant
-description: Builds multiple variants of a component you're working on and helps you iterate and pick one.
+description: "Use to compare three distinct variants of one UI component with a picker on the real page. Define what varies, explain the tradeoffs, iterate on the chosen version and remove the temporary alternatives."
 disable-model-invocation: true
 ---
 

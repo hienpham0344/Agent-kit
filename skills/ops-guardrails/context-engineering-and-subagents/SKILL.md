@@ -1,6 +1,6 @@
 ---
 name: context-engineering-and-subagents
-description: Master advanced context window optimization, token reduction strategies, and multi-subagent orchestration patterns (Supervisor, Do-and-Judge, Parallel Fan-out, Context Firewall). Use when designing agent workflows, reducing context bloat, saving LLM tokens, preventing hallucination in long sessions, or orchestrating subagents.
+description: "Use for context window optimization and subagent orchestration in long LLM sessions. Reduce token use with bounded reads and context firewalls, and coordinate Supervisor, Do-and-Judge or parallel fan-out workflows with recursion limits."
 ---
 
 # Context Engineering & Subagent Orchestration

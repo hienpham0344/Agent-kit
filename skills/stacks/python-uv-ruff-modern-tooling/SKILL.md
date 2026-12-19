@@ -1,6 +1,6 @@
 ---
 name: python-uv-ruff-modern-tooling
-description: "Configures modern Python workspaces with uv lockfiles, PEP 723 inline scripts, unified Ruff lint and formatting replacing flake8/isort/black, and strict Pyright or Mypy gates."
+description: "Use to modernize Python tooling with uv workspaces, lockfiles and PEP 723 inline scripts. Replace flake8, isort and Black with Ruff linting and formatting, and configure strict Pyright or mypy checks in pyproject.toml."
 ---
 
 # Python Modern Tooling: `uv`, `ruff`, & Strict Type Gates

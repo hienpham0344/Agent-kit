@@ -1,6 +1,6 @@
 ---
 name: cloud-and-production-deploy
-description: Plan, configure, and execute production deployments across VPS/Docker (Nginx, SSL, systemd), Serverless/Edge (Vercel, Cloudflare Pages/Workers), and Cloud PaaS (Railway, Fly.io, AWS). Use when preparing apps for production deployment, setting up Nginx reverse proxy, configuring SSL certificates, or writing production CI/CD deployment pipelines.
+description: "Use when planning production deployments to Vercel, Cloudflare, Railway, Fly.io or a Docker VPS. Configure an Nginx reverse proxy, SSL certificates, CI/CD via GitHub Actions, health checks and rollback steps."
 ---
 
 # Cloud & Production Deployment

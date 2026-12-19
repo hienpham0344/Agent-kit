@@ -1,6 +1,6 @@
 ---
 name: git-conflict-resolution
-description: Diagnose and systematically resolve Git merge, rebase, and cherry-pick conflicts without data loss. Use when encountering Git merge conflicts, rebase conflicts, conflict markers (<<<<<<<, =======, >>>>>>>), or needing safe abort and resolution workflows.
+description: "Use when a Git merge, pull, rebase or cherry-pick stops on conflicts. Inspect unmerged paths, interpret conflict markers, reconcile both sides, verify the result and continue or safely abort the operation."
 ---
 
 # Git Conflict Resolution & Diagnostic Workflow

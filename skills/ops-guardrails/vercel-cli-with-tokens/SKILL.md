@@ -1,6 +1,6 @@
 ---
 name: vercel-cli-with-tokens
-description: Deploy and manage projects on Vercel using token-based authentication. Use when working with Vercel CLI using access tokens rather than interactive login — e.g. "deploy to vercel", "set up vercel", "add environment variables to vercel".
+description: "Use when deploying or managing Vercel projects with token-based authentication in the Vercel CLI. Resolve team and project IDs, link projects, manage environment variables and deploy without interactive login."
 metadata:
   author: vercel
   version: "1.0.0"

@@ -1,6 +1,6 @@
 ---
 name: angular-signals-modern
-description: Modern Angular 18/19 architecture with Standalone components, reactive Signals, resource API, and Zoneless change detection.
+description: "Use when building Angular 18/19 standalone components with reactive Signals. Derive state with computed, isolate side effects with effect, and combine signal inputs and models with OnPush or zoneless change detection."
 ---
 
 # Modern Angular: Standalone Components & Reactive Signals

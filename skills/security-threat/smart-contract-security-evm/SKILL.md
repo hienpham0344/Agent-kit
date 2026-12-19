@@ -1,6 +1,6 @@
 ---
 name: smart-contract-security-evm
-description: "Use when auditing, threat-modeling, or hardening EVM smart contracts, escrow state machines, EIP-712 signatures, or backend blockchain receipt verification."
+description: "Use when auditing or hardening EVM smart contracts and Solidity escrow state machines. Review access control, reentrancy and EIP-712 replay defenses, then verify backend transaction receipts, confirmations and event logs."
 ---
 
 # EVM Smart Contract & Verification Security

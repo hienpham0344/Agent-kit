@@ -1,6 +1,6 @@
 ---
 name: security-and-hardening
-description: Harden applications against OWASP Top 10 vulnerabilities, unsafe input handling, auth/session flaws, dependency supply-chain risks, and GDPR/CCPA privacy gaps.
+description: "Use for application security audits and hardening against OWASP Top 10 risks. Review input validation, authentication, session controls, XSS and SSRF defenses, dependency supply-chain risks and GDPR/CCPA privacy gaps."
 triggers: [security audit, owasp, hardening, vulnerability, auth flaw, input validation]
 risk_level: high
 required_tools: [read_file, grep, terminal]

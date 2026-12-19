@@ -1,6 +1,6 @@
 ---
 name: dashboard-tables-charts-architecture
-description: "Builds high-density SaaS analytics dashboards with TanStack Table v8 server/virtualized grids, sticky column pinning, responsive Recharts/Visx containers, and URL filter sync."
+description: "Use when building high-density SaaS analytics dashboards. Combine TanStack Table v8 server-side filtering, virtualized rows and sticky column pinning with URL filter sync, KPI cards and responsive Recharts or Visx charts."
 ---
 
 # High-Density Dashboard, Data Table & Chart Architecture

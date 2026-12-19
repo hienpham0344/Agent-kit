@@ -1,6 +1,6 @@
 ---
 name: iterative-solution-design
-description: "Guides iterative architectural trade-off convergence across ground-truth contracts, benefits, limits, mitigations, and second-order risks before selecting a technical design."
+description: "Use when comparing architectural fixes, migrations or performance strategies. Verify ground-truth contracts, weigh benefits and limits, test mitigations for second-order risks and document residual gaps before a phased rollout."
 ---
 
 # Iterative Solution Design & Trade-Off Convergence

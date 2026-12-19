@@ -1,6 +1,6 @@
 ---
 name: shadcn-tailwind-v4-design-tokens
-description: "Architects CSS-first design systems using Tailwind CSS v4 @theme inline tokens, OKLCH semantic color layers, CVA variants, Radix Slot composition, and SSR-safe dark mode."
+description: "Use when building a CSS-first shadcn/ui design system with Tailwind CSS v4. Map semantic OKLCH colors to @theme inline tokens, compose CVA variants with Radix Slot and prevent dark mode hydration mismatches during SSR."
 ---
 
 # Shadcn & Tailwind CSS v4 Design Token Architecture

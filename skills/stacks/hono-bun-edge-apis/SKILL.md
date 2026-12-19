@@ -1,6 +1,6 @@
 ---
 name: hono-bun-edge-apis
-description: "Builds portable Hono edge APIs across Bun, Cloudflare Workers, and Node with hc<AppType> RPC typing, @hono/zod-openapi specs, typed ContextVariableMap, and JWT rate-limit middleware."
+description: "Use to build portable Hono edge APIs on Bun, Cloudflare Workers or Node.js. Type RPC clients with hc<AppType>, validate routes with @hono/zod-openapi and wire ContextVariableMap, JWT and rate-limit middleware."
 ---
 
 # Hono Edge & Multi-Runtime APIs (`hc<AppType>` & Zod-OpenAPI)
