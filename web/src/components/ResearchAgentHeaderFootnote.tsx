@@ -730,16 +730,16 @@ function runHero(rootEl, onReplay) {
             who: { name: "Amara Osei", first: "Amara", role: "Platform architect, agent infra", face: "https://cdn.header.design/assets/footnote/amara.jpg" },
             q: "Why does mounting 300 skills tank our coding agent accuracy?",
             src: [
-              { t: "agents-kit-router", o: "skills/ops-guardrails · v5.0", q: "On-demand routing shrinks startup skill context from 334,111 raw tokens down to 47 tokens." },
+              { t: "agents-kit-router", o: "skills/ops-guardrails · v5.0", q: "On-demand routing shrinks startup skill context from 335,709 raw tokens down to 47 tokens." },
               { t: "token-optimization", o: "skills/ops-guardrails · v5.0", q: "Bound file reads, bypass routing on trivial chatter, and load full SKILL.md bodies lazily." },
               { t: "context-engineering-and-subagents", o: "skills/ai-llm · v5.0", q: "Delegate multi-file recon and heavy edits to scoped Dual-Brain subagents to prevent drift." },
               { t: "agent-prompt-dump", o: "skills/_incubator · draft", skip: "Unverified draft excluded" },
             ],
             brief: [
-              "Eagerly loading 300 skills floods attention; lazy routing cuts {334,111 -> 47 tokens} (99.99% saved).[1,2]",
+              "Eagerly loading 300 skills floods attention; lazy routing cuts {335,709 -> 47 tokens} (99.99% saved).[1,2]",
               "Combine Top-2 verified skill mounting with {scoped Dual-Brain subagents} so active context stays razor-sharp.[3]",
             ],
-            note: "Amara — benchmarked at 94.0% Top-1, 100% Top-3 recall, and 10/10 chatter bypass across 155 active skills.",
+            note: "Amara — benchmarked at 100.0% Top-1, 100% Top-3 recall, 94.0% Agent selection, and 10/10 chatter bypass across 155 active skills.",
           },
         ];
 

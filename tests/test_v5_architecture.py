@@ -576,3 +576,21 @@ class TestV5Architecture(unittest.TestCase):
                 self.assertFalse(health.healthy)
                 self.assertTrue(health.invalid_paths)
                 self.assertIn("antigravity", health.detected_hosts)
+
+    def test_web_catalog_export_and_header_contract(self):
+        env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+        result = subprocess.run(
+            [sys.executable, "tools/export_web_catalog.py", "--check"],
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        header = (ROOT / "web/src/components/ResearchAgentHeaderFootnote.tsx").read_text(encoding="utf-8")
+        self.assertIn("from 'gsap'", header)
+        self.assertIn("from 'three'", header)
+        self.assertIn("EffectComposer", header)
+        app = (ROOT / "web/src/App.tsx").read_text(encoding="utf-8")
+        self.assertIn("<ResearchAgentHeaderFootnote />", app)
+

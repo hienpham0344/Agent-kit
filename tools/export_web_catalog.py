@@ -223,9 +223,9 @@ def export_catalog() -> dict:
         "subagentsCount": sum(len(group["agents"]) for group in groups),
         "cliSubcommandsCount": len(commands),
         # Reference run published in README.md, independent of the browser preview.
-        "top1Accuracy": "94.0%", "top3Accuracy": "100%", "agentAccuracy": "92.0%",
+        "top1Accuracy": "100.0%", "top3Accuracy": "100.0%", "agentAccuracy": "94.0%",
         "chatterBypass": "10/10",
-        "tokens": {"rawDump": 334111, "compactIndex": 5051, "routedCli": 47, "savingsPercent": "99.99%"},
+        "tokens": {"rawDump": 335709, "compactIndex": 5079, "routedCli": 47, "savingsPercent": "99.99%"},
     }
     return {
         "version": catalog["version"], "repoUrl": catalog["repository"], "metrics": metrics,

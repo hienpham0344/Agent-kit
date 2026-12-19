@@ -9,13 +9,13 @@
     "packedSkillsCount": 95,
     "subagentsCount": 16,
     "cliSubcommandsCount": 21,
-    "top1Accuracy": "94.0%",
-    "top3Accuracy": "100%",
-    "agentAccuracy": "92.0%",
+    "top1Accuracy": "100.0%",
+    "top3Accuracy": "100.0%",
+    "agentAccuracy": "94.0%",
     "chatterBypass": "10/10",
     "tokens": {
-      "rawDump": 334111,
-      "compactIndex": 5051,
+      "rawDump": 335709,
+      "compactIndex": 5079,
       "routedCli": 47,
       "savingsPercent": "99.99%"
     }
