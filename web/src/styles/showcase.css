@@ -87,7 +87,7 @@ html:has(.skill-dialog[open]) { overflow: hidden; }
 .search-line { background: var(--ink-2); margin-bottom: 28px; }
 .search-line svg, .prompt-glyph { color: var(--cyan); flex-shrink: 0; }
 .prompt-glyph { font: 400 22px/1 var(--mono); }
-.showcase .clear, .showcase .reset { font-size: 14px; min-height: 40px; padding-inline: 6px; }
+.showcase .clear, .showcase .reset { font-size: 14px; min-height: 40px; padding-inline: 6px; white-space: nowrap; flex-shrink: 0; }
 .showcase .clear:not(:disabled):hover, .showcase .reset:hover { color: var(--cyan); text-decoration: underline; }
 .copy-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: fit-content; }
 .copy-wrap textarea { max-width: 125px; height: 66px; border: 1px solid var(--line); }
@@ -97,7 +97,7 @@ html:has(.skill-dialog[open]) { overflow: hidden; }
   min-height: 38px; padding: 6px 14px;
   color: var(--hot); font: 500 13px/1.15 var(--sans); white-space: nowrap;
 }
-.query-line textarea { field-sizing: content; resize: vertical; min-height: 26px; max-height: 12em; }
+.query-line textarea { field-sizing: content; resize: none; min-height: 26px; max-height: 12em; }
 .query-line .copy:not(:disabled) { color: var(--ink); background: var(--paper); }
 .showcase .copy:not(:disabled):hover { background: var(--cyan); color: var(--ink); }
 .command {
