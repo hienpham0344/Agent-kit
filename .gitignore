@@ -32,3 +32,10 @@ Thumbs.db
 dist/
 *.egg-info/
 
+# Showcase web app build & dependencies
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+
+
+
