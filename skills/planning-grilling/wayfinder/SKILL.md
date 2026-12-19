@@ -1,6 +1,6 @@
 ---
 name: wayfinder
-description: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.
+description: "Use when work spans multiple agent sessions and key decisions remain open. Create a shared map of decision tickets on the issue tracker, then resolve research, prototype and design questions one at a time."
 disable-model-invocation: true
 ---
 

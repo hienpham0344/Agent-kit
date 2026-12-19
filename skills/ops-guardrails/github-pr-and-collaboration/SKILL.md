@@ -1,6 +1,6 @@
 ---
 name: github-pr-and-collaboration
-description: Master GitHub collaboration standards including Conventional Commits, branch naming, safe git push, pull request (PR) authoring, and semantic releases. Use when creating branches, staging and pushing commits, opening Pull Requests, formatting PR descriptions, or preparing releases.
+description: "Use for GitHub collaboration from branch naming and atomic Conventional Commits through safe git push and pull request (PR) authoring. Prepare PR descriptions, choose semantic version increments and tag releases."
 ---
 
 # GitHub Collaboration, PR & Git Push Standards

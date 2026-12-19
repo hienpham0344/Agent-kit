@@ -1,6 +1,6 @@
 ---
 name: better-auth-passkeys-multitenant
-description: Modern authentication and authorization with Better-Auth, WebAuthn/Passkeys, two-factor auth (TOTP), organization multi-tenancy, and session management.
+description: "Use when configuring Better-Auth authentication for a multi-tenant app. Set up WebAuthn passkeys and two-factor auth, scope authorization to organization roles and manage secure session cookies and renewal."
 ---
 
 # Better-Auth Architecture, Passkeys & Multi-Tenancy

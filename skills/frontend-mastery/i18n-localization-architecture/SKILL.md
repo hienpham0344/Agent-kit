@@ -1,6 +1,6 @@
 ---
 name: i18n-localization-architecture
-description: "Architects SSR and RSC internationalization with next-intl locale routing, compile-time message key safety, ICU plural/number/date formatting, and RTL logical CSS layouts."
+description: "Use for Next.js SSR and RSC internationalization with next-intl. Configure locale routing, type-check message keys, format ICU plurals, numbers and dates, and adapt layouts for RTL with logical CSS properties."
 ---
 
 # Internationalization (i18n) & Localization Architecture

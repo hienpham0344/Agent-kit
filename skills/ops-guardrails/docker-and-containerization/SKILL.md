@@ -1,6 +1,6 @@
 ---
 name: docker-and-containerization
-description: Author optimized multi-stage Dockerfiles, compose multi-service environments (app, db, cache, proxy), and harden container security. Use when containerizing applications, writing Dockerfile, docker-compose.yml, optimizing Docker build cache, or hardening container environments.
+description: "Use when containerizing applications with Docker. Write multi-stage Dockerfiles, optimize the build cache, harden runtime images and configure docker-compose.yml with health checks, persistent volumes and isolated networks."
 ---
 
 # Docker & Containerization Best Practices

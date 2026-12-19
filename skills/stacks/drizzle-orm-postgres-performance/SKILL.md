@@ -1,6 +1,6 @@
 ---
 name: drizzle-orm-postgres-performance
-description: "Optimizes Drizzle ORM on Postgres with $inferSelect schemas, lateral relational queries vs SQL joins, prepared statements, interactive transactions, and Neon or Supabase pooling."
+description: "Use to optimize Drizzle ORM on Postgres. Define indexed schemas with $inferSelect, avoid N+1 queries with lateral or explicit SQL joins, and configure pooling, prepared statements and interactive transactions for Neon or Supabase."
 ---
 
 # Drizzle ORM & High-Performance Postgres Architecture

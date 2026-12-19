@@ -1,6 +1,6 @@
 ---
 name: framer-motion-animation-patterns
-description: "Engineers high-FPS Motion v12 graphics using LazyMotion bundle tree-shaking, zero-rerender MotionValue pipelines, spring physics, FLIP layout projection, and SVG path morphing."
+description: "Use when building high-FPS Framer Motion graphics with Motion v12. Trim bundles with LazyMotion, drive pointer effects with MotionValue and springs without React re-renders, and animate FLIP layouts and SVG path drawing."
 ---
 
 # Motion v12 Advanced Graphics & Zero-Rerender Pipelines

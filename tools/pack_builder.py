@@ -49,6 +49,43 @@ PACKS = {
     "agents-kit-security": ("security-threat", "security-redteam", "security-*"),
     "agents-kit-docs-data": ("documents-media", "data-ml-analytics", "data-streaming", "data-*"),
 }
+PACK_DESCRIPTIONS: Dict[str, str] = {
+    "agents-kit-core": (
+        "Use on-demand anti-token skill routing and context engineering to guide API, codebase and "
+        "database design, security hardening, systematic debugging, error handling, Git conflict "
+        "resolution and CI/CD setup."
+    ),
+    "agents-kit-frontend": (
+        "Build anti-slop UI/UX and data dashboards with WCAG 2.2 accessibility and Tailwind v4 design "
+        "tokens. Wire Next.js App Router, React 19 Actions, TanStack Query v5, RHF + Zod forms and "
+        "Zustand, then test with Vitest."
+    ),
+    "agents-kit-backend": (
+        "Build production backend services and typed APIs with deep modules in Python (FastAPI, "
+        "Pydantic v2, pytest, uv/Ruff), TypeScript (tRPC v11, Hono/Bun, NestJS, Drizzle), Go and "
+        "Rust/Axum. Integrate Stripe billing and webhooks."
+    ),
+    "agents-kit-ai-mcp": (
+        "Design production LLM agents and MCP servers with OAuth for Streamable HTTP. Use the OpenAI "
+        "Responses SDK, Vercel AI SDK streaming and LangGraph workflows for tool calling, prompt "
+        "caching and RAG evaluation."
+    ),
+    "agents-kit-cloud-sre": (
+        "Deploy cloud infrastructure with modular Terraform IaC, Docker, Cloudflare Workers, Vercel "
+        "CLI and Neon Postgres branching. Apply SRE guardrails with Prometheus/OTel observability, "
+        "Git and PR workflows and issue triage."
+    ),
+    "agents-kit-security": (
+        "Model application and infrastructure threats with STRIDE and attack trees. Derive security "
+        "requirements, map mitigations, run Semgrep SAST pipelines, sanitize prompt injections and "
+        "review EVM contract security."
+    ),
+    "agents-kit-docs-data": (
+        "Automate PDF, Word, PowerPoint and Excel workflows, write READMEs and bundle standalone web "
+        "artifacts. Build data and ML pipelines with Hugging Face Hub and retrieve scientific datasets "
+        "from Earthdata."
+    ),
+}
 
 
 def _priority(pack: str, skill: Path) -> Optional[int]:
@@ -77,7 +114,11 @@ def _write_pack(output: Path, name: str, skills: list[Path], copy: bool):
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         stage = Path(tmp) / name
         (stage / "skills").mkdir(parents=True)
-        metadata = {"name": name, "version": "5.0.0", "description": f"Verified skills for {name}"}
+        metadata = {
+            "name": name,
+            "version": "5.0.0",
+            "description": PACK_DESCRIPTIONS.get(name, f"Verified skills for {name}"),
+        }
         (stage / "plugin.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
         for skill in skills:
             dst = stage / "skills" / skill.name

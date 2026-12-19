@@ -1,6 +1,6 @@
 ---
 name: vercel-react-view-transitions
-description: "Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and CSS view transition pseudo-elements)."
+description: "Use to animate React navigation, shared elements and list reordering with the native View Transition API. Coordinate <ViewTransition> with startTransition, Suspense, addTransitionType and CSS view transition pseudo-elements."
 license: "MIT"
 ---
 

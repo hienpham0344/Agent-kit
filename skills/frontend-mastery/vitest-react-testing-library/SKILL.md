@@ -1,6 +1,6 @@
 ---
 name: vitest-react-testing-library
-description: "Tests React components behaviorally using Vitest, React Testing Library userEvent.setup(), MSW v2 HttpResponse network boundary mocking, and accessible role queries."
+description: "Use to test React component behavior with Vitest and React Testing Library. Drive interactions with userEvent.setup(), query by accessible role and mock success and error responses at the network boundary with MSW v2 HttpResponse."
 ---
 
 # Behavioral Component Testing with Vitest, RTL & MSW v2

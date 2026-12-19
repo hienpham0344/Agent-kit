@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: "Use when a spec or set of requirements needs a multi-step implementation plan before coding. Break work into testable tasks with exact file paths, interfaces, TDD steps, verification commands and an execution handoff."
 triggers: [plan, implementation plan, roadmap, task breakdown, blueprint]
 risk_level: low
 required_tools: [read_file, write_file]

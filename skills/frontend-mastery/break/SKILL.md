@@ -1,6 +1,6 @@
 ---
 name: break
-description: Renders a component you choose under every scenario that can reach it on a temporary page and stress tests it.
+description: "Use to stress test one UI component on a temporary page. Derive reachable scenarios from props, slots and data, render fixtures in a single column, and mark visible failures for review."
 disable-model-invocation: true
 ---
 

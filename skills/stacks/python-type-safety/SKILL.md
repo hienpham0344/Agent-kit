@@ -1,6 +1,6 @@
 ---
 name: python-type-safety
-description: Python type safety with type hints, generics, protocols, and strict type checking. Use when adding type annotations, implementing generic classes, defining structural interfaces, or configuring mypy/pyright.
+description: "Use to configure mypy or Pyright for strict Python type checking. Improve type safety with annotations on public signatures, generic classes, structural protocols and guards that narrow union types."
 ---
 
 # Python Type Safety

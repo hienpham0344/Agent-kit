@@ -1,6 +1,6 @@
 ---
 name: tailwind-v4-performance
-description: "Optimizes Tailwind CSS v4 Oxide compilation, @source scanning, @theme inline cascade cost, zero-runtime @utility authoring, @property GPU animations, and paint containment."
+description: "Use to optimize Tailwind CSS v4 Oxide compilation and browser rendering. Scope @source scanning, reduce @theme inline cascade costs, define @utility rules, animate typed @property values and contain paint in long feeds."
 ---
 
 # Tailwind CSS v4 Oxide & Rendering Performance

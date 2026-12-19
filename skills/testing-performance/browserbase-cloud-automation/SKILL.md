@@ -1,6 +1,6 @@
 ---
 name: browserbase-cloud-automation
-description: Cloud headless browser automation with Browserbase, stealth fingerprints, session replay, CAPTCHA solving, and parallel web tasks.
+description: "Use for cloud headless browser automation and QA with Browserbase. Connect Playwright to managed Chromium sessions over CDP, inspect session replays, handle CAPTCHA and downloads, and set timeouts to limit cloud costs."
 ---
 
 # Cloud Browser Automation with Browserbase

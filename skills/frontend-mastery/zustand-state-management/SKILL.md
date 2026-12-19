@@ -1,6 +1,6 @@
 ---
 name: zustand-state-management
-description: "Designs scalable client state with Zustand v5 TypeScript slices, useShallow selector stability, SSR-safe per-request React Context stores, and persist hydration guards."
+description: "Use when managing client state with Zustand v5 in React and Next.js. Compose TypeScript slices, stabilize selectors with useShallow, isolate SSR stores per request with React Context and guard persist hydration."
 ---
 
 # Zustand v5 State Management, Slices & SSR Safety

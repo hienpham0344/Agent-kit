@@ -1,6 +1,6 @@
 ---
 name: stripe-webhooks-idempotent-billing
-description: "Implements idempotent Stripe Checkout, Billing Portal, raw-body HMAC constructEvent webhooks, Postgres event deduplication, and deterministic subscription lifecycle state machines."
+description: "Use for idempotent Stripe Checkout and Billing Portal integrations. Verify raw-body webhook HMACs with constructEvent, deduplicate events in Postgres and keep subscription state consistent across retries and out-of-order delivery."
 ---
 
 # Stripe Webhooks & Idempotent SaaS Billing

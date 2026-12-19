@@ -1,6 +1,6 @@
 ---
 name: debugging-strategies
-description: Master systematic debugging techniques, profiling tools, and root cause analysis to efficiently track down bugs across any codebase or technology stack. Use when investigating bugs, performance issues, or unexpected behavior.
+description: "Use for systematic debugging and root cause analysis of intermittent bugs, performance issues and unexpected production behavior. Reproduce the failure, gather logs and profiling data, test one hypothesis at a time and verify the fix."
 ---
 
 # Debugging Strategies

@@ -1,6 +1,6 @@
 ---
 name: ci-cd-and-automation
-description: Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies.
+description: "Use when setting up CI/CD pipelines and automated quality gates in GitHub Actions. Configure lint, type checks, builds, integration and E2E test runners, preview deployments, staged rollouts and rollback plans."
 ---
 
 # CI/CD and Automation

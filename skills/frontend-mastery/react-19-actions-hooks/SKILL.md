@@ -1,6 +1,6 @@
 ---
 name: react-19-actions-hooks
-description: "Implements React 19 concurrent form and data workflows using useActionState, useOptimistic, use(), useFormStatus, native ref props, and React Compiler purity rules."
+description: "Use for React 19 Actions and concurrent forms with useActionState, useOptimistic and useFormStatus. Unwrap streamed promises with use(), handle native ref cleanup and preserve React Compiler purity."
 ---
 
 # React 19 Actions, Concurrent Hooks & Compiler Purity

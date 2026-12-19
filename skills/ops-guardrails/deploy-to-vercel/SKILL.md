@@ -1,6 +1,6 @@
 ---
 name: deploy-to-vercel
-description: Deploy applications and websites to Vercel. Use when the user requests deployment actions like "deploy my app", "deploy and give me the link", "push this live", or "create a preview deployment".
+description: "Use to deploy an app or website to Vercel and return the deployment link. Check team and project linking, choose Git or Vercel CLI deployment and create a preview unless the user explicitly requests production."
 metadata:
   author: vercel
   version: "4.0.0"

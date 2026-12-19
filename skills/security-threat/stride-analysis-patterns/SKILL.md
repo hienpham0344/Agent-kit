@@ -1,6 +1,6 @@
 ---
 name: stride-analysis-patterns
-description: Apply STRIDE methodology to systematically identify threats. Use when analyzing system security, conducting threat modeling sessions, or creating security documentation.
+description: "Use for STRIDE threat modeling during system security and architecture reviews. Document spoofing, tampering, repudiation, information disclosure, denial of service and privilege escalation in a matrix linked to control families."
 triggers: [stride, threat model, security architecture, spoofing, tampering]
 risk_level: medium
 required_tools: [read_file]

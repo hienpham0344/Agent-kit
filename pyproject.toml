@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agents-kit"
 version = "5.0.0"
-description = "Universal AI engineering skills, subagent blueprints, SDLC workflows, and project bootstrap CLI."
+description = "Agents-Kit v5.0: 155 verified AI engineering skills, zero-dependency anti-token skill router, 7 modular domain packs, 16 Dual-Brain subagents, and multi-host bootstrap CLI."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

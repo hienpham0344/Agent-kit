@@ -1,6 +1,6 @@
 ---
 name: observability-and-instrumentation
-description: Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or alerting. Use when shipping any feature that runs in production and you need evidence it works. Use when production issues are reported but you can't tell what happened from the available data.
+description: "Use when adding production observability or diagnosing gaps in telemetry. Correlate structured logs, track RED metrics in Prometheus, trace requests with OpenTelemetry and connect SLO-based alerts to runbooks."
 ---
 
 # Observability and Instrumentation

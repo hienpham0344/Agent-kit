@@ -1,6 +1,6 @@
 ---
 name: nextjs-app-router-deep-dive
-description: "Architects Next.js 15/16 App Router applications with async request APIs, 'use cache' directives, RSC/client seams, parallel/intercepting routes, and secure Server Actions."
+description: "Use when designing Next.js 15/16 App Router pages with async request APIs, RSC streaming and client boundaries. Apply 'use cache' and tag revalidation, secure Server Actions, and build modals with parallel and intercepting routes."
 ---
 
 # Next.js 15/16 App Router Deep Dive

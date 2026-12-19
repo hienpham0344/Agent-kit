@@ -1,6 +1,6 @@
 ---
 name: attack-tree-construction
-description: Build comprehensive attack trees to visualize threat paths. Use when mapping attack scenarios, identifying defense gaps, or communicating security risks to stakeholders.
+description: "Use to build attack trees that visualize threat paths and reveal defense gaps. Model alternative and required steps with OR and AND nodes, then compare cost, time, skill and likelihood of detection to prioritize defenses."
 triggers: [attack tree, threat path, attack scenario, defense gap]
 risk_level: medium
 required_tools: [read_file]

@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.
+description: "Use to triage issues and external PRs through a state machine of review roles. Classify and verify reports, request missing information, write agent-ready briefs and flag work that needs human review."
 disable-model-invocation: true
 ---
 

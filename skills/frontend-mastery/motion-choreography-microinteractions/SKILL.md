@@ -1,6 +1,6 @@
 ---
 name: motion-choreography-microinteractions
-description: "Choreographs 60fps UI microinteractions using Motion v12 layoutId and AnimatePresence, CSS Scroll-Driven Animations, View Transitions API, and reduced-motion safeguards."
+description: "Use to choreograph 60fps UI microinteractions with Motion v12 layoutId and AnimatePresence. Combine shared elements, CSS scroll-driven animations and the View Transitions API with reduced-motion fallbacks."
 ---
 
 # Motion Choreography & 60fps Microinteractions

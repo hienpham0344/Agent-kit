@@ -1,6 +1,6 @@
 ---
 name: idea-refine
-description: Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. Use when an idea is still vague, when you need to stress-test assumptions before committing to a plan, or when you want to expand options before converging on one. Triggers on "ideate", "refine this idea", or "stress-test my plan".
+description: "Use to refine a vague idea or stress-test a plan through divergent and convergent thinking. Expand options, compare user value, feasibility and differentiation, then document assumptions, success criteria and exclusions."
 ---
 
 # Idea Refine
